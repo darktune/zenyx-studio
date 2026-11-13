@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="muslin" data-xray="false" data-view="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENYX STUDIO — Ebun | Apparel CAD, Tour Merch &amp; Garment Architecture</title>
+  <meta name="description" content="Zenyx Studio by Ebun — Cut-and-sew garment architecture, artist tour merch, and technical apparel for Qing Madi, Producer London, BLEEST, JSTR, and Nigerian streetwear." />
+  <link rel="icon" type="image/png" href="./assets/images/zenyx_star_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Three.js for 360° Studio Turntable -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- Muslin Paper Grain -->
+  <div class="muslin-grain" aria-hidden="true"></div>
+
+  <!-- 8X LINEN-TESTER MAGNIFYING LOUPE -->
+  <div id="linen-loupe" class="linen-loupe" aria-hidden="true">
+    <div class="loupe-ring">
+      <span class="loupe-label">8X TEXTILE LOUPE // MM-SCALE</span>
+    </div>
+    <div id="loupe-inner" class="loupe-inner"></div>
+  </div>
+
+  <!-- TOBY GRYD-INSPIRED FLOATING CAPSULE ATELIER NAVBAR -->
+  <header id="atelier-nav" class="toby-nav">
+    <div class="toby-nav-inner">
+      <!-- Left: Brand Identity + Enlarged Star Emblem -->
+      <div class="toby-brand">
+        <a href="#hero-curtain" class="brand-logo-link" title="Zenyx Studio Emblem">
+          <img src="./assets/images/zenyx_star_logo.png" alt="Zenyx Studio Emblem" class="brand-logo-img" />
+        </a>
+        <div class="brand-meta">
+          <strong class="brand-name">ZENYX STUDIO</strong>
+          <span class="brand-caption">EBUN // LAGOS</span>
+        </div>
+      </div>
+
+      <!-- Center: Toby Gryd Nav Links & Micro-Dividers -->
+      <nav class="toby-links" aria-label="Atelier Sections">
+        <a href="#hero-curtain" class="toby-link active">Atelier</a>
+        <span class="toby-divider" aria-hidden="true"></span>
+        <a href="#caliper-section" class="toby-link">Caliper CAD</a>
+        <span class="toby-divider" aria-hidden="true"></span>
+        <a href="#turntable-3d" class="toby-link">3D Studio</a>
+        <span class="toby-divider" aria-hidden="true"></span>
+        <a href="#master-vault" class="toby-link">Archive</a>
+      </nav>
+
+      <!-- Right: Blueprint Slate Switcher + Material Themes + CTA -->
+      <div class="toby-actions">
+        <!-- SEPARATE DEDICATED 2D CAD BLUEPRINT SLATE CHANGER -->
+        <button id="btn-blueprint-slate" class="toby-btn toby-btn-blueprint" title="Toggle 2D CAD Architectural Blueprint Slate for Pattern Tech Packs">
+          <span class="bp-icon">⊞</span>
+          <span id="bp-slate-label">2D CAD BLUEPRINT</span>
+        </button>
+
+        <!-- Material Theme Switcher Dropdown -->
+        <div class="theme-dropdown-wrap">
+          <button id="btn-theme" class="toby-btn toby-btn-theme" title="Switch Material Palette">
+            <span class="theme-swatch"></span>
+            <span id="theme-label">MUSLIN ▾</span>
+          </button>
+          <div id="theme-menu" class="theme-menu" hidden>
+            <button class="theme-opt active" data-set-theme="muslin">
+              <span class="swatch swatch-muslin"></span> Raw Muslin (Linen)
+            </button>
+            <button class="theme-opt" data-set-theme="pitch">
+              <span class="swatch swatch-pitch"></span> Pitch Black &amp; Crimson
+            </button>
+            <button class="theme-opt" data-set-theme="olive">
+              <span class="swatch swatch-olive"></span> Vintage Olive &amp; Amber
+            </button>
+          </div>
+        </div>
+
+        <!-- Commission CTA -->
+        <a href="#commission-drawer" class="toby-cta">
+          <span>COMMISSION</span>
+          <span class="cta-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 0-3s HERO SECTION: CLOTH PHYSICS + FLOATING PARALLAX SHOTS + ENLARGED SIDE PEEKS -->
+  <section id="hero-curtain" class="hero-curtain">
+    <canvas id="cloth-canvas" class="cloth-canvas"></canvas>
+
+    <!-- FLOATING BACKGROUND EDITORIAL SHOTS (SUBTLE CSS DRIFT, ZERO CURSOR ATTACHMENT) -->
+    <div class="hero-floating-elements" aria-hidden="true">
+      <div class="float-card float-1" style="background-image: url('./assets/images/qing_madi_jet_laugh.jpg');"></div>
+      <div class="float-card float-2" style="background-image: url('./assets/images/jstr_dual_studio_lookbook.jpg');"></div>
+      <div class="float-card float-3" style="background-image: url('./assets/images/bleest_gwagon_campaign_crew.jpg');"></div>
+      <div class="float-card float-4" style="background-image: url('./assets/images/clbm_northern_polo_model.jpg');"></div>
+    </div>
+
+    <!-- ENLARGED PEEKING EDITORIAL ARTIFACTS (LEFT & RIGHT) -->
+    <aside class="peeking-artifact peek-left" data-artifact="PEEK_KFMD" title="Click to inspect Qing Madi Jet Tracksuit">
+      <div class="peek-img-wrap">
+        <img src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi Jet Tracksuit" />
+      </div>
+      <div class="peek-info">
+        <span class="peek-lot">LOT 01 // ARTIST TOUR JET</span>
+        <strong>Qing Madi (KFMD)</strong>
+        <em>Click to Inspect Flat CAD ⇄ Garment</em>
+      </div>
+    </aside>
+
+    <aside class="peeking-artifact peek-right" data-artifact="PEEK_BLEEST" title="Click to inspect BLEEST G-Wagon Campaign">
+      <div class="peek-img-wrap">
+        <img src="./assets/images/bleest_gwagon_campaign_crew.jpg" alt="BLEEST G-Wagon Campaign" />
+      </div>
+      <div class="peek-info">
+        <span class="peek-lot">LOT 02 // STREETWEAR FLEET</span>
+        <strong>BLEEST G-Wagon</strong>
+        <em>10-Model Rhinestone Hoodies</em>
+      </div>
+    </aside>
+
+    <!-- HIGH-IMPACT HERO CENTERPIECE: BRAND + INTERACTIVE CAPSULE SHOWCASE STAGE -->
+    <div class="hero-centerpiece" id="hero-centerpiece">
+      <!-- 1. FIRST TO APPEAR: PROMINENT ZENYX CHROME STAR LOGO -->
+      <div class="hero-emblem-intro" id="hero-emblem-intro">
+        <div class="emblem-crosshairs" aria-hidden="true">
+          <span class="ch-corner ch-tl">+</span>
+          <span class="ch-corner ch-tr">+</span>
+          <span class="ch-corner ch-bl">+</span>
+          <span class="ch-corner ch-br">+</span>
+        </div>
+        <img src="./assets/images/zenyx_star_logo.png" alt="Zenyx Chrome Star Emblem" class="hero-intro-logo" />
+        <span class="emblem-code">// OFFICIAL ATELIER EMBLEM • REF: ZNX-2026 //</span>
+      </div>
+
+      <!-- 2. TRANSITIONS TO MASTHEAD & THESIS -->
+      <div class="hero-brand-block" id="hero-brand-block">
+        <div class="hero-kicker">
+          <span class="status-badge">[LIVE]</span>
+          <span>LAGOS ATELIER [6.5244° N, 3.3792° E]</span>
+          <span>•</span>
+          <span id="lagos-clock">WAT --:--:--</span>
+          <span>•</span>
+          <span>ARCHIVAL CAD &amp; TOUR CAPSULES</span>
+        </div>
+        <h1 class="hero-title" data-text="ZENYX STUDIO">ZENYX STUDIO</h1>
+        <p class="hero-thesis">
+          Creative Direction &amp; Technical Garment Architecture by <strong>Ebun</strong>.
+          Custom cut-and-sew tour wardrobes, high-frequency streetwear silhouettes, and precision CAD tech packs.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE HERO CAPSULE SHOWCASE STAGE -->
+      <div id="hero-capsule-stage" class="hero-capsule-stage">
+        <!-- Capsule Selectors -->
+        <div class="capsule-nav" role="tablist" aria-label="Hero Capsule Looks">
+          <button class="capsule-tab active" data-capsule="0" role="tab" aria-selected="true">
+            <span class="tab-num">01</span>
+            <span class="tab-label">QING MADI // TOUR JET</span>
+          </button>
+          <button class="capsule-tab" data-capsule="1" role="tab" aria-selected="false">
+            <span class="tab-num">02</span>
+            <span class="tab-label">LONDON // MOTO LEATHER</span>
+          </button>
+          <button class="capsule-tab" data-capsule="2" role="tab" aria-selected="false">
+            <span class="tab-num">03</span>
+            <span class="tab-label">BLEEST // G-WAGON FLEET</span>
+          </button>
+          <button class="capsule-tab" data-capsule="3" role="tab" aria-selected="false">
+            <span class="tab-num">04</span>
+            <span class="tab-label">JSTR // DUAL TRACKSUIT</span>
+          </button>
+          <button class="capsule-tab" data-capsule="4" role="tab" aria-selected="false">
+            <span class="tab-num">05</span>
+            <span class="tab-label">STAR BOMBER // MAINLINE</span>
+          </button>
+        </div>
+
+        <!-- Stage Viewport -->
+        <div class="stage-viewport">
+          <div class="stage-image-container">
+            <img id="stage-img" src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi Jet Tracksuit" class="stage-img" />
+            <div class="stage-crosshairs" aria-hidden="true">
+              <span class="ch-tl">+</span><span class="ch-tr">+</span>
+              <span class="ch-bl">+</span><span class="ch-br">+</span>
+              <span class="ch-center">⊞ CAD ALIGNED</span>
+            </div>
+            <!-- Mode Flip Pill -->
+            <button id="stage-flip-btn" class="stage-flip-btn" title="Toggle between Reality Shoot and Flat Vector CAD">
+              <span class="flip-icon">⇄</span>
+              <span id="stage-flip-text">VIEW FLAT CAD SPEC</span>
+            </button>
+            <!-- Badge overlay -->
+            <div class="stage-badge" id="stage-badge">
+              <span id="stage-badge-text">REALITY // PRIVATE JET FITTING</span>
+            </div>
+            <!-- Quick Navigation Controls Overlay -->
+            <div class="stage-nav-controls">
+              <button id="stage-prev" class="stage-arrow-btn" aria-label="Previous Look" title="Previous Look">‹</button>
+              <div class="stage-dots" id="stage-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+                <span class="dot" data-index="4"></span>
+              </div>
+              <button id="stage-next" class="stage-arrow-btn" aria-label="Next Look" title="Next Look">›</button>
+            </div>
+          </div>
+
+          <!-- Stage Telemetry Bar -->
+          <div class="stage-telemetry">
+            <div class="telemetry-top">
+              <span class="telemetry-lot" id="stage-lot">LOT #01 // QING MADI TOUR WARDROBE</span>
+              <h3 class="telemetry-title" id="stage-title">Qing Madi KFMD Anime-Panel Tracksuit</h3>
+              <p class="telemetry-desc" id="stage-desc">
+                Custom cut-and-sew colorblocked tracksuit with comic-panel Japanese sleeve prints, worn by Qing Madi on her international tour private flight.
+              </p>
+            </div>
+            <div class="telemetry-specs">
+              <div class="telemetry-spec-row">
+                <span class="spec-label">FABRIC:</span>
+                <span class="spec-val" id="stage-fabric">480 GSM Cotton Heavy Fleece</span>
+              </div>
+              <div class="telemetry-spec-row">
+                <span class="spec-label">CLIENT:</span>
+                <span class="spec-val" id="stage-client">Qing Madi (Columbia / Sony)</span>
+              </div>
+              <div class="telemetry-spec-row">
+                <span class="spec-label">STATUS:</span>
+                <span class="spec-val highlight" id="stage-status">PRODUCED &amp; ARCHIVED</span>
+              </div>
+            </div>
+            <div class="telemetry-actions">
+              <a href="#caliper-section" class="telemetry-link" id="stage-caliper-link">
+                [ OPEN IN CALIPER SCRUBBER ↳ ]
+              </a>
+              <span class="spec-chip">DOUBLE-NEEDLE 12MM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOVEN JACQUARD CARE TAG (WITH CLEAR BREATHING ROOM) -->
+    <div id="care-tag-wrap" class="care-tag-wrap">
+      <div class="care-tag-pins">
+        <span></span><span></span>
+      </div>
+      <div id="care-tag" class="care-tag" tabindex="0" role="button" aria-label="Pull woven care tag to unseal atelier">
+        <div class="care-tag-header">
+          <img src="./assets/images/zenyx_star_logo.png" alt="Zenyx Star Emblem" class="care-tag-emblem" />
+          <strong>ZENYX STUDIO®</strong>
+          <span>LOT #EBUN-01</span>
+        </div>
+        <div class="care-tag-body">
+          <p>100% HEAVYWEIGHT ARCHIVAL CRAFT</p>
+          <p>ORIGIN: LAGOS, NIGERIA</p>
+          <p>CLIENTS: QING MADI • LONDON • BLEEST • JSTR • CLBM</p>
+          <div class="care-barcode">|| |||| | ||| |||| || | ||||</div>
+        </div>
+        <div class="care-tag-pull-prompt">
+          <span class="pull-arrow">↓</span>
+          <strong>DRAG TAG DOWN OR CLICK TO UNSEAL ATELIER</strong>
+          <span class="pull-meter"><i id="pull-fill"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE B: INFINITE SPATIAL CUTTING-TABLE WORKBENCH -->
+  <section id="workbench-section" class="workbench-section" hidden>
+    <div class="workbench-toolbar">
+      <span>INFINITE CUTTING MAT // DRAG TO PAN • SCROLL TO ZOOM • CLICK POLAROIDS TO INSPECT TECH-PACK</span>
+      <div class="workbench-actions">
+        <button id="wb-reset" class="hud-btn">[ RESET CAMERA ]</button>
+        <button id="wb-close" class="hud-btn hud-btn-cta">[ RETURN TO EDITORIAL SCROLL ]</button>
+      </div>
+    </div>
+    <div id="workbench-viewport" class="workbench-viewport">
+      <div id="workbench-canvas" class="workbench-canvas"></div>
+    </div>
+    <div class="radar-minimap">
+      <div class="radar-title">ATELIER RADAR // 1:20 SCALE</div>
+      <div id="radar-box" class="radar-box">
+        <div id="radar-frustum" class="radar-frustum"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODE A: MAIN EDITORIAL SCROLL -->
+  <main id="editorial-main" class="editorial-main">
+
+    <!-- TICKER STRIP -->
+    <div class="spec-ticker">
+      <div class="spec-ticker-track">
+        <span>01 // QING MADI (KFMD) PRIVATE JET TOUR TRACKSUIT</span>
+        <span>•</span>
+        <span>02 // PRODUCER LONDON — GO CRAZY MOTO &amp; CROSS HARDWARE DENIM</span>
+        <span>•</span>
+        <span>03 // BLEEST — 10-MODEL RHINESTONE G-WAGON CAMPAIGN</span>
+        <span>•</span>
+        <span>04 // JSTR (LIN) — "LOST IN YOUR LOVE" &amp; "LOVE LETTER" SUITS</span>
+        <span>•</span>
+        <span>05 // 360° SPINNING 3D STUDIO TURNTABLE ACTIVE BELOW</span>
+        <span>•</span>
+        <span>06 // CLBM NORTHERN CALLIGRAPHY POLO CAPSULE</span>
+        <span>•</span>
+        <span>01 // QING MADI (KFMD) PRIVATE JET TOUR TRACKSUIT</span>
+        <span>•</span>
+        <span>02 // PRODUCER LONDON — GO CRAZY MOTO &amp; CROSS HARDWARE DENIM</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         NEW: 360° SPINNING 3D STUDIO TURNTABLE (TRIPO AI READY)
+         =================================================================== -->
+    <section class="section-block turntable-section stagger-section" id="turntable-3d">
+      <div class="section-header reveal-child">
+        <div>
+          <span class="section-index">360° SPATIAL ATELIER // TRIPO AI READY</span>
+          <h2 class="section-title">3D GARMENT ARCHITECTURE &amp; STUDIO TURNTABLE</h2>
+        </div>
+        <div class="turntable-controls">
+          <button id="tt-autospin" class="hud-btn active">[ 360° AUTO-SPIN: ON ]</button>
+          <button id="tt-view-mode" class="hud-btn" data-tt-view="pbr" title="Cycle R3F View Modes: PBR ⇄ EdgesGeometry ⇄ Live HDR ⇄ Ground Projection">[ VIEW: BEAUTY PBR ]</button>
+          <button id="tt-wireframe" class="hud-btn" hidden>[ CAD WIREFRAME: OFF ]</button>
+          <label class="hud-btn tt-upload-btn" title="Upload custom Tripo AI .glb or .obj model">
+            [ UPLOAD TRIPO 3D MODEL ⇪ ]
+            <input type="file" id="tt-file-input" accept=".glb,.gltf,.obj" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="turntable-grid reveal-child">
+        <!-- 3D WebGL Canvas Stage -->
+        <div class="turntable-viewport" id="turntable-viewport">
+          <div id="turntable-container" class="turntable-container"></div>
+          
+          <!-- Overlay HUD Indicators -->
+          <div class="turntable-hud-overlay">
+            <span class="tt-pill tt-model-name" id="tt-model-name">MODEL: QING MADI KFMD WINDBREAKER</span>
+            <span class="tt-pill tt-angle" id="tt-angle">YAW: 000° // PITCH: 15°</span>
+            <span class="tt-pill tt-hint">CLICK &amp; DRAG TO ROTATE 360° • SCROLL TO ZOOM</span>
+          </div>
+
+          <!-- Bottom Rotation Scrubber -->
+          <div class="turntable-scrub-bar">
+            <span>0°</span>
+            <input type="range" id="tt-rotation-slider" min="0" max="360" value="0" />
+            <span>360°</span>
+          </div>
+        </div>
+
+        <!-- 3D Studio Selector & Spec Sidebar -->
+        <aside class="turntable-sidebar">
+          <div class="spec-card">
+            <div class="spec-card-header">
+              <span id="tt-spec-code">3D LOT #KFMD-3D</span>
+              <span class="badge-verified">3D TURNTABLE ACTIVE</span>
+            </div>
+            <h3 id="tt-spec-title">Qing Madi KFMD 3D Atelier Silhouette</h3>
+            <p id="tt-spec-desc">
+              Multi-angle spatial inspection. Rotate to evaluate sleeve piping drape, anime-patch proportion, and seam tolerances across the garment silhouette.
+            </p>
+
+            <div class="model-switcher" id="tt-model-switcher">
+              <button class="model-btn active" data-model="kfmd">01 Qing Madi KFMD</button>
+              <button class="model-btn" data-model="london">02 London Moto Pants</button>
+              <button class="model-btn" data-model="bleest">03 BLEEST G-Wagon</button>
+              <button class="model-btn" data-model="jstr">04 JSTR Dual Suit</button>
+            </div>
+
+            <dl class="spec-table">
+              <div><dt>SHADING ENGINE</dt><dd id="tt-engine">Three.js PBR / MeshStandard</dd></div>
+              <div><dt>POLYCOUNT / MESH</dt><dd id="tt-poly">14,280 Quads // Normals Smooth</dd></div>
+              <div><dt>TRIPO AI IMPORT</dt><dd>Ready (.glb / .gltf drag-and-drop)</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CAD-TO-REALITY CALIPER SCRUBBER (4 CASES) -->
+    <section class="section-block caliper-section stagger-section" id="caliper-section">
+      <div class="section-header reveal-child">
+        <div>
+          <span class="section-index">INTERACTIVE INSTRUMENT 01 // PROOF OF PRODUCTION</span>
+          <h2 class="section-title">2D CAD SPEC ⇄ PHYSICAL REALITY SCRUBBER</h2>
+        </div>
+        <div class="caliper-case-switcher">
+          <button class="case-btn active" data-case="kfmd">CASE 01: QING MADI (KFMD JET)</button>
+          <button class="case-btn" data-case="london">CASE 02: LONDON (CROSS DENIM)</button>
+          <button class="case-btn" data-case="jstr">CASE 03: JSTR (LOST IN LOVE)</button>
+          <button class="case-btn" data-case="bleest">CASE 04: BLEEST (G-WAGON)</button>
+        </div>
+      </div>
+
+      <div class="caliper-grid reveal-child">
+        <div class="caliper-stage" id="caliper-stage">
+          <img id="caliper-img-after" class="caliper-img" src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi on Private Jet" />
+          <div id="caliper-clip" class="caliper-clip" style="width: 50%;">
+            <img id="caliper-img-before" class="caliper-img" src="./assets/images/qing_madi_tracksuit_1.jpg" alt="2D Vector CAD Spec" />
+          </div>
+          <svg class="dxf-overlay" viewBox="0 0 800 600" preserveAspectRatio="none">
+            <line x1="0" y1="120" x2="800" y2="120" stroke="#00f5ff" stroke-dasharray="6 4" stroke-width="1" />
+            <line x1="0" y1="480" x2="800" y2="480" stroke="#00f5ff" stroke-dasharray="6 4" stroke-width="1" />
+            <line x1="400" y1="0" x2="400" y2="600" stroke="#9E1B1B" stroke-dasharray="4 4" stroke-width="1" />
+            <rect x="60" y="60" width="680" height="480" fill="none" stroke="#00f5ff" stroke-width="1" />
+            <text x="75" y="85" fill="#00f5ff" font-family="JetBrains Mono" font-size="12">DXF GRAINLINE // 12MM SEAM ALLOWANCE // SCALE 1:1</text>
+          </svg>
+          <div id="caliper-handle" class="caliper-handle" style="left: 50%;">
+            <div class="caliper-head">CALIPER: <span id="caliper-readout">50.0%</span></div>
+            <div class="caliper-knob">⇄</div>
+          </div>
+          <span class="caliper-tag tag-left" id="caliper-label-left">STAGE A: 2D VECTOR FLAT CAD SPEC</span>
+          <span class="caliper-tag tag-right" id="caliper-label-right">STAGE B: PHYSICAL GARMENT ON TOUR JET</span>
+        </div>
+
+        <aside class="caliper-specs">
+          <div class="spec-card">
+            <div class="spec-card-header">
+              <span id="spec-code">LOT #KFMD-2026</span>
+              <span class="badge-verified">✓ VERIFIED CLIENT WORK</span>
+            </div>
+            <h3 id="spec-title">Qing Madi — KFMD Private Jet Tour Tracksuit</h3>
+            <p id="spec-desc">
+              Custom cut-and-sew wine/white windbreaker jacket with bold "KFMD" sleeve typography + anime-panel fleece track pants worn by Qing Madi onboard private charter flight.
+            </p>
+            <dl class="spec-table">
+              <div><dt>CLIENT / ARTIST</dt><dd id="spec-client">Qing Madi (KFMD Imprint)</dd></div>
+              <div><dt>DELIVERABLES</dt><dd id="spec-deliv">Windbreaker CAD, Anime Leg Pant, Ludo Tee</dd></div>
+              <div><dt>FABRIC / SPEC</dt><dd id="spec-fabric">Waterproof Taslan Nylon + Sublimated Fleece</dd></div>
+              <div><dt>ON-SET PROOF</dt><dd id="spec-proof">Private Jet Charter Session (Lagos ⇄ Int'l Tour)</dd></div>
+            </dl>
+            <div class="backstage-proof-box">
+              <img id="spec-proof-img" src="./assets/images/qing_madi_jet_laugh.jpg" alt="Qing Madi laughing on private jet" />
+              <div>
+                <strong>LIVE PRODUCTION PROOF (PRESS [X])</strong>
+                <p id="spec-proof-desc">Qing Madi laughing onboard private jet showing custom "KFMD" sleeve embroidery.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HORIZONTAL FILMSTRIP LOOKBOOK -->
+    <section class="section-block filmstrip-section">
+      <div class="section-header">
+        <div>
+          <span class="section-index">HIGH-CONTRAST CAMPAIGN &amp; CAD REEL</span>
+          <h2 class="section-title">STUDIO LOOKBOOK &amp; ON-SET STILLS</h2>
+        </div>
+        <span class="hud-muted">DRAG OR SCROLL HORIZONTALLY →</span>
+      </div>
+      <div id="filmstrip-track" class="filmstrip-track">
+        <figure class="film-frame">
+          <img src="./assets/images/qing_madi_jet_laugh.jpg" alt="Qing Madi on Private Jet" />
+          <figcaption>01 // QING MADI IN CUSTOM KFMD SLEEVE WINDBREAKER</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/bleest_gwagon_campaign_crew.jpg" alt="BLEEST G-Wagon 10-Model Crew" />
+          <figcaption>02 // BLEEST RHINESTONE HOODIE G-WAGON EDITORIAL</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/jstr_red_room_triptych.jpg" alt="JSTR Red Room 3-Panel Campaign" />
+          <figcaption>03 // JSTR "LOST IN YOUR LOVE" 3-PANEL CAMPAIGN</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/snowfall_bts_camera_check.jpg" alt="Snowfall BTS Camera Check" />
+          <figcaption>04 // SNOWFALL 88 POLO ON-SET DSLR CAM CHECK</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/liberated_horse_coastal.jpg" alt="Liberated Horseback Shoot" />
+          <figcaption>05 // "LIBERATED" EQUESTRIAN CAMPAIGN BY THE SEA</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/clbm_northern_polo_model.jpg" alt="CLBM Northern Calligraphy Polo" />
+          <figcaption>06 // CLBM NORTHERN CALLIGRAPHY POLO &amp; CAP</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/jstr_love_letter_tracksuits.jpg" alt="JSTR Love Letter Tracksuits" />
+          <figcaption>07 // JSTR "LOVE LETTER" 3-COLORWAY LOUNGE SUITS</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/london_leather_pant_back.jpg" alt="Producer London Cross Hardware Denim" />
+          <figcaption>08 // PRODUCER LONDON CROSS HARDWARE DENIM</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/saint_eon_gallery_shoot.jpg" alt="Saint Eon Gallery Editorial" />
+          <figcaption>09 // SAINT EON MINIMAL GALLERY EDITORIAL</figcaption>
+        </figure>
+        <figure class="film-frame">
+          <img src="./assets/images/zenyx_crimson_crewneck_portrait.jpg" alt="Zenyx Atelier Crimson Portrait" />
+          <figcaption>10 // ZENYX ATELIER CRIMSON GOTHIC PORTRAIT</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CURATED CATALOGUE RAISONNÉ (14 FLIPPABLE SPEC CARDS) -->
+    <section class="section-block archive-section" id="archive-grid">
+      <div class="section-header">
+        <div>
+          <span class="section-index">CURATED CATALOGUE RAISONNÉ // SIGNATURE DROPS</span>
+          <h2 class="section-title">FEATURED PRODUCTION CAPSULES</h2>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="all">ALL CAPSULES (14)</button>
+          <button class="filter-btn" data-filter="artist">ARTIST TOURS (5)</button>
+          <button class="filter-btn" data-filter="streetwear">CUT &amp; SEW (7)</button>
+          <button class="filter-btn" data-filter="concept">STUDIO LAB (2)</button>
+        </div>
+      </div>
+      <div class="archive-hint">
+        <span>TIP: HOVER WITH <strong>[LOUPE 8X]</strong> TO INSPECT STITCHING • CLICK <strong>[FLIP SPEC SHEET]</strong> ON ANY CARD FOR TECH PACK</span>
+      </div>
+      <div id="projects-container" class="projects-grid"></div>
+    </section>
+
+    <!-- ===================================================================
+         NEW: COMPLETE PRODUCTION ARCHIVE VAULT (ALL 50+ UPLOADS & SCRAPES)
+         =================================================================== -->
+    <section class="section-block master-vault-section stagger-section" id="master-vault">
+      <div class="section-header reveal-child">
+        <div>
+          <span class="section-index">COMPLETE ATELIER ARCHIVE VAULT // ALL RAW ASSETS</span>
+          <h2 class="section-title">MASTER PRODUCTION VAULT (50+ ASSETS)</h2>
+        </div>
+        <div class="vault-filters" id="vault-filters">
+          <button class="vault-btn active" data-vault="all">ALL ASSETS (50+)</button>
+          <button class="vault-btn" data-vault="shoots">CAMPAIGN SHOOTS</button>
+          <button class="vault-btn" data-vault="cad">CAD &amp; TECH PACKS</button>
+          <button class="vault-btn" data-vault="artist">QING MADI &amp; LONDON</button>
+          <button class="vault-btn" data-vault="streetwear">STREETWEAR</button>
+        </div>
+      </div>
+      <div class="vault-grid reveal-child" id="vault-grid">
+        <!-- Dynamically rendered 50+ assets with instant lightbox -->
+      </div>
+    </section>
+
+    <!-- COMMISSION & BOOKING DRAWER -->
+    <section id="commission-drawer" class="section-block commission-section stagger-section">
+      <div class="commission-grid reveal-child">
+        <div class="commission-left">
+          <span class="section-index">DIRECT ATELIER BOOKING // LAGOS &amp; GLOBAL</span>
+          <h2 class="section-title">COMMISSION ZENYX STUDIO (EBUN)</h2>
+          <p class="commission-lead">
+            Available for Artist Tour Merch Capsules, Cut-and-Sew Tech-Pack Engineering,
+            3D/2D Apparel CAD Mockups, and Custom Collection Architecture.
+          </p>
+          <div class="tier-badges">
+            <div class="tier-card">
+              <strong>01 // ARTIST TOUR CAPSULE</strong>
+              <span>Full merch direction (Windbreakers, Tracksuits, Tees, Beanies, Stage Wardrobe)</span>
+            </div>
+            <div class="tier-card">
+              <strong>02 // CUT &amp; SEW TECH PACKS</strong>
+              <span>Factory-ready front/back CAD flats, seam callouts, custom hardware &amp; GSM specs</span>
+            </div>
+            <div class="tier-card">
+              <strong>03 // FULL BRAND CAMPAIGN</strong>
+              <span>Multi-piece seasonal streetwear collection + logo identity + on-set direction</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="booking-form" class="commission-form" onsubmit="event.preventDefault(); window.handleBookingSubmit();">
+          <div class="form-header">
+            <span>NEW PROJECT BRIEF // DISPATCH TO EBUN</span>
+            <span>STATUS: ACCEPTING COMMISSIONS</span>
+          </div>
+          <label>
+            <span>YOUR NAME / ARTIST OR BRAND NAME</span>
+            <input type="text" required placeholder="e.g. Management for [Artist] / Streetwear Label" />
+          </label>
+          <label>
+            <span>COMMISSION SCOPE</span>
+            <select>
+              <option>Artist Tour Merch Capsule (3–6 Pieces)</option>
+              <option>Cut-and-Sew Tracksuit / Jacket Tech Pack</option>
+              <option>Full Streetwear Collection Direction</option>
+              <option>Custom Graphic Tee / Hardware Accessory Drop</option>
+            </select>
+          </label>
+          <label>
+            <span>PROJECT TIMELINE &amp; DETAILS</span>
+            <textarea rows="3" placeholder="Describe silhouettes, references, target drop date..."></textarea>
+          </label>
+          <button type="submit" class="submit-magnetic-btn">
+            <span>TRANSMIT BRIEF TO ZENYX STUDIO ↗</span>
+          </button>
+          <div id="booking-confirm" class="booking-confirm" hidden>
+            ✓ BRIEF LOGGED IN DEMO — Ready to wire to Ebun's live Instagram, Snapchat, or WhatsApp Business!
+          </div>
+          <div class="social-links-row">
+            <a href="https://www.behance.net/zanyxzen" target="_blank" rel="noopener">BEHANCE (35 PROJECTS) ↗</a>
+            <span>•</span>
+            <a href="#commission-drawer" onclick="alert('Placeholder: Ask Ebun for her exact @instagram handle!')">INSTAGRAM (@ZENYX) ↗</a>
+            <span>•</span>
+            <a href="#commission-drawer" onclick="alert('Placeholder: Ask Ebun for her exact Snapchat handle!')">SNAPCHAT ↗</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">CLOSE [ESC]</button>
+    <img id="lightbox-img" src="" alt="Expanded view" />
+    <div class="lightbox-meta">
+      <span id="lightbox-tag"></span>
+      <h4 id="lightbox-caption"></h4>
+    </div>
+  </div>
+
+  <footer class="hud-footer">
+    <span>© 2026 ZENYX STUDIO (EBUN) — ALL COMMISSIONED WORKS CREDITED TO RESPECTIVE ARTISTS &amp; LABELS</span>
+    <span>4 PALETTES ENABLED • 360° SPATIAL TURNTABLE ACTIVE • 50+ MASTER ASSETS INDEXED</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
