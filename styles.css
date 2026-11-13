@@ -6,7 +6,7 @@
      - Zenyx Studio Brand Logo
      - Enlarged Side Peeking Editorial Cards
      - Hero Ambient Floating Parallax Photos (Atmosphere without Clutter)
-     - 360° Spinning 3D Studio Turntable (Tripo AI Ready)
+     - Interactive Hardware Anatomy & Capsule Look Architect
      - 4-Case CAD ⇄ Reality Caliper Scrubber
      - 50+ Asset Master Production Vault Grid + Lightbox
      - Micro-Interaction Hover Physics
@@ -1365,340 +1365,569 @@ html[data-theme="olive"] .stage-flip-btn:hover {
   text-transform: uppercase;
 }
 
-/* --------------------------------------------------------------------------
-   NEW: 360° SPINNING 3D STUDIO TURNTABLE SECTION
-   -------------------------------------------------------------------------- */
-.turntable-section {
+/* ==========================================================================
+   02 // ZENYX HARDWARE ANATOMY & CAPSULE LOOK ARCHITECT
+   ========================================================================== */
+.look-architect-section {
   background: var(--bg-surface);
+  position: relative;
 }
 
-.turntable-controls {
+.architect-mode-tabs {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-/* ==========================================================================
-   LIQUID GLASS SPECIMEN LAB & TEXTILE ANATOMY (APPLE-INSPIRED REFRACTION & FOLEY)
-   ========================================================================== */
-.specimen-lab-section {
-  position: relative;
-}
-
-.lab-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.foley-hud-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.foley-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-  margin-right: 4px;
-}
-
-.btn-foley {
-  font-size: 10px;
-  padding: 5px 8px;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-foley:active,
-.btn-foley.playing {
-  background: var(--zenyx-red);
-  color: #FFFFFF;
-  border-color: var(--zenyx-red);
-  transform: scale(0.95);
-}
-
-.specimen-lab-grid {
-  display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 32px;
-  align-items: stretch;
-}
-
-.specimen-stage-wrapper {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.specimen-display {
-  position: relative;
-  width: 100%;
-  height: 600px;
-  background: #11100E;
-  overflow: hidden;
-  cursor: crosshair;
-  user-select: none;
-}
-
-.specimen-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  display: block;
-  transition: filter 0.3s ease, transform 0.4s ease;
-  will-change: transform;
-}
-
-/* --------------------------------------------------------------------------
-   APPLE-INSPIRED LIQUID GLASS REFRACTION LOUPE (dashersw/liquid-glass-js inspired)
-   -------------------------------------------------------------------------- */
-.liquid-glass-loupe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.85);
-  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-  z-index: 40;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 4px 16px rgba(0, 0, 0, 0.35),
-    inset 0 2px 4px rgba(255, 255, 255, 0.8),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.4);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(8px) contrast(1.15) brightness(1.08) saturate(1.18);
-  -webkit-backdrop-filter: blur(8px) contrast(1.15) brightness(1.08) saturate(1.18);
-}
-
-.specimen-display:hover .liquid-glass-loupe,
-.specimen-display.is-active .liquid-glass-loupe {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-.loupe-inner-zoom {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-repeat: no-repeat;
-  background-size: 280% 280%;
-  border-radius: 50%;
-  transform: scale(1.05);
-}
-
-/* Glass Fresnel caustic ring & reticle */
-.loupe-reticle-ring {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.4);
-  pointer-events: none;
-}
-
-.loupe-crosshair {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.loupe-crosshair::before,
-.loupe-crosshair::after {
-  content: '';
-  position: absolute;
-  background: var(--zenyx-red);
-}
-
-.loupe-crosshair::before {
-  top: 0;
-  bottom: 0;
-  left: 6px;
-  width: 2px;
-}
-
-.loupe-crosshair::after {
-  left: 0;
-  right: 0;
-  top: 6px;
-  height: 2px;
-}
-
-/* HUD Overlay Badges */
-.specimen-hud-overlay {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  z-index: 20;
-}
-
-.hud-pill {
-  background: rgba(20, 18, 16, 0.88);
-  color: #FAF7F2;
-  padding: 6px 12px;
-  border-radius: 3px;
-  letter-spacing: 0.06em;
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.pill-lot {
-  border-left: 3px solid var(--zenyx-red);
-}
-
-.specimen-slider-bar {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(20, 18, 16, 0.88);
-  color: #FAF7F2;
-  padding: 8px 16px;
-  border-radius: 3px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  z-index: 20;
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.specimen-slider-bar input[type="range"] {
-  flex: 1;
-  accent-color: var(--zenyx-red);
-  cursor: pointer;
-}
-
-.slider-tag {
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-/* --------------------------------------------------------------------------
-   SIDEBAR & LIQUID CHROME CRUCIBLE (collidingScopes/liquid-logo inspired)
-   -------------------------------------------------------------------------- */
-.specimen-sidebar {
-  display: flex;
-  flex-direction: column;
-}
-
-.liquid-logo-crucible {
-  margin-top: 20px;
-  padding: 14px;
-  background: var(--bg-void);
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-}
-
-.crucible-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  margin-bottom: 8px;
-}
-
-.crucible-tag {
-  color: var(--text-muted);
-}
-
-.crucible-state {
-  color: var(--zenyx-red);
-  font-weight: 600;
-}
-
-.liquid-canvas-wrap {
-  width: 100%;
-  height: 150px;
-  background: radial-gradient(circle at center, rgba(30, 27, 24, 0.8) 0%, rgba(14, 12, 10, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 3px;
-  overflow: hidden;
-  position: relative;
-  cursor: grab;
-}
-
-.liquid-canvas-wrap:active {
-  cursor: grabbing;
-}
-
-#liquid-star-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.crucible-modes {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.btn-crucible-mode {
-  flex: 1;
-  text-align: center;
-  font-size: 9.5px;
-  padding: 5px 4px;
-}
-
-.btn-crucible-mode.active {
+.btn-arch-mode.active {
   background: var(--zenyx-red);
   color: #FFFDF9;
   border-color: var(--zenyx-red);
 }
 
-/* 2D CAD Blueprint slate adaptation */
-html[data-cad-slate="blueprint"] .specimen-display {
-  background: #020B16;
+.architect-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 32px;
+  align-items: stretch;
 }
 
-html[data-cad-slate="blueprint"] .liquid-glass-loupe {
-  border-color: #00E5FF;
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3), inset 0 0 15px rgba(0, 229, 255, 0.2);
+.architect-grid[hidden] {
+  display: none !important;
 }
 
-html[data-cad-slate="blueprint"] .loupe-reticle-ring {
-  border-color: rgba(0, 229, 255, 0.7);
+.architect-stage-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  border-radius: 2px;
+  overflow: hidden;
+  min-height: 100%;
 }
 
-html[data-cad-slate="blueprint"] .liquid-canvas-wrap {
-  background: #020B16;
-  border-color: rgba(0, 229, 255, 0.3);
+.architect-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-void);
+  border-bottom: 1px solid var(--border-strong);
+  flex-wrap: wrap;
+}
+
+.stage-bar-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hud-pill {
+  background: #141210;
+  color: #FAF7F2;
+  padding: 5px 10px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  border-left: 3px solid var(--zenyx-red);
+}
+
+.btn-stage-zoom {
+  font-size: 10px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+/* White studio cutting-mat surface framing clean flat-lay plates seamlessly */
+.anatomy-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  padding: 28px 24px;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(20, 18, 16, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
+.anatomy-crosshair {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(20, 18, 16, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cross-tl { top: 10px; left: 14px; }
+.cross-tr { top: 10px; right: 14px; }
+.cross-bl { bottom: 10px; left: 14px; }
+.cross-br { bottom: 10px; right: 14px; }
+
+/* Pin layer hugs rendered image aspect-ratio box pixel-for-pixel */
+.anatomy-pin-layer {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+}
+
+.anatomy-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: opacity 0.22s ease, filter 0.3s ease;
+  user-select: none;
+}
+
+.anatomy-pin-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.garment-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  border: 1.5px solid #FFFFFF;
+  background: #141210;
+  color: #FFFDF9;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease;
+  z-index: 5;
+}
+
+.garment-pin::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid var(--zenyx-red);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.garment-pin:hover,
+.garment-pin.is-active {
+  background: var(--zenyx-red);
+  transform: translate(-50%, -50%) scale(1.16);
+  box-shadow: 0 0 0 4px var(--zenyx-red-glow), 0 6px 18px rgba(158, 27, 27, 0.35);
+  z-index: 12;
+}
+
+.garment-pin.is-active::after {
+  opacity: 0.9;
+  transform: scale(1.15);
+  animation: pinPulseRing 2s infinite;
+}
+
+@keyframes pinPulseRing {
+  0% { transform: scale(1); opacity: 0.85; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.pin-callout-pill {
+  position: absolute;
+  top: 50%;
+  left: 36px;
+  transform: translateY(-50%);
+  background: #141210;
+  color: #FAF7F2;
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  border-radius: 2px;
+  border-left: 2px solid var(--zenyx-red);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+}
+
+.garment-pin.pin-left .pin-callout-pill {
+  left: auto;
+  right: 36px;
+  border-left: none;
+  border-right: 2px solid var(--zenyx-red);
+}
+
+.garment-pin:hover .pin-callout-pill,
+.garment-pin.is-active .pin-callout-pill {
+  opacity: 1;
+}
+
+/* Bottom Thumbnail Switcher Strip */
+.anatomy-thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-void);
+  border-top: 1px solid var(--border-strong);
+}
+
+.anatomy-thumb-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.anatomy-thumb-btn:hover {
+  border-color: var(--zenyx-red);
+  transform: translateY(-1px);
+}
+
+.anatomy-thumb-btn.active {
+  border-color: var(--zenyx-red);
+  background: var(--zenyx-red);
+  color: #FFFDF9;
+}
+
+.anatomy-thumb-btn img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 18, 16, 0.12);
+  flex-shrink: 0;
+}
+
+.anatomy-thumb-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.anatomy-thumb-meta span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  opacity: 0.72;
+  letter-spacing: 0.06em;
+}
+
+.anatomy-thumb-meta strong {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Console */
+.architect-console {
+  display: flex;
+  flex-direction: column;
+}
+
+.architect-spec-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pin-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.pin-inspector-header span:last-child {
+  color: var(--zenyx-red);
+  font-weight: 600;
+}
+
+.pin-inspector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.pin-spec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pin-spec-item:hover {
+  border-color: var(--zenyx-red);
+}
+
+.pin-spec-item.active {
+  border-color: var(--zenyx-red);
+  border-left: 3px solid var(--zenyx-red);
+  background: var(--bg-surface);
+}
+
+.pin-spec-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFDF9;
+  background: #141210;
+  padding: 2px 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pin-spec-item.active .pin-spec-num {
+  background: var(--zenyx-red);
+}
+
+.pin-spec-copy strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.pin-spec-copy span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--text-muted);
+}
+
+.architect-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.btn-architect-primary {
+  background: var(--zenyx-red);
+  border-color: var(--zenyx-red);
+  color: #FFFDF9;
+}
+
+.btn-architect-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   MODE 02: CAPSULE LOOK BUILDER (3-SLOT TRIPTYCH MOODBOARD)
+   ========================================================================== */
+.lookboard-triptych {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 0.92fr 1.16fr 0.92fr;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-surface);
+}
+
+.look-slot {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.look-slot-featured {
+  border-color: var(--zenyx-red);
+  box-shadow: 0 10px 26px rgba(158, 27, 27, 0.12);
+}
+
+.look-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.look-slot-featured .look-slot-head {
+  color: var(--zenyx-red);
+  font-weight: 600;
+}
+
+.slot-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.slot-arrow-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-void);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.slot-arrow-btn:hover {
+  background: var(--zenyx-red);
+  border-color: var(--zenyx-red);
+  color: #FFFDF9;
+}
+
+.look-slot-canvas {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+  padding: 14px;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(20, 18, 16, 0.075) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.look-slot-canvas img {
+  max-width: 100%;
+  max-height: 310px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s ease;
+}
+
+.look-slot:hover .look-slot-canvas img {
+  transform: scale(1.03);
+}
+
+.look-slot-foot {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-strong);
+  background: var(--bg-void);
+}
+
+.look-slot-foot strong {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.look-slot-foot span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.lookboard-stitch-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--bg-void);
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.lookboard-stitch-bar span:last-child {
+  color: var(--zenyx-red);
+  font-weight: 600;
+}
+
+.architect-dispatch-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* 2D CAD Blueprint Slate Adaptation for Look Architect */
+html[data-cad-slate="blueprint"] .anatomy-stage,
+html[data-cad-slate="blueprint"] .look-slot-canvas,
+html[data-theme="blueprint"] .anatomy-stage,
+html[data-theme="blueprint"] .look-slot-canvas {
+  background-color: #07182E;
+  background-image: radial-gradient(rgba(0, 245, 255, 0.25) 1px, transparent 1px);
+}
+
+html[data-cad-slate="blueprint"] .anatomy-crosshair,
+html[data-theme="blueprint"] .anatomy-crosshair {
+  color: rgba(0, 245, 255, 0.65);
+}
+
+html[data-cad-slate="blueprint"] .anatomy-img,
+html[data-cad-slate="blueprint"] .look-slot-canvas img,
+html[data-theme="blueprint"] .anatomy-img,
+html[data-theme="blueprint"] .look-slot-canvas img {
+  filter: grayscale(1) invert(0.92) contrast(1.25);
+  mix-blend-mode: screen;
+}
+
+html[data-cad-slate="blueprint"] .garment-pin.is-active,
+html[data-cad-slate="blueprint"] .garment-pin:hover,
+html[data-theme="blueprint"] .garment-pin.is-active,
+html[data-theme="blueprint"] .garment-pin:hover {
+  background: #00F5FF;
+  color: #061424;
+  border-color: #FFFFFF;
 }
 
 .model-switcher {
@@ -2563,7 +2792,8 @@ html[data-cad-slate="blueprint"] .liquid-canvas-wrap {
 @media (max-width: 980px) {
   .brand-caption { display: none; }
   .hud-cell.hud-themes { margin-left: auto; }
-  .turntable-grid { grid-template-columns: 1fr; }
+  .architect-grid, .lookboard-triptych, .architect-cta-row { grid-template-columns: 1fr; }
+  .anatomy-thumb-strip { grid-template-columns: repeat(2, 1fr); }
   .caliper-grid { grid-template-columns: 1fr; }
   .commission-grid { grid-template-columns: 1fr; }
   .peek-left, .peek-right { display: none; }
@@ -2736,13 +2966,13 @@ html[data-cad-slate="blueprint"] .vault-card[data-cat="cad"] img {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
 }
 
-/* SECTION 3 TRANSITION: 360 TURNTABLE INITIALIZATION */
-.turntable-section .turntable-viewport {
+/* SECTION 3 TRANSITION: LOOK ARCHITECT STAGE SCALE */
+.look-architect-section .architect-stage-card {
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.9s ease;
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
-.turntable-section.is-revealed .turntable-viewport {
+.look-architect-section.is-revealed .architect-stage-card {
   transform: scale(1);
 }
 

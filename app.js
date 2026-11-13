@@ -578,599 +578,509 @@ document.querySelectorAll('.peeking-artifact').forEach((el) => {
 });
 
 /* ==========================================================================
-   6. LIQUID GLASS SPECIMEN LAB & TEXTILE ANATOMY (APPLE-INSPIRED REFRACTION & FOLEY)
-   Inspired by: dashersw/liquid-glass-js, collidingScopes/liquid-logo, adeolaadeoti-portfolio
+   6. ZENYX HARDWARE ANATOMY & CAPSULE LOOK ARCHITECT
    ========================================================================== */
-const SPECIMENS = {
-  qm: {
-    code: 'LOT #QM-480-TERRY',
-    title: 'Qing Madi KFMD Metallic Concert Tracksuit',
-    desc: 'Custom liquid-chrome foil bonded onto 480 GSM circular-knit French Terry. Engineered with oversized articulated raglan sleeves, anime-patch chest embroidery, and hand-finished satin neck taping.',
-    img: './assets/images/qing_madi_tracksuit_1.jpg',
-    weave: '480 GSM Loopback French Terry',
-    finish: 'Liquid Silver Foil Transfer',
-    seam: '12mm Triple-Needle Flat-Fell',
-    hardware: 'Gunmetal Matte #8 YKK / Star Studs',
-    hudLot: 'SPECIMEN #QM-480 // HIGH-STREET METALLIC'
+const ANATOMY_PLATES = [
+  {
+    key: 'vivet-bomber',
+    shortLabel: 'Vivet Bomber',
+    lotPill: 'PLATE #ZNX-01 // CAST HARDWARE OUTERWEAR',
+    code: 'PLATE #01 // VIVET OUTERWEAR',
+    badge: 'HARDWARE CUTOUT',
+    title: 'Vivet Fur-Trim Cast Sigil Bomber',
+    desc: 'Cropped heavyweight washed canvas bomber anchored by six bespoke cast metal sigil clasps down the center front, framed with sculpted faux-Mongolian fur collar and storm cuffs.',
+    img: './assets/images/zenyx_studio_1789541498_3987284023027317586_58038908946.jpg',
+    silhouette: 'Boxy Cropped Drop-Shoulder',
+    fabric: 'Washed Heavy Canvas + Brushed Fur Trim',
+    hardware: '6x Cast Alloy Sigil Clasps + Dome Waist Rivets',
+    provenance: 'Zenyx Studio Archive // Lagos',
+    builderUpperIdx: 0,
+    pins: [
+      { id: '01', x: 51, y: 17, label: 'Mongolian Fur Collar', detail: 'High-pile matte black brushed fur collar stitched to reinforced canvas yoke.' },
+      { id: '02', x: 50, y: 37, label: '6x Cast Sigil Clasps', detail: 'Skeletal gothic hook-and-bar metal closures replacing exposed tooth zippers.' },
+      { id: '03', x: 44, y: 56, label: 'Stud-Locked Rib Hem', detail: '2x2 heavyweight cotton rib waistband secured with twin dome alloy studs.' },
+      { id: '04', x: 72, y: 65, label: 'Fur Storm Cuffs', detail: 'Articulated dropped sleeves terminating in matching shaggy brushed-fur cuffs.' }
+    ]
   },
-  snowfall: {
-    code: 'LOT #SNOW-320-PIQUE',
-    title: 'Snowfall 88 Structured Mercerized Polo',
-    desc: 'High-density 320 GSM organic cotton piqué with custom heat-set rib collar designed to resist rolling. Features tonal micro-embroidery, split tennis hem, and mother-of-pearl buttons.',
-    img: './assets/images/snowfall_red_tee_editorial.jpg',
-    weave: '320 GSM Mercerized Organic Piqué',
-    finish: 'Enzyme-Washed Matte Finish',
-    seam: '8mm Overlocked Stretch Seam',
-    hardware: 'Laser-Etched Natural Shell Buttons',
-    hudLot: 'SPECIMEN #SNOW-320 // STRUCTURED PIQUÉ'
+  {
+    key: 'rust-denim',
+    shortLabel: 'Rust Denim',
+    lotPill: 'PLATE #ZNX-02 // SASHIKO & BUCKLE DENIM',
+    code: 'PLATE #02 // DISTRESSED SELVEDGE',
+    badge: 'DENIM HARDWARE',
+    title: 'Rust-Wash Triple-Buckle Baggy Denim',
+    desc: 'Oxidized rust-tinted wide-leg denim engineered with triple metal strap buckles across the fly, raw-edge monochrome collage patches, and hand-darned sashiko whiskering.',
+    img: './assets/images/zenyx_studio_1785937969_3957055943046338100_58038908946.jpg',
+    silhouette: 'Oversized Wide-Leg Puddle Drape',
+    fabric: '14oz Oxidized Rust-Wash Selvedge Twill',
+    hardware: 'Triple-Strap Metal Fly Buckles + Studded Outseam',
+    provenance: 'Zenyx Studio Denim Lab // Lagos',
+    builderLowerIdx: 1,
+    pins: [
+      { id: '01', x: 50, y: 24, label: 'Triple Buckle Fly', detail: 'Stacked industrial metal strap clasps mounted onto raw frayed denim fly.' },
+      { id: '02', x: 35, y: 48, label: 'Monochrome Collage Patch', detail: 'Raw-edge halftone graphic patches anchored with irregular darning runs.' },
+      { id: '03', x: 63, y: 52, label: 'Sashiko Knee Repair', detail: 'Horizontal distressed abrasion reinforced with contrast sashiko thread tracks.' },
+      { id: '04', x: 71, y: 67, label: 'Studded Side Seam', detail: 'Alternating matte dome studs running along outer leg down to raw drag hem.' }
+    ]
   },
-  bleest: {
-    code: 'LOT #BLST-520-FLEECE',
-    title: 'BLEEST G-Wagon Campaign Oversized Crew',
-    desc: 'Ultra-heavy 520 GSM loopback cotton fleece engineered for an architectural boxy silhouette. Custom rib gusseting along side seams and high-density puffed silicone typography.',
-    img: './assets/images/bleest_gwagon_campaign_crew.jpg',
-    weave: '520 GSM Heavy Loopback Fleece',
-    finish: 'Vintage Carbon Pigment Wash',
-    seam: 'Twin-Needle Topstitch + Interlock',
-    hardware: 'Reinforced Ribbed Collar & Cuffs',
-    hudLot: 'SPECIMEN #BLST-520 // ARCHITECTURAL FLEECE'
+  {
+    key: 'runway-suit',
+    shortLabel: 'Runway Jacket',
+    lotPill: 'PLATE #ZNX-03 // VECTOR DART TAILORING',
+    code: 'PLATE #03 // RUNWAY JACQUARD',
+    badge: 'PATTERN MAPPED',
+    title: 'Botanical Relief Cropped Box Jacket',
+    desc: 'Structured evening streetwear jacket in 3D botanical embossed jacquard with explicit dashed white dart pathways and cream seam vertex callouts mapped directly across the front bodice.',
+    img: './assets/images/RUNWAY_1.jpg',
+    silhouette: 'Cropped Architectural Boxy Fit',
+    fabric: '3D Nocturnal Botanical Relief Jacquard',
+    hardware: 'Mapped Vector Seam Vertices + Concealed Placket',
+    provenance: 'Runway Tailoring Spec // Zenyx Studio',
+    builderUpperIdx: 1,
+    pins: [
+      { id: '01', x: 33, y: 34, label: 'Raglan Dart Path', detail: 'Dashed white construction guide mapping shoulder contour and sleeve ease.' },
+      { id: '02', x: 48, y: 52, label: 'Botanical Relief Weave', detail: 'High-relief floral jacquard sculpted over heavyweight matte obsidian ground.' },
+      { id: '03', x: 63, y: 40, label: 'Cream Vertex Nodes', detail: 'Precision dart intersection markers controlling side panel suppression.' },
+      { id: '04', x: 50, y: 70, label: 'Cropped Box Hemline', detail: 'Sharp horizontal crop proportioned to stack cleanly over wide barrel trousers.' }
+    ]
   },
-  london: {
-    code: 'LOT #LNDN-1.4MM-HIDE',
-    title: 'London Runway Moto Leather Silhouette',
-    desc: '1.4mm vegetable-tanned oil-washed cowhide engineered with articulated knee darting for motorcycle flex. Raw edge hem finish and heavy antiqued gunmetal hardware.',
-    img: './assets/images/london_leather_pant_front.jpg',
-    weave: '1.4mm Full-Grain Oil-Washed Cowhide',
-    finish: 'Hand-Waxed Vintage Patina',
-    seam: 'Heavy Tex-90 Bonded Nylon Stitched',
-    hardware: 'YKK Antiqued Brass #10 Zippers',
-    hudLot: 'SPECIMEN #LNDN-1.4MM // RUNWAY COWHIDE'
+  {
+    key: 'vivet-denim',
+    shortLabel: 'Feather Denim',
+    lotPill: 'PLATE #ZNX-04 // GROMMET & FRINGE DENIM',
+    code: 'PLATE #04 // VIVET MARBLED DENIM',
+    badge: 'DISTRESSED CUT',
+    title: 'Vivet Marbled Feather-Hem Clasp Denim',
+    desc: 'Charcoal marbled baggy denim pairing triple chrome clasp closures and Vivet leather branding with grommeted side gussets and raw feathered fringe hems.',
+    img: './assets/images/zenyx_studio_1789541498_3987284020938518223_58038908946.jpg',
+    silhouette: 'Wide Baggy Gusseted Cut',
+    fabric: 'Enzyme-Marbled Charcoal 13.5oz Denim',
+    hardware: '3x Chrome Fly Clasps + Heavy Outseam Grommets',
+    provenance: 'Zenyx Studio Hardware Series // Lagos',
+    builderLowerIdx: 0,
+    pins: [
+      { id: '01', x: 50, y: 22, label: 'Chrome Clasp Fly', detail: 'Three articulated chrome hook clasps replacing standard zip fly hardware.' },
+      { id: '02', x: 63, y: 18, label: 'Vivet Waist Patch', detail: 'Distressed dark leather rear-to-front wrapped waistband branding tab.' },
+      { id: '03', x: 29, y: 46, label: 'Grommeted Outseam', detail: 'Spaced nickel eyelets tracing the flared outer seam panel.' },
+      { id: '04', x: 28, y: 74, label: 'Feathered Fringe Hem', detail: 'Hand-released fringe cuffs breaking naturally over bulky footwear.' }
+    ]
+  },
+  {
+    key: 'fastlane-cad',
+    shortLabel: 'Fastlane CAD',
+    lotPill: 'PLATE #ZNX-05 // PRODUCER LONDON CAD',
+    code: 'PLATE #05 // MOTORSPORT SHELL',
+    badge: 'VECTOR TECH PACK',
+    title: 'GO CRAZY "FASTLANE" Motorsport Half-Zip',
+    desc: 'Tri-tone crimson, pitch black, and racing yellow color-blocked wind shell developed for Producer London with arched varsity applique, road-racing sleeve typography, and checkered flame badges.',
+    img: './assets/images/GO_CRAZY_London_1.jpg',
+    silhouette: 'Raglan Paddock Half-Zip Pullover',
+    fabric: 'Crisp Matte Nylon Taslan + Satin Appliqué',
+    hardware: 'Storm Half-Zip + Ribbed Cuff Construction',
+    provenance: 'Producer London Commission // GO CRAZY',
+    builderUpperIdx: 2,
+    pins: [
+      { id: '01', x: 50, y: 23, label: 'Stand Funnel Collar', detail: 'High-zip neck gusset engineered to hold crisp motorsport profile.' },
+      { id: '02', x: 39, y: 44, label: 'FASTLANE Chest Type', detail: 'Arched multi-layer appliqué typography bridging black and crimson panels.' },
+      { id: '03', x: 60, y: 54, label: 'No. 25 Checkered Flame', detail: 'Custom checkered flag and racing number crest anchored on lower chest.' },
+      { id: '04', x: 25, y: 60, label: 'ROAD RACING Sleeve', detail: 'Full-length high-visibility yellow lettering along lower forearm gusset.' }
+    ]
   }
+];
+
+const CAPSULE_SLOTS = {
+  head: [
+    {
+      title: 'Vivet Studded Leather Duffle',
+      tag: 'CAST CLASP + RUBY STUDS',
+      spec: 'Cast metal sigil leather weekender',
+      img: './assets/images/zenyx_studio_1789541498_3987284027079114818_58038908946.jpg'
+    },
+    {
+      title: 'Mowalola Concept Stud Cap',
+      tag: 'STAR STUDS + DISTRESSED BRIM',
+      spec: 'Enzyme-washed studded brim cap',
+      img: './assets/images/MOWALOLA_CONCEPT_1.jpg'
+    },
+    {
+      title: 'Tartan Swag Dept Trio Caps',
+      tag: 'CROSS PIERCE + GEM BRIM',
+      spec: 'Pierced tartan plaid brim series',
+      img: './assets/images/zenyx_studio_1792236766_4009893388548573703_58038908946.jpg'
+    },
+    {
+      title: 'Rave Flames Graphic Tote',
+      tag: 'O-RING HANDLES + ALL-OVER PRINT',
+      spec: 'Structural sculpted O-ring carryall',
+      img: './assets/images/RAVE_BAG_1.jpg'
+    }
+  ],
+  upper: [
+    {
+      title: 'Vivet Fur-Trim Sigil Bomber',
+      tag: 'CROPPED CANVAS + MONGOLIAN TRIM',
+      spec: '6x cast sigil clasp bomber',
+      img: './assets/images/zenyx_studio_1789541498_3987284023027317586_58038908946.jpg'
+    },
+    {
+      title: 'Runway Botanical Jacquard Jacket',
+      tag: '3D EMBOSSED WEAVE + DART LINES',
+      spec: 'Mapped dart nocturnal jacquard jacket',
+      img: './assets/images/RUNWAY_1.jpg'
+    },
+    {
+      title: 'GO CRAZY Fastlane Racing Shell',
+      tag: 'TRI-TONE TASLAN + APPLIQUÉ',
+      spec: 'Producer London paddock half-zip',
+      img: './assets/images/GO_CRAZY_London_1.jpg'
+    },
+    {
+      title: 'Uncoerced Striped Calligraphic Tee',
+      tag: 'CRIMSON STRIPES + PATCHWORK',
+      spec: 'Heavyweight yarn-dye striped boxy tee',
+      img: './assets/images/zenyx_studio_1788583013_3979243447811897150_58038908946.jpg'
+    },
+    {
+      title: 'Balaclava Studded Waffle Knit',
+      tag: 'DRAPED HOOD + SASHIKO REPAIRS',
+      spec: 'Layered hooded waffle knit longsleeve',
+      img: './assets/images/zenyx_studio_1789541498_3987284018061120304_58038908946.jpg'
+    },
+    {
+      title: 'ZTTW Zero To The World Jersey',
+      tag: 'CREST EMBLEM + GRAPHIC MESH',
+      spec: 'Collared motocross graphic jersey',
+      img: './assets/images/ZTTW_JERSEY_1.jpg'
+    }
+  ],
+  lower: [
+    {
+      title: 'Vivet Feather-Hem Clasp Denim',
+      tag: 'GROMMET GUSSET + FRINGE CUFF',
+      spec: 'Marbled triple-clasp fringe denim',
+      img: './assets/images/zenyx_studio_1789541498_3987284020938518223_58038908946.jpg'
+    },
+    {
+      title: 'Rust-Wash Triple Buckle Denim',
+      tag: 'SASHIKO STITCH + BUCKLE FLY',
+      spec: 'Rust oxidized collage selvedge denim',
+      img: './assets/images/zenyx_studio_1785937969_3957055943046338100_58038908946.jpg'
+    },
+    {
+      title: 'Runway Botanical Barrel Trousers',
+      tag: 'WIDE BARREL DART TAILORING',
+      spec: '3D botanical darted wide trousers',
+      img: './assets/images/RUNWAY_2.jpg'
+    },
+    {
+      title: 'Cutaway Studded Clog Silhouette',
+      tag: 'RAW FRINGE + CHROME CONE STUDS',
+      spec: 'Sculpted mesh & stud runway clog',
+      img: './assets/images/zenyx_studio_1792406683_4011317001160125309_58038908946.jpg'
+    },
+    {
+      title: 'London Cross-Hardware Black Pant',
+      tag: 'CAST CROSS POCKET RIVETS',
+      spec: 'Custom silver cross hardware trouser',
+      img: './assets/images/london_leather_pant_front.jpg'
+    }
+  ]
 };
 
-let activeSpecimenKey = 'qm';
+const CAPSULE_PRESETS = {
+  vivet: { label: 'PRESET: VIVET HARDWARE DROP', head: 0, upper: 0, lower: 0 },
+  raceway: { label: 'PRESET: LAGOS RACEWAY TOUR', head: 1, upper: 2, lower: 1 },
+  runway: { label: 'PRESET: RUNWAY BOTANICAL', head: 2, upper: 1, lower: 2 },
+  stage: { label: 'PRESET: STREET STAGE UNIFORM', head: 3, upper: 3, lower: 3 }
+};
 
-// DOM Elements
-const specimenStage = document.getElementById('specimen-stage');
-const specimenDisplay = document.getElementById('specimen-display');
-const specimenMainImg = document.getElementById('specimen-main-img');
-const liquidLoupe = document.getElementById('liquid-loupe');
-const loupeZoom = document.getElementById('loupe-zoom');
-const specimenHudLot = document.getElementById('specimen-hud-lot');
-const specimenHudCoords = document.getElementById('specimen-hud-coords');
-const glassRefractSlider = document.getElementById('glass-refract-slider');
-const refractValTag = document.getElementById('refract-val-tag');
+function initZenyxLookArchitect() {
+  const viewAnatomy = document.getElementById('architect-view-anatomy');
+  const viewBuilder = document.getElementById('architect-view-builder');
+  if (!viewAnatomy || !viewBuilder) return;
 
-const specimenCode = document.getElementById('specimen-code');
-const specimenTitle = document.getElementById('specimen-title');
-const specimenDesc = document.getElementById('specimen-desc');
-const specWeave = document.getElementById('spec-weave');
-const specFinish = document.getElementById('spec-finish');
-const specSeam = document.getElementById('spec-seam');
-const specHardware = document.getElementById('spec-hardware');
+  const state = {
+    plateIndex: 0,
+    pinIndex: 1,
+    presetKey: 'vivet',
+    headIdx: 0,
+    upperIdx: 0,
+    lowerIdx: 0
+  };
 
-// Initialize Loupe Zoom Background
-function updateLoupeZoomSource(imgSrc) {
-  if (loupeZoom) {
-    loupeZoom.style.backgroundImage = `url('${imgSrc}')`;
-  }
-}
-updateLoupeZoomSource(SPECIMENS.qm.img);
+  const els = {
+    lotPill: document.getElementById('anatomy-lot-pill'),
+    plateImg: document.getElementById('anatomy-plate-img'),
+    pinNodes: document.getElementById('anatomy-pin-nodes'),
+    thumbs: document.getElementById('anatomy-thumbs'),
+    code: document.getElementById('anatomy-code'),
+    badge: document.getElementById('anatomy-category-badge'),
+    title: document.getElementById('anatomy-title'),
+    desc: document.getElementById('anatomy-desc'),
+    pinCards: document.getElementById('anatomy-pin-cards'),
+    activePin: document.getElementById('active-pin-indicator'),
+    silhouette: document.getElementById('anatomy-silhouette'),
+    fabric: document.getElementById('anatomy-fabric'),
+    hardware: document.getElementById('anatomy-hardware'),
+    provenance: document.getElementById('anatomy-provenance')
+  };
 
-// --------------------------------------------------------------------------
-// LIQUID GLASS LOUPE CURSOR CONTROLLER (dashersw/liquid-glass-js inspired)
-// --------------------------------------------------------------------------
-let targetLoupeX = 0;
-let targetLoupeY = 0;
-let currentLoupeX = 0;
-let currentLoupeY = 0;
-let isLoupeHovered = false;
-let loupeRafId = null;
-
-function renderLoupe() {
-  if (!isLoupeHovered && Math.abs(targetLoupeX - currentLoupeX) < 0.1 && Math.abs(targetLoupeY - currentLoupeY) < 0.1) {
-    loupeRafId = null;
-    return;
-  }
-
-  // Smooth lerp for liquid inertia
-  currentLoupeX += (targetLoupeX - currentLoupeX) * 0.22;
-  currentLoupeY += (targetLoupeY - currentLoupeY) * 0.22;
-
-  if (liquidLoupe && specimenDisplay) {
-    liquidLoupe.style.transform = `translate(${currentLoupeX}px, ${currentLoupeY}px) translate(-50%, -50%)`;
-
-    // Map percentage to zoom background
-    const rect = specimenDisplay.getBoundingClientRect();
-    const pctX = Math.max(0, Math.min(100, (currentLoupeX / rect.width) * 100));
-    const pctY = Math.max(0, Math.min(100, (currentLoupeY / rect.height) * 100));
-    if (loupeZoom) {
-      loupeZoom.style.backgroundPosition = `${pctX}% ${pctY}%`;
+  function dispatchBrief(summaryText, scopeLabel) {
+    const drawer = document.getElementById('commission-drawer');
+    const textarea = drawer?.querySelector('textarea');
+    const select = drawer?.querySelector('select');
+    if (select && scopeLabel) {
+      const opt = Array.from(select.options).find((o) => o.textContent.includes(scopeLabel));
+      if (opt) select.value = opt.value;
     }
-
-    if (specimenHudCoords) {
-      specimenHudCoords.textContent = `LOUPE: ${Math.round(currentLoupeX)}px, ${Math.round(currentLoupeY)}px // MAG: 2.8X`;
+    if (textarea) {
+      textarea.value = summaryText;
+      textarea.focus();
     }
+    drawer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    foley.tick(1800, 0.08);
   }
 
-  loupeRafId = requestAnimationFrame(renderLoupe);
-}
+  function renderPinSelection() {
+    const plate = ANATOMY_PLATES[state.plateIndex];
+    const activePin = plate.pins[state.pinIndex] || plate.pins[0];
+    if (els.activePin) els.activePin.textContent = `PIN ${activePin.id} ACTIVE`;
 
-function handleDisplayPointer(e) {
-  if (!specimenDisplay) return;
-  const rect = specimenDisplay.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-  targetLoupeX = clientX - rect.left;
-  targetLoupeY = clientY - rect.top;
-
-  if (!isLoupeHovered) {
-    isLoupeHovered = true;
-    specimenDisplay.classList.add('is-active');
-  }
-
-  if (!loupeRafId) {
-    loupeRafId = requestAnimationFrame(renderLoupe);
-  }
-}
-
-if (specimenDisplay) {
-  specimenDisplay.addEventListener('mousemove', handleDisplayPointer);
-  specimenDisplay.addEventListener('mouseenter', handleDisplayPointer);
-  specimenDisplay.addEventListener('mouseleave', () => {
-    isLoupeHovered = false;
-    specimenDisplay.classList.remove('is-active');
-  });
-
-  specimenDisplay.addEventListener('touchstart', (e) => {
-    handleDisplayPointer(e);
-  }, { passive: true });
-
-  specimenDisplay.addEventListener('touchmove', (e) => {
-    handleDisplayPointer(e);
-  }, { passive: true });
-
-  specimenDisplay.addEventListener('touchend', () => {
-    isLoupeHovered = false;
-    specimenDisplay.classList.remove('is-active');
-  });
-}
-
-// Optical Refraction Index Slider
-if (glassRefractSlider && refractValTag && liquidLoupe) {
-  glassRefractSlider.addEventListener('input', (e) => {
-    const val = parseFloat(e.target.value) / 100;
-    let label = 'CROWN';
-    if (val >= 1.70) label = 'SAPPHIRE';
-    else if (val >= 1.50) label = 'FLINT';
-    else if (val < 1.30) label = 'AIR / VACUUM';
-
-    refractValTag.textContent = `η ${val.toFixed(2)} (${label})`;
-
-    // Dynamically modulate caustic blur and contrast
-    const blurPx = (val * 5.2).toFixed(1);
-    const contrastVal = (1.0 + (val - 1.0) * 0.2).toFixed(2);
-    liquidLoupe.style.backdropFilter = `blur(${blurPx}px) contrast(${contrastVal}) brightness(1.08) saturate(1.2)`;
-    foley.tick(1200 + val * 200, 0.05);
-  });
-}
-
-// --------------------------------------------------------------------------
-// SPECIMEN SWITCHER CONTROLLER
-// --------------------------------------------------------------------------
-document.querySelectorAll('#specimen-switcher .model-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.specimen;
-    const data = SPECIMENS[key];
-    if (!data) return;
-
-    activeSpecimenKey = key;
-    document.querySelectorAll('#specimen-switcher .model-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    // Cross-fade image
-    if (specimenMainImg) {
-      specimenMainImg.style.opacity = '0';
-      setTimeout(() => {
-        specimenMainImg.src = data.img;
-        updateLoupeZoomSource(data.img);
-        specimenMainImg.style.opacity = '1';
-      }, 160);
-    }
-
-    if (specimenCode) specimenCode.textContent = data.code;
-    if (specimenTitle) specimenTitle.textContent = data.title;
-    if (specimenDesc) specimenDesc.textContent = data.desc;
-    if (specWeave) specWeave.textContent = data.weave;
-    if (specFinish) specFinish.textContent = data.finish;
-    if (specSeam) specSeam.textContent = data.seam;
-    if (specHardware) specHardware.textContent = data.hardware;
-    if (specimenHudLot) specimenHudLot.textContent = data.hudLot;
-
-    foley.click(1250);
-  });
-});
-
-// --------------------------------------------------------------------------
-// ATELIER FOLEY PROCEDURAL AUDIO SYNTHESIZER (Web Audio API)
-// --------------------------------------------------------------------------
-class AtelierFoleySynth {
-  constructor() {
-    this.ctx = null;
-  }
-
-  ensureContext() {
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) this.ctx = new AudioCtx();
-    }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
-  }
-
-  // Heavy tailor forged shears cut
-  shear() {
-    this.ensureContext();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-
-    // White noise scrape
-    const bufferSize = this.ctx.sampleRate * 0.18;
-    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
-    }
-
-    const whiteNoise = this.ctx.createBufferSource();
-    whiteNoise.buffer = noiseBuffer;
-
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(2400, now);
-    filter.frequency.exponentialRampToValueAtTime(800, now + 0.16);
-    filter.Q.value = 4.0;
-
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(0.01, now);
-    gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-    whiteNoise.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    // Sharp metallic blade strike tone
-    const osc = this.ctx.createOscillator();
-    const oscGain = this.ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(1420, now);
-    osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);
-
-    oscGain.gain.setValueAtTime(0.18, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-    osc.connect(oscGain);
-    oscGain.connect(this.ctx.destination);
-
-    whiteNoise.start(now);
-    osc.start(now);
-    whiteNoise.stop(now + 0.2);
-    osc.stop(now + 0.1);
-  }
-
-  // Industrial pneumatic steam iron hiss
-  steam() {
-    this.ensureContext();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const duration = 0.55;
-
-    const bufferSize = Math.floor(this.ctx.sampleRate * duration);
-    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = Math.random() * 2 - 1;
-    }
-
-    const noise = this.ctx.createBufferSource();
-    noise.buffer = noiseBuffer;
-
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(3800, now);
-    filter.frequency.exponentialRampToValueAtTime(1200, now + duration);
-
-    const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(0.02, now);
-    gain.gain.linearRampToValueAtTime(0.28, now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    noise.start(now);
-    noise.stop(now + duration);
-  }
-
-  // Heavy wooden loom shuttle and warp click
-  loom() {
-    this.ensureContext();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-
-    const osc1 = this.ctx.createOscillator();
-    const gain1 = this.ctx.createGain();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(260, now);
-    osc1.frequency.exponentialRampToValueAtTime(75, now + 0.12);
-    gain1.gain.setValueAtTime(0.35, now);
-    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-    osc1.connect(gain1);
-    gain1.connect(this.ctx.destination);
-
-    const osc2 = this.ctx.createOscillator();
-    const gain2 = this.ctx.createGain();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(680, now + 0.06);
-    osc2.frequency.exponentialRampToValueAtTime(180, now + 0.18);
-    gain2.gain.setValueAtTime(0.22, now + 0.06);
-    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-    osc2.connect(gain2);
-    gain2.connect(this.ctx.destination);
-
-    osc1.start(now);
-    osc1.stop(now + 0.14);
-    osc2.start(now + 0.06);
-    osc2.stop(now + 0.2);
-  }
-
-  // Rapid metallic YKK zipper pull
-  zipper() {
-    this.ensureContext();
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const clicks = 8;
-    for (let i = 0; i < clicks; i++) {
-      const t = now + i * 0.022;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(1100 + i * 140, t);
-      gain.gain.setValueAtTime(0.08, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.018);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.02);
-    }
-  }
-}
-
-const atelierFoley = new AtelierFoleySynth();
-
-document.querySelectorAll('.btn-foley').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const foleyType = btn.dataset.foley;
-    if (typeof atelierFoley[foleyType] === 'function') {
-      atelierFoley[foleyType]();
-    }
-    btn.classList.add('playing');
-    setTimeout(() => btn.classList.remove('playing'), 220);
-  });
-});
-
-// --------------------------------------------------------------------------
-// LIQUID CHROME STAR EMBLEM CRUCIBLE (collidingScopes/liquid-logo inspired)
-// Interactive 2D fluid spring-physics star simulation
-// --------------------------------------------------------------------------
-const liquidStarCanvas = document.getElementById('liquid-star-canvas');
-let crucibleMode = 'chrome'; // 'chrome' | 'ferro' | 'glass'
-
-function initLiquidStarCrucible() {
-  if (!liquidStarCanvas) return;
-  const ctx = liquidStarCanvas.getContext('2d');
-  if (!ctx) return;
-
-  const dpr = window.devicePixelRatio || 1;
-  const width = liquidStarCanvas.clientWidth || 340;
-  const height = liquidStarCanvas.clientHeight || 180;
-  liquidStarCanvas.width = width * dpr;
-  liquidStarCanvas.height = height * dpr;
-  ctx.scale(dpr, dpr);
-
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const outerR = Math.min(width, height) * 0.38;
-  const innerR = outerR * 0.22;
-  const numPoints = 32;
-
-  // Generate 4-pointed star base geometry with high resolution
-  const basePoints = [];
-  const points = [];
-
-  for (let i = 0; i < numPoints; i++) {
-    const angle = (i / numPoints) * Math.PI * 2 - Math.PI / 2;
-    // 4 sharp peaks at 0, pi/2, pi, 3pi/2
-    const cos4 = Math.cos(4 * angle);
-    const r = innerR + (outerR - innerR) * Math.pow(Math.max(0, cos4), 1.6);
-    const bx = centerX + Math.cos(angle) * r;
-    const by = centerY + Math.sin(angle) * r;
-
-    basePoints.push({ x: bx, y: by, r });
-    points.push({
-      x: bx,
-      y: by,
-      vx: 0,
-      vy: 0,
-      angle
+    els.pinNodes?.querySelectorAll('.garment-pin').forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === state.pinIndex);
+    });
+    els.pinCards?.querySelectorAll('.pin-spec-item').forEach((card, idx) => {
+      card.classList.toggle('active', idx === state.pinIndex);
     });
   }
 
-  let mouseX = -1000;
-  let mouseY = -1000;
-  let prevMouseX = -1000;
-  let prevMouseY = -1000;
-  let isPointerDown = false;
-
-  function updatePointer(e) {
-    const rect = liquidStarCanvas.getBoundingClientRect();
-    const cx = e.touches ? e.touches[0].clientX : e.clientX;
-    const cy = e.touches ? e.touches[0].clientY : e.clientY;
-    prevMouseX = mouseX;
-    prevMouseY = mouseY;
-    mouseX = cx - rect.left;
-    mouseY = cy - rect.top;
+  function selectPin(index) {
+    state.pinIndex = index;
+    renderPinSelection();
+    foley.tick(1450 + index * 120, 0.04);
   }
 
-  liquidStarCanvas.addEventListener('mousemove', updatePointer);
-  liquidStarCanvas.addEventListener('mousedown', (e) => {
-    isPointerDown = true;
-    updatePointer(e);
-    atelierFoley.loom();
-  });
-  window.addEventListener('mouseup', () => { isPointerDown = false; });
-  liquidStarCanvas.addEventListener('mouseleave', () => {
-    mouseX = -1000;
-    mouseY = -1000;
+  function renderThumbs() {
+    if (!els.thumbs) return;
+    els.thumbs.innerHTML = ANATOMY_PLATES.map((plate, idx) => `
+      <button type="button" class="anatomy-thumb-btn ${idx === state.plateIndex ? 'active' : ''}" data-plate-idx="${idx}">
+        <img src="${plate.img}" alt="${plate.shortLabel}" loading="lazy" />
+        <div class="anatomy-thumb-meta">
+          <span>0${idx + 1}</span>
+          <strong>${plate.shortLabel}</strong>
+        </div>
+      </button>
+    `).join('');
+
+    els.thumbs.querySelectorAll('.anatomy-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextIdx = Number(btn.dataset.plateIdx || 0);
+        if (nextIdx === state.plateIndex) return;
+        state.plateIndex = nextIdx;
+        state.pinIndex = 0;
+        renderAnatomyPlate();
+        foley.click(1020);
+      });
+    });
+  }
+
+  function renderAnatomyPlate() {
+    const plate = ANATOMY_PLATES[state.plateIndex];
+    if (!plate) return;
+
+    if (els.plateImg) {
+      els.plateImg.style.opacity = '0.35';
+      els.plateImg.src = plate.img;
+      els.plateImg.alt = plate.title;
+      els.plateImg.onload = () => { els.plateImg.style.opacity = '1'; };
+    }
+
+    if (els.lotPill) els.lotPill.textContent = plate.lotPill;
+    if (els.code) els.code.textContent = plate.code;
+    if (els.badge) els.badge.textContent = plate.badge;
+    if (els.title) els.title.textContent = plate.title;
+    if (els.desc) els.desc.textContent = plate.desc;
+    if (els.silhouette) els.silhouette.textContent = plate.silhouette;
+    if (els.fabric) els.fabric.textContent = plate.fabric;
+    if (els.hardware) els.hardware.textContent = plate.hardware;
+    if (els.provenance) els.provenance.textContent = plate.provenance;
+
+    if (els.pinNodes) {
+      els.pinNodes.innerHTML = plate.pins.map((pin, idx) => `
+        <button type="button" class="garment-pin ${pin.x > 55 ? 'pin-left' : ''} ${idx === state.pinIndex ? 'is-active' : ''}"
+          style="left: ${pin.x}%; top: ${pin.y}%;" data-pin-idx="${idx}" aria-label="Pin ${pin.id}: ${pin.label}">
+          <span>${pin.id}</span>
+          <span class="pin-callout-pill">${pin.label.toUpperCase()}</span>
+        </button>
+      `).join('');
+
+      els.pinNodes.querySelectorAll('.garment-pin').forEach((btn) => {
+        const idx = Number(btn.dataset.pinIdx || 0);
+        btn.addEventListener('click', () => selectPin(idx));
+        btn.addEventListener('mouseenter', () => {
+          if (state.pinIndex !== idx) selectPin(idx);
+        });
+      });
+    }
+
+    if (els.pinCards) {
+      els.pinCards.innerHTML = plate.pins.map((pin, idx) => `
+        <button type="button" class="pin-spec-item ${idx === state.pinIndex ? 'active' : ''}" data-pin-idx="${idx}">
+          <span class="pin-spec-num">${pin.id}</span>
+          <span class="pin-spec-copy">
+            <strong>${pin.label}</strong>
+            <span>${pin.detail}</span>
+          </span>
+        </button>
+      `).join('');
+
+      els.pinCards.querySelectorAll('.pin-spec-item').forEach((card) => {
+        card.addEventListener('click', () => selectPin(Number(card.dataset.pinIdx || 0)));
+      });
+    }
+
+    renderThumbs();
+    renderPinSelection();
+  }
+
+  function renderBuilderLook() {
+    const head = CAPSULE_SLOTS.head[state.headIdx];
+    const upper = CAPSULE_SLOTS.upper[state.upperIdx];
+    const lower = CAPSULE_SLOTS.lower[state.lowerIdx];
+
+    const updates = [
+      ['builder-head-img', 'src', head.img],
+      ['builder-head-title', 'textContent', head.title],
+      ['builder-head-tag', 'textContent', head.tag],
+      ['builder-upper-img', 'src', upper.img],
+      ['builder-upper-title', 'textContent', upper.title],
+      ['builder-upper-tag', 'textContent', upper.tag],
+      ['builder-lower-img', 'src', lower.img],
+      ['builder-lower-title', 'textContent', lower.title],
+      ['builder-lower-tag', 'textContent', lower.tag],
+      ['spec-b-head', 'textContent', head.title],
+      ['spec-b-upper', 'textContent', upper.title],
+      ['spec-b-lower', 'textContent', lower.title],
+      ['spec-b-hardware', 'textContent', `${upper.spec} • ${lower.spec} • ${head.spec}`],
+      ['builder-look-id', 'textContent', `LOOK #ZNX-${state.headIdx + 1}${state.upperIdx + 1}${state.lowerIdx + 1} // CUSTOM CAPSULE SHEET`]
+    ];
+
+    updates.forEach(([id, prop, val]) => {
+      const node = document.getElementById(id);
+      if (node) node[prop] = val;
+    });
+  }
+
+  function switchMode(mode) {
+    const isBuilder = mode === 'builder';
+    viewAnatomy.hidden = isBuilder;
+    viewBuilder.hidden = !isBuilder;
+    document.querySelectorAll('.btn-arch-mode').forEach((btn) => {
+      const active = btn.dataset.archMode === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    foley.click(isBuilder ? 1240 : 960);
+  }
+
+  function cycleSlot(slotKey, delta) {
+    const pool = CAPSULE_SLOTS[slotKey];
+    const idxProp = `${slotKey}Idx`;
+    state[idxProp] = (state[idxProp] + delta + pool.length) % pool.length;
+    const presetLbl = document.getElementById('builder-preset-label');
+    if (presetLbl) presetLbl.textContent = 'PRESET: CUSTOM STUDIO MIX';
+    document.querySelectorAll('#builder-presets .model-btn').forEach((b) => b.classList.remove('active'));
+    renderBuilderLook();
+    foley.tick(1150, 0.045);
+  }
+
+  // Bind mode tabs
+  document.querySelectorAll('.btn-arch-mode').forEach((btn) => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.archMode));
   });
 
-  liquidStarCanvas.addEventListener('touchstart', (e) => {
-    isPointerDown = true;
-    updatePointer(e);
-    atelierFoley.loom();
-  }, { passive: true });
-  liquidStarCanvas.addEventListener('touchmove', updatePointer, { passive: true });
-  liquidStarCanvas.addEventListener('touchend', () => {
-    isPointerDown = false;
-    mouseX = -1000;
-    mouseY = -1000;
+  // Bind Anatomy actions
+  document.getElementById('anatomy-zoom-btn')?.addEventListener('click', () => {
+    const plate = ANATOMY_PLATES[state.plateIndex];
+    openLightbox(plate.img, plate.title, plate.lotPill);
   });
 
-  // Mode buttons
-  document.querySelectorAll('.btn-crucible-mode').forEach((btn) => {
+  document.getElementById('btn-send-to-builder')?.addEventListener('click', () => {
+    const plate = ANATOMY_PLATES[state.plateIndex];
+    if (typeof plate.builderUpperIdx === 'number') state.upperIdx = plate.builderUpperIdx;
+    if (typeof plate.builderLowerIdx === 'number') state.lowerIdx = plate.builderLowerIdx;
+    switchMode('builder');
+    renderBuilderLook();
+  });
+
+  document.getElementById('btn-brief-anatomy')?.addEventListener('click', () => {
+    const plate = ANATOMY_PLATES[state.plateIndex];
+    const activePin = plate.pins[state.pinIndex] || plate.pins[0];
+    dispatchBrief(
+      `Reference Piece: ${plate.title} (${plate.code})
+Focus Detail: ${activePin.label} — ${plate.hardware}
+Target Silhouette: ${plate.silhouette}`,
+      'Cut-and-Sew'
+    );
+  });
+
+  // Bind Builder slot controls & presets
+  ['head', 'upper', 'lower'].forEach((slot) => {
+    document.getElementById(`builder-${slot}-prev`)?.addEventListener('click', () => cycleSlot(slot, -1));
+    document.getElementById(`builder-${slot}-next`)?.addEventListener('click', () => cycleSlot(slot, 1));
+  });
+
+  document.querySelectorAll('#builder-presets .model-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.btn-crucible-mode').forEach((b) => b.classList.remove('active'));
+      const preset = CAPSULE_PRESETS[btn.dataset.preset];
+      if (!preset) return;
+      state.headIdx = preset.head;
+      state.upperIdx = preset.upper;
+      state.lowerIdx = preset.lower;
+      document.querySelectorAll('#builder-presets .model-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      crucibleMode = btn.dataset.mode || 'chrome';
-      atelierFoley.shear();
+      const presetLbl = document.getElementById('builder-preset-label');
+      if (presetLbl) presetLbl.textContent = preset.label;
+      renderBuilderLook();
+      foley.click(1080);
     });
   });
 
-  let time = 0;
+  document.getElementById('btn-shuffle-look')?.addEventListener('click', () => {
+    state.headIdx = (state.headIdx + 1 + Math.floor(Math.random() * 2)) % CAPSULE_SLOTS.head.length;
+    state.upperIdx = (state.upperIdx + 1 + Math.floor(Math.random() * 3)) % CAPSULE_SLOTS.upper.length;
+    state.lowerIdx = (state.lowerIdx + 1 + Math.floor(Math.random() * 2)) % CAPSULE_SLOTS.lower.length;
+    document.querySelectorAll('#builder-presets .model-btn').forEach((b) => b.classList.remove('active'));
+    const presetLbl = document.getElementById('builder-preset-label');
+    if (presetLbl) presetLbl.textContent = 'PRESET: SHUFFLED ATELIER MIX';
+    renderBuilderLook();
+    foley.tick(1600, 0.06);
+  });
 
-  function animate() {
-    time += 0.028;
-    ctx.clearRect(0, 0, width, height);
+  document.getElementById('btn-dispatch-look')?.addEventListener('click', () => {
+    const head = CAPSULE_SLOTS.head[state.headIdx];
+    const upper = CAPSULE_SLOTS.upper[state.upperIdx];
+    const lower = CAPSULE_SLOTS.lower[state.lowerIdx];
+    dispatchBrief(
+      `Custom Zenyx Look Direction:
+• Head/Carry: ${head.title}
+• Upper: ${upper.title}
+• Lower/Footwear: ${lower.title}
+• Hardware Notes: ${upper.spec} paired with ${lower.spec}`,
+      'Full Streetwear'
+    );
+  });
 
-    // Physics update
-    const mouseVx = (mouseX - prevMouseX) * 0.35;
-    const mouseVy = (mouseY - prevMouseY) * 0.35;
-    const interactRadius = isPointerDown ? 75 : 55;
-
-    for (let i = 0; i < numPoints; i++) {
-      const p = points[i];
-      const bp = basePoints[i];
-
-      // Subtle organic liquid idle wave
-      const idleWave = Math.sin(time * 2 + i * 0.4) * 1.5;
-      const targetX = bp.x + Math.cos(p.angle) * idleWave;
-      const targetY = bp.y + Math.sin(p.angle) * idleWave;
-
-      // Mouse displacement
-      const dx = mouseX - p.x;
-      const dy = mouseY - p.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < interactRadius && dist > 0) {
-        const force = (1 - dist / interactRadius) * (isPointerDown ? 18 : 10);
-        p.vx -= (dx / dist) * force - mouseVx * 0.4;
-        p.vy -= (dy / dist) * force - mouseVy * 0.4;
-      }
-
-      // Spring restorative tension + viscous friction damping
-      const tension = 0.075;
-      const friction = 0.86;
-      p.vx += (targetX - p.x) * tension;
-      p.vy += (targetY - p.y) * tension;
-      p.vx *= friction;
-      p.vy *= friction;
-
-      p.x += p.vx;
-      p.y += p.vy;
-    }
-
-    // Draw Smooth Spline Star
-    ctx.beginPath();
-    ctx.moveTo(points[0].x, points[0].y);
-    for (let i = 0; i < numPoints; i++) {
-      const p1 = points[i];
-      const p2 = points[(i + 1) % numPoints];
-      const midX = (p1.x + p2.x) / 2;
-      const midY = (p1.y + p2.y) / 2;
-      ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
-    }
-    ctx.closePath();
-
-    // Mode-specific liquid chrome / ferrofluid / glass styling
-    if (crucibleMode === 'chrome') {
-      const grad = ctx.createLinearGradient(0, centerY - outerR, width, centerY + outerR);
-      grad.addColorStop(0, '#EAE9E6');
-      grad.addColorStop(0.35, '#8C8882');
-      grad.addColorStop(0.5, '#FFFFFF');
-      grad.addColorStop(0.7, '#24211D');
-      grad.addColorStop(1, '#B0ACA6');
-      ctx.fillStyle = grad;
-      ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
-      ctx.shadowBlur = 18;
-      ctx.fill();
-
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.stroke();
-    } else if (crucibleMode === 'ferro') {
-      const rad = ctx.createRadialGradient(centerX, centerY, 5, centerX, centerY, outerR);
-      rad.addColorStop(0, '#151312');
-      rad.addColorStop(0.7, '#080706');
-      rad.addColorStop(1, '#9E1B1B');
-      ctx.fillStyle = rad;
-      ctx.shadowColor = 'rgba(158, 27, 27, 0.65)';
-      ctx.shadowBlur = 24;
-      ctx.fill();
-
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#9E1B1B';
-      ctx.stroke();
-    } else if (crucibleMode === 'glass') {
-      const grad = ctx.createLinearGradient(centerX - outerR, centerY - outerR, centerX + outerR, centerY + outerR);
-      grad.addColorStop(0, 'rgba(0, 229, 255, 0.45)');
-      grad.addColorStop(0.5, 'rgba(255, 255, 255, 0.65)');
-      grad.addColorStop(1, 'rgba(255, 0, 128, 0.45)');
-      ctx.fillStyle = grad;
-      ctx.shadowColor = 'rgba(0, 229, 255, 0.55)';
-      ctx.shadowBlur = 20;
-      ctx.fill();
-
-      ctx.lineWidth = 2.0;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.stroke();
-    }
-
-    requestAnimationFrame(animate);
-  }
-
-  requestAnimationFrame(animate);
+  renderAnatomyPlate();
+  renderBuilderLook();
 }
 
-// Start liquid star crucible on load
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initLiquidStarCrucible);
+  document.addEventListener('DOMContentLoaded', initZenyxLookArchitect);
 } else {
-  initLiquidStarCrucible();
+  initZenyxLookArchitect();
 }
+
 /* ==========================================================================
    7. CAD-TO-REALITY CALIPER SCRUBBER (4 CASES)
    ========================================================================== */

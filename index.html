@@ -10,8 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
-  <!-- Three.js for 360° Studio Turntable -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
   <!-- Muslin Paper Grain -->
@@ -45,7 +43,7 @@
         <span class="toby-divider" aria-hidden="true"></span>
         <a href="#caliper-section" class="toby-link">Caliper CAD</a>
         <span class="toby-divider" aria-hidden="true"></span>
-        <a href="#turntable-3d" class="toby-link">Atelier Lab</a>
+        <a href="#turntable-3d" class="toby-link">Look Architect</a>
         <span class="toby-divider" aria-hidden="true"></span>
         <a href="#master-vault" class="toby-link">Archive</a>
       </nav>
@@ -304,7 +302,7 @@
         <span>•</span>
         <span>04 // JSTR (LIN) — "LOST IN YOUR LOVE" &amp; "LOVE LETTER" SUITS</span>
         <span>•</span>
-        <span>05 // 360° SPINNING 3D STUDIO TURNTABLE ACTIVE BELOW</span>
+        <span>05 // HARDWARE ANATOMY PINS &amp; CAPSULE LOOK ARCHITECT BELOW</span>
         <span>•</span>
         <span>06 // CLBM NORTHERN CALLIGRAPHY POLO CAPSULE</span>
         <span>•</span>
@@ -315,103 +313,181 @@
     </div>
 
     <!-- ===================================================================
-         NEW: 360° SPINNING 3D STUDIO TURNTABLE (TRIPO AI READY)
+         02 // ZENYX CUT-AND-SEW HARDWARE ANATOMY & CAPSULE LOOK ARCHITECT
          =================================================================== -->
-    <section class="section-block specimen-lab-section stagger-section" id="turntable-3d">
+    <section class="section-block look-architect-section stagger-section" id="turntable-3d">
       <div class="section-header reveal-child">
         <div>
-          <span class="section-index">INTERACTIVE INSTRUMENT 02 // TACTILE ANATOMY</span>
-          <h2 class="section-title">LIQUID GLASS SPECIMEN LAB &amp; TEXTILE ANATOMY</h2>
+          <span class="section-index">INTERACTIVE INSTRUMENT 02 // CUT-AND-SEW ARCHITECTURE</span>
+          <h2 class="section-title">HARDWARE ANATOMY &amp; CAPSULE LOOK ARCHITECT</h2>
         </div>
-        <div class="lab-controls">
-          <div class="foley-hud-group">
-            <span class="foley-label">ATELIER FOLEY:</span>
-            <button class="hud-btn btn-foley" data-foley="shear" title="Play tailored forged shears cut">[ ✂ SHEAR ]</button>
-            <button class="hud-btn btn-foley" data-foley="steam" title="Play industrial pneumatic steam press">[ ♨ STEAM ]</button>
-            <button class="hud-btn btn-foley" data-foley="loom" title="Play heavy loom warp tension snap">[ ☵ LOOM ]</button>
-            <button class="hud-btn btn-foley" data-foley="zipper" title="Play heavy metal YKK zipper pull">[ ⚡ ZIPPER ]</button>
-          </div>
+        <div class="architect-mode-tabs" role="tablist" aria-label="Studio Instrument Mode">
+          <button type="button" class="hud-btn btn-arch-mode active" data-arch-mode="anatomy" role="tab" aria-selected="true">[ 01 // HARDWARE ANATOMY ]</button>
+          <button type="button" class="hud-btn btn-arch-mode" data-arch-mode="builder" role="tab" aria-selected="false">[ 02 // CAPSULE LOOK BUILDER ]</button>
         </div>
       </div>
 
-      <div class="specimen-lab-grid reveal-child">
-        <!-- Interactive Liquid Glass Specimen Stage -->
-        <div class="specimen-stage-wrapper" id="specimen-stage">
-          <div class="specimen-display" id="specimen-display">
-            <img 
-              id="specimen-main-img" 
-              src="./assets/images/qing_madi_tracksuit_1.jpg" 
-              alt="Zenyx Haute Couture Specimen" 
-              class="specimen-img"
-            />
-            
-            <!-- Liquid Glass Interactive Refraction Lens (Magnifier) -->
-            <div class="liquid-glass-loupe" id="liquid-loupe" aria-hidden="true">
-              <div class="loupe-inner-zoom" id="loupe-zoom"></div>
-              <div class="loupe-crosshair"></div>
-              <div class="loupe-reticle-ring"></div>
-            </div>
+      <!-- MODE 01: HOTSPOTTED STUDIO GARMENT & HARDWARE BREAKDOWN -->
+      <div class="architect-grid reveal-child" id="architect-view-anatomy">
+        <div class="architect-stage-card">
+          <div class="architect-stage-bar">
+            <span class="hud-pill pill-lot" id="anatomy-lot-pill">PLATE #ZNX-01 // CAST HARDWARE OUTERWEAR</span>
+            <span class="stage-bar-hint">SELECT NUMBERED PINS TO INSPECT CONSTRUCTION</span>
+            <button type="button" class="hud-btn btn-stage-zoom" id="anatomy-zoom-btn" title="Inspect high-res studio plate">[ + ZOOM PLATE ]</button>
+          </div>
 
-            <!-- Stage HUD Overlay Badges -->
-            <div class="specimen-hud-overlay">
-              <span class="hud-pill pill-lot" id="specimen-hud-lot">SPECIMEN #QM-480 // HIGH-STREET METALLIC</span>
-              <span class="hud-pill pill-coords" id="specimen-hud-coords">LOUPE: 000px, 000px // MAG: 2.8X</span>
-              <span class="hud-pill pill-hint">HOVER &amp; GLIDE FOR LIQUID GLASS MACRO INSPECTION</span>
-            </div>
+          <div class="anatomy-stage" id="anatomy-stage">
+            <span class="anatomy-crosshair cross-tl" aria-hidden="true">+</span>
+            <span class="anatomy-crosshair cross-tr" aria-hidden="true">+</span>
+            <span class="anatomy-crosshair cross-bl" aria-hidden="true">+</span>
+            <span class="anatomy-crosshair cross-br" aria-hidden="true">+</span>
 
-            <!-- Optical Dispersion Glass Slider -->
-            <div class="specimen-slider-bar">
-              <span class="slider-tag">REFRACTION η 1.00</span>
-              <input type="range" id="glass-refract-slider" min="100" max="242" value="152" title="Adjust optical refraction index of liquid glass loupe" />
-              <span class="slider-tag" id="refract-val-tag">η 1.52 (FLINT)</span>
+            <div class="anatomy-pin-layer" id="anatomy-pin-layer">
+              <img
+                id="anatomy-plate-img"
+                src="./assets/images/zenyx_studio_1789541498_3987284023027317586_58038908946.jpg"
+                alt="Zenyx Studio Hardware Garment Plate"
+                class="anatomy-img"
+              />
+              <div id="anatomy-pin-nodes" class="anatomy-pin-nodes"></div>
             </div>
+          </div>
+
+          <div class="anatomy-thumb-strip" id="anatomy-thumbs" aria-label="Studio Garment Plates"></div>
+        </div>
+
+        <aside class="architect-console">
+          <div class="spec-card architect-spec-card">
+            <div class="spec-card-header">
+              <span id="anatomy-code">PLATE #01 // VIVET OUTERWEAR</span>
+              <span class="badge-verified" id="anatomy-category-badge">HARDWARE CUTOUT</span>
+            </div>
+            <h3 id="anatomy-title">Vivet Fur-Trim Cast Sigil Bomber</h3>
+            <p id="anatomy-desc">
+              Cropped heavyweight canvas bomber anchored by six bespoke cast metal sigil clasps along the center front, topped with a sculpted faux-Mongolian fur collar and matching brushed-fur cuffs.
+            </p>
+
+            <div class="pin-inspector-header">
+              <span>CONSTRUCTION CALLOUT PINS (01–04)</span>
+              <span id="active-pin-indicator">PIN 02 ACTIVE</span>
+            </div>
+            <div class="pin-inspector-list" id="anatomy-pin-cards"></div>
+
+            <dl class="spec-table">
+              <div><dt>SILHOUETTE CUT</dt><dd id="anatomy-silhouette">Boxy Cropped Drop-Shoulder</dd></div>
+              <div><dt>FABRICATION</dt><dd id="anatomy-fabric">Heavy Washed Canvas + Brushed Fur Trim</dd></div>
+              <div><dt>HARDWARE / TRIM</dt><dd id="anatomy-hardware">6x Cast Alloy Sigil Clasps + Waist Rivets</dd></div>
+              <div><dt>ATELIER ORIGIN</dt><dd id="anatomy-provenance">Zenyx Studio Flat-Lay Spec // Lagos</dd></div>
+            </dl>
+
+            <div class="architect-cta-row">
+              <button type="button" class="hud-btn btn-architect-primary" id="btn-send-to-builder">[ LOAD IN LOOK BUILDER → ]</button>
+              <button type="button" class="hud-btn" id="btn-brief-anatomy">[ BRIEF SIMILAR PIECE ↓ ]</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- MODE 02: INTERACTIVE 3-SLOT ZENYX CAPSULE LOOK BUILDER -->
+      <div class="architect-grid reveal-child" id="architect-view-builder" hidden>
+        <div class="architect-stage-card lookboard-stage-card">
+          <div class="architect-stage-bar">
+            <span class="hud-pill pill-lot" id="builder-look-id">LOOK #ZNX-C01 // CUSTOM CAPSULE SHEET</span>
+            <span class="stage-bar-hint" id="builder-preset-label">PRESET: VIVET HARDWARE DROP</span>
+            <button type="button" class="hud-btn btn-stage-zoom" id="btn-shuffle-look">[ ↻ SHUFFLE LOOK ]</button>
+          </div>
+
+          <div class="lookboard-triptych">
+            <article class="look-slot" data-slot="head">
+              <div class="look-slot-head">
+                <span>01 // HEAD / CARRY</span>
+                <div class="slot-arrows">
+                  <button type="button" class="slot-arrow-btn" id="builder-head-prev" aria-label="Previous headwear or bag">‹</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-head-next" aria-label="Next headwear or bag">›</button>
+                </div>
+              </div>
+              <div class="look-slot-canvas">
+                <img id="builder-head-img" src="./assets/images/zenyx_studio_1789541498_3987284027079114818_58038908946.jpg" alt="Selected Zenyx Headwear or Bag" />
+              </div>
+              <div class="look-slot-foot">
+                <strong id="builder-head-title">Vivet Studded Leather Duffle</strong>
+                <span id="builder-head-tag">CAST CLASP + RUBY STUDS</span>
+              </div>
+            </article>
+
+            <article class="look-slot look-slot-featured" data-slot="upper">
+              <div class="look-slot-head">
+                <span>02 // UPPER SILHOUETTE</span>
+                <div class="slot-arrows">
+                  <button type="button" class="slot-arrow-btn" id="builder-upper-prev" aria-label="Previous upper piece">‹</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-upper-next" aria-label="Next upper piece">›</button>
+                </div>
+              </div>
+              <div class="look-slot-canvas">
+                <img id="builder-upper-img" src="./assets/images/zenyx_studio_1789541498_3987284023027317586_58038908946.jpg" alt="Selected Zenyx Upper Silhouette" />
+              </div>
+              <div class="look-slot-foot">
+                <strong id="builder-upper-title">Vivet Fur-Trim Sigil Bomber</strong>
+                <span id="builder-upper-tag">CROPPED CANVAS + MONGOLIAN TRIM</span>
+              </div>
+            </article>
+
+            <article class="look-slot" data-slot="lower">
+              <div class="look-slot-head">
+                <span>03 // LOWER / FOOTWEAR</span>
+                <div class="slot-arrows">
+                  <button type="button" class="slot-arrow-btn" id="builder-lower-prev" aria-label="Previous lower or footwear piece">‹</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-lower-next" aria-label="Next lower or footwear piece">›</button>
+                </div>
+              </div>
+              <div class="look-slot-canvas">
+                <img id="builder-lower-img" src="./assets/images/zenyx_studio_1789541498_3987284020938518223_58038908946.jpg" alt="Selected Zenyx Lower or Footwear" />
+              </div>
+              <div class="look-slot-foot">
+                <strong id="builder-lower-title">Vivet Feather-Hem Clasp Denim</strong>
+                <span id="builder-lower-tag">GROMMET GUSSET + FRINGE CUFF</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="lookboard-stitch-bar">
+            <span>ZENYX STUDIO ARCHIVE MIXER // REAL EXTRACTED FLAT-LAY &amp; HARDWARE PIECES</span>
+            <span id="builder-hardware-tally">HARDWARE INDEX: HEAVY METAL + RAW SELVEDGE</span>
           </div>
         </div>
 
-        <!-- Specimen Anatomy & Material Diagnostics Console -->
-        <aside class="specimen-sidebar">
-          <div class="spec-card">
+        <aside class="architect-console">
+          <div class="spec-card architect-spec-card">
             <div class="spec-card-header">
-              <span id="specimen-code">LOT #QM-480-TERRY</span>
-              <span class="badge-verified">ATELIER CERTIFIED</span>
+              <span>CAPSULE COMPOSER // 03 SLOTS</span>
+              <span class="badge-verified">BRIEF-READY LOOK</span>
             </div>
-            <h3 id="specimen-title">Qing Madi KFMD Metallic Concert Tracksuit</h3>
-            <p id="specimen-desc">
-              Custom liquid-chrome foil bonded onto 480 GSM circular-knit French Terry. Engineered with oversized articulated raglan sleeves, anime-patch chest embroidery, and hand-finished satin neck taping.
+            <h3>Assemble a Custom Zenyx Silhouette</h3>
+            <p>
+              Pair Ebun&apos;s cut-and-sew uppers, clasp-fly denim bottoms, and custom headwear or bags to lock in your aesthetic direction before sending a commission brief.
             </p>
 
-            <!-- Specimen Switcher (4 Iconic Garments) -->
-            <div class="model-switcher" id="specimen-switcher">
-              <button class="model-btn active" data-specimen="qm">01 Qing Madi KFMD</button>
-              <button class="model-btn" data-specimen="snowfall">02 Snowfall 88 Polo</button>
-              <button class="model-btn" data-specimen="bleest">03 BLEEST G-Wagon</button>
-              <button class="model-btn" data-specimen="london">04 London Moto Pant</button>
+            <div class="pin-inspector-header">
+              <span>CURATED ARTIST PRESETS</span>
+              <span>ONE-CLICK LOAD</span>
+            </div>
+            <div class="model-switcher" id="builder-presets">
+              <button type="button" class="model-btn active" data-preset="vivet">01 Vivet Hardware Drop</button>
+              <button type="button" class="model-btn" data-preset="raceway">02 Lagos Raceway Tour</button>
+              <button type="button" class="model-btn" data-preset="runway">03 Runway Botanical</button>
+              <button type="button" class="model-btn" data-preset="stage">04 Street Stage Uniform</button>
             </div>
 
-            <!-- Technical Anatomy Spec Matrix -->
             <dl class="spec-table">
-              <div><dt>WEAVE ARCHITECTURE</dt><dd id="spec-weave">480 GSM Loopback French Terry</dd></div>
-              <div><dt>SURFACE COATING</dt><dd id="spec-finish">Liquid Silver Foil Transfer</dd></div>
-              <div><dt>SEAM TOLERANCE</dt><dd id="spec-seam">12mm Triple-Needle Flat-Fell</dd></div>
-              <div><dt>HARDWARE / TRIMS</dt><dd id="spec-hardware">Gunmetal Matte #8 YKK / Star Studs</dd></div>
-              <div><dt>PROVENANCE</dt><dd>Lagos Atelier (6°31'N 3°23'E)</dd></div>
+              <div><dt>01 HEAD / CARRY</dt><dd id="spec-b-head">Vivet Studded Leather Duffle</dd></div>
+              <div><dt>02 UPPER SILHOUETTE</dt><dd id="spec-b-upper">Vivet Fur-Trim Sigil Bomber</dd></div>
+              <div><dt>03 LOWER / FOOTWEAR</dt><dd id="spec-b-lower">Vivet Feather-Hem Clasp Denim</dd></div>
+              <div><dt>COMBINED SPECS</dt><dd id="spec-b-hardware">Cast Chrome Clasps, Ruby Studded Leather, Raw Fringe Denim</dd></div>
             </dl>
 
-            <!-- Interactive Liquid Star Emblem Crucible (collidingScopes/liquid-logo inspired) -->
-            <div class="liquid-logo-crucible">
-              <div class="crucible-header">
-                <span class="crucible-tag">LIQUID CHROME EMBLEM CRUCIBLE</span>
-                <span class="crucible-state" id="crucible-status">[ TOUCH ACTIVE ]</span>
-              </div>
-              <div class="liquid-canvas-wrap">
-                <canvas id="liquid-star-canvas" width="340" height="180" title="Touch or drag to disturb magnetic liquid chrome Zenyx emblem"></canvas>
-              </div>
-              <div class="crucible-modes">
-                <button class="hud-btn btn-crucible-mode active" data-mode="chrome">CHROME</button>
-                <button class="hud-btn btn-crucible-mode" data-mode="ferro">FERROFLUID</button>
-                <button class="hud-btn btn-crucible-mode" data-mode="glass">IRIDESCENT</button>
-              </div>
-            </div>
+            <button type="button" class="submit-magnetic-btn architect-dispatch-btn" id="btn-dispatch-look">
+              <span>SEND THIS SILHOUETTE TO COMMISSION BRIEF ↓</span>
+            </button>
           </div>
         </aside>
       </div>
@@ -654,7 +730,7 @@
 
   <footer class="hud-footer">
     <span>© 2026 ZENYX STUDIO (EBUN) — ALL COMMISSIONED WORKS CREDITED TO RESPECTIVE ARTISTS &amp; LABELS</span>
-    <span>4 PALETTES ENABLED • 360° SPATIAL TURNTABLE ACTIVE • 50+ MASTER ASSETS INDEXED</span>
+    <span>4 PALETTES ENABLED • HARDWARE ANATOMY &amp; LOOK ARCHITECT ACTIVE • 50+ MASTER ASSETS INDEXED</span>
   </footer>
 
   <script type="module" src="./app.js"></script>
