@@ -1,5 +1,5 @@
-import { FoleyEngine } from '../../packages/core-engine/audio-foley.js';
-import { ExperienceController } from '../../packages/core-engine/xray-mode.js';
+import { FoleyEngine } from './core-engine/audio-foley.js';
+import { ExperienceController } from './core-engine/xray-mode.js';
 
 /* ==========================================================================
    0. CORE ENGINE & FOLEY SOUND
