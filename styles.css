@@ -1379,33 +1379,177 @@ html[data-theme="olive"] .stage-flip-btn:hover {
   flex-wrap: wrap;
 }
 
-.turntable-grid {
+/* ==========================================================================
+   LIQUID GLASS SPECIMEN LAB & TEXTILE ANATOMY (APPLE-INSPIRED REFRACTION & FOLEY)
+   ========================================================================== */
+.specimen-lab-section {
+  position: relative;
+}
+
+.lab-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.foley-hud-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.foley-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+
+.btn-foley {
+  font-size: 10px;
+  padding: 5px 8px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-foley:active,
+.btn-foley.playing {
+  background: var(--zenyx-red);
+  color: #FFFFFF;
+  border-color: var(--zenyx-red);
+  transform: scale(0.95);
+}
+
+.specimen-lab-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1.55fr 1fr;
   gap: 32px;
   align-items: stretch;
 }
 
-.turntable-viewport {
+.specimen-stage-wrapper {
   position: relative;
-  height: 560px;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-card);
   overflow: hidden;
-  cursor: grab;
+  border-radius: 2px;
 }
 
-.turntable-viewport:active {
-  cursor: grabbing;
+.specimen-display {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: #11100E;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
 }
 
-.turntable-container {
+.specimen-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: filter 0.3s ease, transform 0.4s ease;
+  will-change: transform;
 }
 
-.turntable-hud-overlay {
+/* --------------------------------------------------------------------------
+   APPLE-INSPIRED LIQUID GLASS REFRACTION LOUPE (dashersw/liquid-glass-js inspired)
+   -------------------------------------------------------------------------- */
+.liquid-glass-loupe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 40;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px) contrast(1.15) brightness(1.08) saturate(1.18);
+  -webkit-backdrop-filter: blur(8px) contrast(1.15) brightness(1.08) saturate(1.18);
+}
+
+.specimen-display:hover .liquid-glass-loupe,
+.specimen-display.is-active .liquid-glass-loupe {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.loupe-inner-zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-repeat: no-repeat;
+  background-size: 280% 280%;
+  border-radius: 50%;
+  transform: scale(1.05);
+}
+
+/* Glass Fresnel caustic ring & reticle */
+.loupe-reticle-ring {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.loupe-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.loupe-crosshair::before,
+.loupe-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--zenyx-red);
+}
+
+.loupe-crosshair::before {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+}
+
+.loupe-crosshair::after {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+}
+
+/* HUD Overlay Badges */
+.specimen-hud-overlay {
   position: absolute;
   top: 16px;
   left: 16px;
@@ -1416,45 +1560,145 @@ html[data-theme="olive"] .stage-flip-btn:hover {
   pointer-events: none;
   font-family: var(--font-mono);
   font-size: 10px;
+  z-index: 20;
 }
 
-.tt-pill {
-  background: rgba(20, 18, 16, 0.85);
+.hud-pill {
+  background: rgba(20, 18, 16, 0.88);
   color: #FAF7F2;
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: 3px;
   letter-spacing: 0.06em;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.tt-model-name {
+.pill-lot {
   border-left: 3px solid var(--zenyx-red);
 }
 
-.turntable-scrub-bar {
+.specimen-slider-bar {
   position: absolute;
   bottom: 16px;
-  left: 20px;
-  right: 20px;
+  left: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(20, 18, 16, 0.85);
+  background: rgba(20, 18, 16, 0.88);
   color: #FAF7F2;
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 3px;
   font-family: var(--font-mono);
   font-size: 10px;
+  z-index: 20;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.turntable-scrub-bar input[type="range"] {
+.specimen-slider-bar input[type="range"] {
   flex: 1;
   accent-color: var(--zenyx-red);
   cursor: pointer;
 }
 
-.turntable-sidebar {
+.slider-tag {
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR & LIQUID CHROME CRUCIBLE (collidingScopes/liquid-logo inspired)
+   -------------------------------------------------------------------------- */
+.specimen-sidebar {
   display: flex;
   flex-direction: column;
+}
+
+.liquid-logo-crucible {
+  margin-top: 20px;
+  padding: 14px;
+  background: var(--bg-void);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+.crucible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.crucible-tag {
+  color: var(--text-muted);
+}
+
+.crucible-state {
+  color: var(--zenyx-red);
+  font-weight: 600;
+}
+
+.liquid-canvas-wrap {
+  width: 100%;
+  height: 150px;
+  background: radial-gradient(circle at center, rgba(30, 27, 24, 0.8) 0%, rgba(14, 12, 10, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+}
+
+.liquid-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#liquid-star-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.crucible-modes {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.btn-crucible-mode {
+  flex: 1;
+  text-align: center;
+  font-size: 9.5px;
+  padding: 5px 4px;
+}
+
+.btn-crucible-mode.active {
+  background: var(--zenyx-red);
+  color: #FFFDF9;
+  border-color: var(--zenyx-red);
+}
+
+/* 2D CAD Blueprint slate adaptation */
+html[data-cad-slate="blueprint"] .specimen-display {
+  background: #020B16;
+}
+
+html[data-cad-slate="blueprint"] .liquid-glass-loupe {
+  border-color: #00E5FF;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3), inset 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+html[data-cad-slate="blueprint"] .loupe-reticle-ring {
+  border-color: rgba(0, 229, 255, 0.7);
+}
+
+html[data-cad-slate="blueprint"] .liquid-canvas-wrap {
+  background: #020B16;
+  border-color: rgba(0, 229, 255, 0.3);
 }
 
 .model-switcher {

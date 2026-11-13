@@ -578,369 +578,599 @@ document.querySelectorAll('.peeking-artifact').forEach((el) => {
 });
 
 /* ==========================================================================
-   6. 360° SPINNING 3D STUDIO TURNTABLE (THREE.JS / TRIPO AI READY)
+   6. LIQUID GLASS SPECIMEN LAB & TEXTILE ANATOMY (APPLE-INSPIRED REFRACTION & FOLEY)
+   Inspired by: dashersw/liquid-glass-js, collidingScopes/liquid-logo, adeolaadeoti-portfolio
    ========================================================================== */
-const ttContainer = document.getElementById('turntable-container');
-const ttAutospinBtn = document.getElementById('tt-autospin');
-const ttViewModeBtn = document.getElementById('tt-view-mode');
-const ttWireframeBtn = document.getElementById('tt-wireframe');
-const ttRotationSlider = document.getElementById('tt-rotation-slider');
-const ttAngleReadout = document.getElementById('tt-angle');
-const ttModelName = document.getElementById('tt-model-name');
-const ttFileInput = document.getElementById('tt-file-input');
-
-let scene, camera, renderer, mannequinGroup, currentMesh;
-let autoSpin = true;
-let wireframeMode = false;
-let currentTTViewMode = 'pbr'; // 'pbr' | 'edges' | 'live_env' | 'ground_proj'
-let isDragging3D = false;
-let previousMousePosition = { x: 0, y: 0 };
-let liveSoftboxFashion, groundProjFashion, showroomSpotFashion;
-
-function init3DTurntable() {
-  if (!ttContainer || typeof THREE === 'undefined') return;
-
-  const width = ttContainer.clientWidth || 700;
-  const height = ttContainer.clientHeight || 560;
-
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-  camera.position.set(0, 0.8, 4.2);
-
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(width, height);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  ttContainer.appendChild(renderer.domElement);
-
-  // Studio Lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
-  scene.add(ambientLight);
-
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
-  keyLight.position.set(3, 5, 4);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.DirectionalLight(0x9e1b1b, 0.8);
-  fillLight.position.set(-4, 2, -2);
-  scene.add(fillLight);
-
-  // 1. R3F "Building Live Envmaps" Dynamic Studio Lightformers
-  liveSoftboxFashion = new THREE.Group();
-  liveSoftboxFashion.visible = false;
-  scene.add(liveSoftboxFashion);
-
-  const ovGeo = new THREE.PlaneGeometry(6.0, 1.8);
-  ovGeo.rotateX(Math.PI / 2);
-  const ovSoftbox = new THREE.Mesh(
-    ovGeo,
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
-  );
-  ovSoftbox.position.set(0, 3.6, 0);
-  liveSoftboxFashion.add(ovSoftbox);
-
-  const sideBox1 = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.0, 0.9),
-    new THREE.MeshBasicMaterial({ color: 0xdaf5ff, side: THREE.DoubleSide })
-  );
-  sideBox1.position.set(3.2, 1.8, 0);
-  sideBox1.rotation.y = -Math.PI / 2;
-  liveSoftboxFashion.add(sideBox1);
-
-  // 2. R3F "EnvMap Ground Projection" Reflective Floor & Showroom Spot
-  groundProjFashion = new THREE.Group();
-  groundProjFashion.visible = false;
-  scene.add(groundProjFashion);
-
-  const groundGeo = new THREE.CircleGeometry(8, 64);
-  groundGeo.rotateX(-Math.PI / 2);
-  const groundMat = new THREE.MeshStandardMaterial({
-    color: 0x111315,
-    roughness: 0.16,
-    metalness: 0.85
-  });
-  const groundMesh = new THREE.Mesh(groundGeo, groundMat);
-  groundMesh.position.y = -1.25;
-  groundMesh.receiveShadow = true;
-  groundProjFashion.add(groundMesh);
-
-  // Concentric showroom distance rings
-  [2.2, 4.5, 6.8].forEach((r, idx) => {
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(r - 0.02, r + 0.02, 64),
-      new THREE.MeshBasicMaterial({
-        color: idx === 0 ? 0x9e1b1b : 0x00f5ff,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.4
-      })
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = -1.24;
-    groundProjFashion.add(ring);
-  });
-
-  showroomSpotFashion = new THREE.SpotLight(0xfffaee, 0, 20, Math.PI / 4, 0.8, 1.2);
-  showroomSpotFashion.position.set(0, 5.5, 0);
-  showroomSpotFashion.castShadow = true;
-  scene.add(showroomSpotFashion);
-  scene.add(showroomSpotFashion.target);
-
-  // Turntable circular podium
-  const podiumGeo = new THREE.CylinderGeometry(1.6, 1.7, 0.08, 48);
-  const podiumMat = new THREE.MeshStandardMaterial({
-    color: 0x18181b,
-    roughness: 0.4,
-    metalness: 0.6
-  });
-  const podium = new THREE.Mesh(podiumGeo, podiumMat);
-  podium.position.y = -1.2;
-  scene.add(podium);
-
-  mannequinGroup = new THREE.Group();
-  scene.add(mannequinGroup);
-
-  // Load default mannequin silhouette (KFMD Windbreaker)
-  buildMannequinMesh('kfmd');
-
-  // Drag interaction to spin turntable
-  renderer.domElement.addEventListener('pointerdown', (e) => {
-    isDragging3D = true;
-    previousMousePosition = { x: e.clientX, y: e.clientY };
-    autoSpin = false;
-    if (ttAutospinBtn) {
-      ttAutospinBtn.classList.remove('active');
-      ttAutospinBtn.textContent = '[ 360° AUTO-SPIN: OFF ]';
-    }
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!isDragging3D || !mannequinGroup) return;
-    const deltaX = e.clientX - previousMousePosition.x;
-    const deltaY = e.clientY - previousMousePosition.y;
-
-    mannequinGroup.rotation.y += deltaX * 0.012;
-    camera.position.y = Math.max(-0.2, Math.min(2.2, camera.position.y - deltaY * 0.008));
-    camera.lookAt(0, 0, 0);
-
-    previousMousePosition = { x: e.clientX, y: e.clientY };
-    updateAngleReadout();
-  });
-
-  window.addEventListener('pointerup', () => {
-    isDragging3D = false;
-  });
-
-  function animate3D() {
-    requestAnimationFrame(animate3D);
-    if (autoSpin && mannequinGroup) {
-      mannequinGroup.rotation.y += 0.008;
-      updateAngleReadout();
-    }
-    // R3F Live Lightformer drift
-    if (currentTTViewMode === 'live_env' && liveSoftboxFashion && liveSoftboxFashion.visible) {
-      const t = performance.now() * 0.001;
-      ovSoftbox.position.x = Math.sin(t * 0.9) * 0.8;
-      ovSoftbox.position.z = Math.cos(t * 0.7) * 0.6;
-    }
-    renderer.render(scene, camera);
+const SPECIMENS = {
+  qm: {
+    code: 'LOT #QM-480-TERRY',
+    title: 'Qing Madi KFMD Metallic Concert Tracksuit',
+    desc: 'Custom liquid-chrome foil bonded onto 480 GSM circular-knit French Terry. Engineered with oversized articulated raglan sleeves, anime-patch chest embroidery, and hand-finished satin neck taping.',
+    img: './assets/images/qing_madi_tracksuit_1.jpg',
+    weave: '480 GSM Loopback French Terry',
+    finish: 'Liquid Silver Foil Transfer',
+    seam: '12mm Triple-Needle Flat-Fell',
+    hardware: 'Gunmetal Matte #8 YKK / Star Studs',
+    hudLot: 'SPECIMEN #QM-480 // HIGH-STREET METALLIC'
+  },
+  snowfall: {
+    code: 'LOT #SNOW-320-PIQUE',
+    title: 'Snowfall 88 Structured Mercerized Polo',
+    desc: 'High-density 320 GSM organic cotton piqué with custom heat-set rib collar designed to resist rolling. Features tonal micro-embroidery, split tennis hem, and mother-of-pearl buttons.',
+    img: './assets/images/snowfall_red_tee_editorial.jpg',
+    weave: '320 GSM Mercerized Organic Piqué',
+    finish: 'Enzyme-Washed Matte Finish',
+    seam: '8mm Overlocked Stretch Seam',
+    hardware: 'Laser-Etched Natural Shell Buttons',
+    hudLot: 'SPECIMEN #SNOW-320 // STRUCTURED PIQUÉ'
+  },
+  bleest: {
+    code: 'LOT #BLST-520-FLEECE',
+    title: 'BLEEST G-Wagon Campaign Oversized Crew',
+    desc: 'Ultra-heavy 520 GSM loopback cotton fleece engineered for an architectural boxy silhouette. Custom rib gusseting along side seams and high-density puffed silicone typography.',
+    img: './assets/images/bleest_gwagon_campaign_crew.jpg',
+    weave: '520 GSM Heavy Loopback Fleece',
+    finish: 'Vintage Carbon Pigment Wash',
+    seam: 'Twin-Needle Topstitch + Interlock',
+    hardware: 'Reinforced Ribbed Collar & Cuffs',
+    hudLot: 'SPECIMEN #BLST-520 // ARCHITECTURAL FLEECE'
+  },
+  london: {
+    code: 'LOT #LNDN-1.4MM-HIDE',
+    title: 'London Runway Moto Leather Silhouette',
+    desc: '1.4mm vegetable-tanned oil-washed cowhide engineered with articulated knee darting for motorcycle flex. Raw edge hem finish and heavy antiqued gunmetal hardware.',
+    img: './assets/images/london_leather_pant_front.jpg',
+    weave: '1.4mm Full-Grain Oil-Washed Cowhide',
+    finish: 'Hand-Waxed Vintage Patina',
+    seam: 'Heavy Tex-90 Bonded Nylon Stitched',
+    hardware: 'YKK Antiqued Brass #10 Zippers',
+    hudLot: 'SPECIMEN #LNDN-1.4MM // RUNWAY COWHIDE'
   }
-  animate3D();
+};
+
+let activeSpecimenKey = 'qm';
+
+// DOM Elements
+const specimenStage = document.getElementById('specimen-stage');
+const specimenDisplay = document.getElementById('specimen-display');
+const specimenMainImg = document.getElementById('specimen-main-img');
+const liquidLoupe = document.getElementById('liquid-loupe');
+const loupeZoom = document.getElementById('loupe-zoom');
+const specimenHudLot = document.getElementById('specimen-hud-lot');
+const specimenHudCoords = document.getElementById('specimen-hud-coords');
+const glassRefractSlider = document.getElementById('glass-refract-slider');
+const refractValTag = document.getElementById('refract-val-tag');
+
+const specimenCode = document.getElementById('specimen-code');
+const specimenTitle = document.getElementById('specimen-title');
+const specimenDesc = document.getElementById('specimen-desc');
+const specWeave = document.getElementById('spec-weave');
+const specFinish = document.getElementById('spec-finish');
+const specSeam = document.getElementById('spec-seam');
+const specHardware = document.getElementById('spec-hardware');
+
+// Initialize Loupe Zoom Background
+function updateLoupeZoomSource(imgSrc) {
+  if (loupeZoom) {
+    loupeZoom.style.backgroundImage = `url('${imgSrc}')`;
+  }
+}
+updateLoupeZoomSource(SPECIMENS.qm.img);
+
+// --------------------------------------------------------------------------
+// LIQUID GLASS LOUPE CURSOR CONTROLLER (dashersw/liquid-glass-js inspired)
+// --------------------------------------------------------------------------
+let targetLoupeX = 0;
+let targetLoupeY = 0;
+let currentLoupeX = 0;
+let currentLoupeY = 0;
+let isLoupeHovered = false;
+let loupeRafId = null;
+
+function renderLoupe() {
+  if (!isLoupeHovered && Math.abs(targetLoupeX - currentLoupeX) < 0.1 && Math.abs(targetLoupeY - currentLoupeY) < 0.1) {
+    loupeRafId = null;
+    return;
+  }
+
+  // Smooth lerp for liquid inertia
+  currentLoupeX += (targetLoupeX - currentLoupeX) * 0.22;
+  currentLoupeY += (targetLoupeY - currentLoupeY) * 0.22;
+
+  if (liquidLoupe && specimenDisplay) {
+    liquidLoupe.style.transform = `translate(${currentLoupeX}px, ${currentLoupeY}px) translate(-50%, -50%)`;
+
+    // Map percentage to zoom background
+    const rect = specimenDisplay.getBoundingClientRect();
+    const pctX = Math.max(0, Math.min(100, (currentLoupeX / rect.width) * 100));
+    const pctY = Math.max(0, Math.min(100, (currentLoupeY / rect.height) * 100));
+    if (loupeZoom) {
+      loupeZoom.style.backgroundPosition = `${pctX}% ${pctY}%`;
+    }
+
+    if (specimenHudCoords) {
+      specimenHudCoords.textContent = `LOUPE: ${Math.round(currentLoupeX)}px, ${Math.round(currentLoupeY)}px // MAG: 2.8X`;
+    }
+  }
+
+  loupeRafId = requestAnimationFrame(renderLoupe);
 }
 
-function buildMannequinMesh(type = 'kfmd') {
-  if (!mannequinGroup) return;
-  while (mannequinGroup.children.length > 0) {
-    mannequinGroup.remove(mannequinGroup.children[0]);
+function handleDisplayPointer(e) {
+  if (!specimenDisplay) return;
+  const rect = specimenDisplay.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+  targetLoupeX = clientX - rect.left;
+  targetLoupeY = clientY - rect.top;
+
+  if (!isLoupeHovered) {
+    isLoupeHovered = true;
+    specimenDisplay.classList.add('is-active');
   }
 
-  // Handle R3F View Modes (EdgesGeometry / Live Envmaps / Ground Projection)
-  const isEdges = currentTTViewMode === 'edges';
-  const isLiveEnv = currentTTViewMode === 'live_env';
-  const isGround = currentTTViewMode === 'ground_proj';
-
-  if (liveSoftboxFashion) liveSoftboxFashion.visible = isLiveEnv;
-  if (groundProjFashion) {
-    groundProjFashion.visible = isGround;
-    if (showroomSpotFashion) showroomSpotFashion.intensity = isGround ? 3.5 : 0;
-  }
-
-  const baseColor = isEdges
-    ? 0x0f1113
-    : type === 'kfmd'
-    ? 0x851e28
-    : type === 'bleest'
-    ? 0x111115
-    : 0x222226;
-
-  const bodyMat = new THREE.MeshStandardMaterial({
-    color: baseColor,
-    roughness: isLiveEnv ? 0.18 : 0.5,
-    metalness: isLiveEnv ? 0.65 : 0.2,
-    wireframe: wireframeMode
-  });
-
-  const cadLineMat = new THREE.LineBasicMaterial({
-    color: type === 'kfmd' ? 0xff4d5a : 0x00f5ff,
-    linewidth: 2,
-    transparent: true,
-    opacity: 0.95
-  });
-
-  function addMannequinPart(geo, pos, rot) {
-    const mesh = new THREE.Mesh(geo, bodyMat);
-    if (pos) mesh.position.set(...pos);
-    if (rot) {
-      if (rot.x) mesh.rotation.x = rot.x;
-      if (rot.y) mesh.rotation.y = rot.y;
-      if (rot.z) mesh.rotation.z = rot.z;
-    }
-    // R3F EdgesGeometry Crease outline
-    try {
-      const edges = new THREE.EdgesGeometry(geo, 20);
-      const line = new THREE.LineSegments(edges, cadLineMat);
-      line.visible = isEdges;
-      mesh.add(line);
-    } catch (_) {}
-
-    mannequinGroup.add(mesh);
-    return mesh;
-  }
-
-  // Torso / Jacket volume
-  const torsoGeo = new THREE.CylinderGeometry(0.55, 0.48, 1.3, 24);
-  addMannequinPart(torsoGeo, [0, 0.2, 0]);
-
-  // Collar
-  const collarGeo = new THREE.TorusGeometry(0.32, 0.08, 12, 24);
-  collarGeo.rotateX(Math.PI / 2);
-  addMannequinPart(collarGeo, [0, 0.88, 0]);
-
-  // Sleeves
-  addMannequinPart(new THREE.CylinderGeometry(0.18, 0.15, 1.1, 16), [-0.75, 0.25, 0], { z: Math.PI / 10 });
-  addMannequinPart(new THREE.CylinderGeometry(0.18, 0.15, 1.1, 16), [0.75, 0.25, 0], { z: -Math.PI / 10 });
-
-  // Pants / Legs
-  addMannequinPart(new THREE.CylinderGeometry(0.22, 0.26, 1.2, 16), [-0.28, -0.9, 0]);
-  addMannequinPart(new THREE.CylinderGeometry(0.22, 0.26, 1.2, 16), [0.28, -0.9, 0]);
-
-  // If BLEEST, add constellation point particles (rhinestones!)
-  if (type === 'bleest') {
-    const particleGeo = new THREE.BufferGeometry();
-    const particleCount = 280;
-    const posArray = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      posArray[i] = (Math.random() - 0.5) * 1.3;
-      posArray[i + 1] = (Math.random() - 0.5) * 1.4 + 0.2;
-      posArray[i + 2] = (Math.random() - 0.5) * 1.1;
-    }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.035,
-      color: 0x00f5ff
-    });
-    const rhinestoneCloud = new THREE.Points(particleGeo, particleMat);
-    mannequinGroup.add(rhinestoneCloud);
+  if (!loupeRafId) {
+    loupeRafId = requestAnimationFrame(renderLoupe);
   }
 }
 
-function updateAngleReadout() {
-  if (!mannequinGroup) return;
-  const rawDeg = THREE.MathUtils.radToDeg(mannequinGroup.rotation.y) % 360;
-  const deg = Math.round(rawDeg < 0 ? rawDeg + 360 : rawDeg);
-  const modeTag = {
-    pbr: 'PBR',
-    edges: 'R3F EDGES',
-    live_env: 'R3F LIVE HDR',
-    ground_proj: 'R3F GROUND'
-  }[currentTTViewMode] || 'PBR';
-  if (ttAngleReadout) ttAngleReadout.textContent = `YAW: ${String(deg).padStart(3, '0')}° // PITCH: 15° // [${modeTag}]`;
-  if (ttRotationSlider && !isDragging3D) ttRotationSlider.value = deg;
-}
+if (specimenDisplay) {
+  specimenDisplay.addEventListener('mousemove', handleDisplayPointer);
+  specimenDisplay.addEventListener('mouseenter', handleDisplayPointer);
+  specimenDisplay.addEventListener('mouseleave', () => {
+    isLoupeHovered = false;
+    specimenDisplay.classList.remove('is-active');
+  });
 
-if (ttAutospinBtn) {
-  ttAutospinBtn.addEventListener('click', () => {
-    autoSpin = !autoSpin;
-    ttAutospinBtn.classList.toggle('active', autoSpin);
-    ttAutospinBtn.textContent = `[ 360° AUTO-SPIN: ${autoSpin ? 'ON' : 'OFF'} ]`;
-    foley.click(1050);
+  specimenDisplay.addEventListener('touchstart', (e) => {
+    handleDisplayPointer(e);
+  }, { passive: true });
+
+  specimenDisplay.addEventListener('touchmove', (e) => {
+    handleDisplayPointer(e);
+  }, { passive: true });
+
+  specimenDisplay.addEventListener('touchend', () => {
+    isLoupeHovered = false;
+    specimenDisplay.classList.remove('is-active');
   });
 }
 
-const ttModes = [
-  { key: 'pbr', label: '[ VIEW: BEAUTY PBR ]' },
-  { key: 'edges', label: '[ VIEW: R3F EDGES CAD ]' },
-  { key: 'live_env', label: '[ VIEW: R3F LIVE HDR ]' },
-  { key: 'ground_proj', label: '[ VIEW: R3F GROUND PROJ ]' }
-];
+// Optical Refraction Index Slider
+if (glassRefractSlider && refractValTag && liquidLoupe) {
+  glassRefractSlider.addEventListener('input', (e) => {
+    const val = parseFloat(e.target.value) / 100;
+    let label = 'CROWN';
+    if (val >= 1.70) label = 'SAPPHIRE';
+    else if (val >= 1.50) label = 'FLINT';
+    else if (val < 1.30) label = 'AIR / VACUUM';
 
-if (ttViewModeBtn) {
-  ttViewModeBtn.addEventListener('click', () => {
-    const currentIndex = ttModes.findIndex((m) => m.key === currentTTViewMode);
-    const nextMode = ttModes[(currentIndex + 1) % ttModes.length];
-    currentTTViewMode = nextMode.key;
-    ttViewModeBtn.textContent = nextMode.label;
-    ttViewModeBtn.dataset.ttView = nextMode.key;
+    refractValTag.textContent = `η ${val.toFixed(2)} (${label})`;
 
-    const activeModel = document.querySelector('#tt-model-switcher .model-btn.active')?.dataset.model || 'kfmd';
-    buildMannequinMesh(activeModel);
-    updateAngleReadout();
-    foley.click(1250);
+    // Dynamically modulate caustic blur and contrast
+    const blurPx = (val * 5.2).toFixed(1);
+    const contrastVal = (1.0 + (val - 1.0) * 0.2).toFixed(2);
+    liquidLoupe.style.backdropFilter = `blur(${blurPx}px) contrast(${contrastVal}) brightness(1.08) saturate(1.2)`;
+    foley.tick(1200 + val * 200, 0.05);
   });
 }
 
-if (ttWireframeBtn) {
-  ttWireframeBtn.addEventListener('click', () => {
-    wireframeMode = !wireframeMode;
-    ttWireframeBtn.classList.toggle('active', wireframeMode);
-    ttWireframeBtn.textContent = `[ CAD WIREFRAME: ${wireframeMode ? 'ON' : 'OFF'} ]`;
-    const activeModel = document.querySelector('#tt-model-switcher .model-btn.active')?.dataset.model || 'kfmd';
-    buildMannequinMesh(activeModel);
-    foley.click(1300);
-  });
-}
-
-if (ttRotationSlider) {
-  ttRotationSlider.addEventListener('input', (e) => {
-    autoSpin = false;
-    if (ttAutospinBtn) {
-      ttAutospinBtn.classList.remove('active');
-      ttAutospinBtn.textContent = '[ 360° AUTO-SPIN: OFF ]';
-    }
-    if (mannequinGroup) {
-      mannequinGroup.rotation.y = THREE.MathUtils.degToRad(parseFloat(e.target.value));
-      updateAngleReadout();
-    }
-  });
-}
-
-// 3D Model Switcher buttons
-document.querySelectorAll('#tt-model-switcher .model-btn').forEach((btn) => {
+// --------------------------------------------------------------------------
+// SPECIMEN SWITCHER CONTROLLER
+// --------------------------------------------------------------------------
+document.querySelectorAll('#specimen-switcher .model-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('#tt-model-switcher .model-btn').forEach((b) => b.classList.remove('active'));
+    const key = btn.dataset.specimen;
+    const data = SPECIMENS[key];
+    if (!data) return;
+
+    activeSpecimenKey = key;
+    document.querySelectorAll('#specimen-switcher .model-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    const model = btn.dataset.model;
-    buildMannequinMesh(model);
-    if (ttModelName) {
-      ttModelName.textContent = `MODEL: ${btn.textContent.toUpperCase()}`;
+
+    // Cross-fade image
+    if (specimenMainImg) {
+      specimenMainImg.style.opacity = '0';
+      setTimeout(() => {
+        specimenMainImg.src = data.img;
+        updateLoupeZoomSource(data.img);
+        specimenMainImg.style.opacity = '1';
+      }, 160);
     }
-    foley.click(1180);
+
+    if (specimenCode) specimenCode.textContent = data.code;
+    if (specimenTitle) specimenTitle.textContent = data.title;
+    if (specimenDesc) specimenDesc.textContent = data.desc;
+    if (specWeave) specWeave.textContent = data.weave;
+    if (specFinish) specFinish.textContent = data.finish;
+    if (specSeam) specSeam.textContent = data.seam;
+    if (specHardware) specHardware.textContent = data.hardware;
+    if (specimenHudLot) specimenHudLot.textContent = data.hudLot;
+
+    foley.click(1250);
   });
 });
 
-// Tripo AI File Upload Hook (.glb / .gltf)
-if (ttFileInput) {
-  ttFileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    alert(`[TRIPO AI IMPORT]\nLoaded: ${file.name}\n\n3D studio turntable ready to bind model!`);
-    if (ttModelName) ttModelName.textContent = `CUSTOM TRIPO AI: ${file.name.toUpperCase()}`;
-    foley.click(1500);
-  });
+// --------------------------------------------------------------------------
+// ATELIER FOLEY PROCEDURAL AUDIO SYNTHESIZER (Web Audio API)
+// --------------------------------------------------------------------------
+class AtelierFoleySynth {
+  constructor() {
+    this.ctx = null;
+  }
+
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  // Heavy tailor forged shears cut
+  shear() {
+    this.ensureContext();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    // White noise scrape
+    const bufferSize = this.ctx.sampleRate * 0.18;
+    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = Math.random() * 2 - 1;
+    }
+
+    const whiteNoise = this.ctx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(2400, now);
+    filter.frequency.exponentialRampToValueAtTime(800, now + 0.16);
+    filter.Q.value = 4.0;
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.01, now);
+    gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+    whiteNoise.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    // Sharp metallic blade strike tone
+    const osc = this.ctx.createOscillator();
+    const oscGain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1420, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);
+
+    oscGain.gain.setValueAtTime(0.18, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+    osc.connect(oscGain);
+    oscGain.connect(this.ctx.destination);
+
+    whiteNoise.start(now);
+    osc.start(now);
+    whiteNoise.stop(now + 0.2);
+    osc.stop(now + 0.1);
+  }
+
+  // Industrial pneumatic steam iron hiss
+  steam() {
+    this.ensureContext();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const duration = 0.55;
+
+    const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+    const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      output[i] = Math.random() * 2 - 1;
+    }
+
+    const noise = this.ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(3800, now);
+    filter.frequency.exponentialRampToValueAtTime(1200, now + duration);
+
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.02, now);
+    gain.gain.linearRampToValueAtTime(0.28, now + 0.06);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    noise.start(now);
+    noise.stop(now + duration);
+  }
+
+  // Heavy wooden loom shuttle and warp click
+  loom() {
+    this.ensureContext();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    const osc1 = this.ctx.createOscillator();
+    const gain1 = this.ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(260, now);
+    osc1.frequency.exponentialRampToValueAtTime(75, now + 0.12);
+    gain1.gain.setValueAtTime(0.35, now);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc1.connect(gain1);
+    gain1.connect(this.ctx.destination);
+
+    const osc2 = this.ctx.createOscillator();
+    const gain2 = this.ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(680, now + 0.06);
+    osc2.frequency.exponentialRampToValueAtTime(180, now + 0.18);
+    gain2.gain.setValueAtTime(0.22, now + 0.06);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc2.connect(gain2);
+    gain2.connect(this.ctx.destination);
+
+    osc1.start(now);
+    osc1.stop(now + 0.14);
+    osc2.start(now + 0.06);
+    osc2.stop(now + 0.2);
+  }
+
+  // Rapid metallic YKK zipper pull
+  zipper() {
+    this.ensureContext();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const clicks = 8;
+    for (let i = 0; i < clicks; i++) {
+      const t = now + i * 0.022;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1100 + i * 140, t);
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.018);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.02);
+    }
+  }
 }
 
-init3DTurntable();
+const atelierFoley = new AtelierFoleySynth();
 
+document.querySelectorAll('.btn-foley').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const foleyType = btn.dataset.foley;
+    if (typeof atelierFoley[foleyType] === 'function') {
+      atelierFoley[foleyType]();
+    }
+    btn.classList.add('playing');
+    setTimeout(() => btn.classList.remove('playing'), 220);
+  });
+});
+
+// --------------------------------------------------------------------------
+// LIQUID CHROME STAR EMBLEM CRUCIBLE (collidingScopes/liquid-logo inspired)
+// Interactive 2D fluid spring-physics star simulation
+// --------------------------------------------------------------------------
+const liquidStarCanvas = document.getElementById('liquid-star-canvas');
+let crucibleMode = 'chrome'; // 'chrome' | 'ferro' | 'glass'
+
+function initLiquidStarCrucible() {
+  if (!liquidStarCanvas) return;
+  const ctx = liquidStarCanvas.getContext('2d');
+  if (!ctx) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const width = liquidStarCanvas.clientWidth || 340;
+  const height = liquidStarCanvas.clientHeight || 180;
+  liquidStarCanvas.width = width * dpr;
+  liquidStarCanvas.height = height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const outerR = Math.min(width, height) * 0.38;
+  const innerR = outerR * 0.22;
+  const numPoints = 32;
+
+  // Generate 4-pointed star base geometry with high resolution
+  const basePoints = [];
+  const points = [];
+
+  for (let i = 0; i < numPoints; i++) {
+    const angle = (i / numPoints) * Math.PI * 2 - Math.PI / 2;
+    // 4 sharp peaks at 0, pi/2, pi, 3pi/2
+    const cos4 = Math.cos(4 * angle);
+    const r = innerR + (outerR - innerR) * Math.pow(Math.max(0, cos4), 1.6);
+    const bx = centerX + Math.cos(angle) * r;
+    const by = centerY + Math.sin(angle) * r;
+
+    basePoints.push({ x: bx, y: by, r });
+    points.push({
+      x: bx,
+      y: by,
+      vx: 0,
+      vy: 0,
+      angle
+    });
+  }
+
+  let mouseX = -1000;
+  let mouseY = -1000;
+  let prevMouseX = -1000;
+  let prevMouseY = -1000;
+  let isPointerDown = false;
+
+  function updatePointer(e) {
+    const rect = liquidStarCanvas.getBoundingClientRect();
+    const cx = e.touches ? e.touches[0].clientX : e.clientX;
+    const cy = e.touches ? e.touches[0].clientY : e.clientY;
+    prevMouseX = mouseX;
+    prevMouseY = mouseY;
+    mouseX = cx - rect.left;
+    mouseY = cy - rect.top;
+  }
+
+  liquidStarCanvas.addEventListener('mousemove', updatePointer);
+  liquidStarCanvas.addEventListener('mousedown', (e) => {
+    isPointerDown = true;
+    updatePointer(e);
+    atelierFoley.loom();
+  });
+  window.addEventListener('mouseup', () => { isPointerDown = false; });
+  liquidStarCanvas.addEventListener('mouseleave', () => {
+    mouseX = -1000;
+    mouseY = -1000;
+  });
+
+  liquidStarCanvas.addEventListener('touchstart', (e) => {
+    isPointerDown = true;
+    updatePointer(e);
+    atelierFoley.loom();
+  }, { passive: true });
+  liquidStarCanvas.addEventListener('touchmove', updatePointer, { passive: true });
+  liquidStarCanvas.addEventListener('touchend', () => {
+    isPointerDown = false;
+    mouseX = -1000;
+    mouseY = -1000;
+  });
+
+  // Mode buttons
+  document.querySelectorAll('.btn-crucible-mode').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-crucible-mode').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      crucibleMode = btn.dataset.mode || 'chrome';
+      atelierFoley.shear();
+    });
+  });
+
+  let time = 0;
+
+  function animate() {
+    time += 0.028;
+    ctx.clearRect(0, 0, width, height);
+
+    // Physics update
+    const mouseVx = (mouseX - prevMouseX) * 0.35;
+    const mouseVy = (mouseY - prevMouseY) * 0.35;
+    const interactRadius = isPointerDown ? 75 : 55;
+
+    for (let i = 0; i < numPoints; i++) {
+      const p = points[i];
+      const bp = basePoints[i];
+
+      // Subtle organic liquid idle wave
+      const idleWave = Math.sin(time * 2 + i * 0.4) * 1.5;
+      const targetX = bp.x + Math.cos(p.angle) * idleWave;
+      const targetY = bp.y + Math.sin(p.angle) * idleWave;
+
+      // Mouse displacement
+      const dx = mouseX - p.x;
+      const dy = mouseY - p.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < interactRadius && dist > 0) {
+        const force = (1 - dist / interactRadius) * (isPointerDown ? 18 : 10);
+        p.vx -= (dx / dist) * force - mouseVx * 0.4;
+        p.vy -= (dy / dist) * force - mouseVy * 0.4;
+      }
+
+      // Spring restorative tension + viscous friction damping
+      const tension = 0.075;
+      const friction = 0.86;
+      p.vx += (targetX - p.x) * tension;
+      p.vy += (targetY - p.y) * tension;
+      p.vx *= friction;
+      p.vy *= friction;
+
+      p.x += p.vx;
+      p.y += p.vy;
+    }
+
+    // Draw Smooth Spline Star
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 0; i < numPoints; i++) {
+      const p1 = points[i];
+      const p2 = points[(i + 1) % numPoints];
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+    }
+    ctx.closePath();
+
+    // Mode-specific liquid chrome / ferrofluid / glass styling
+    if (crucibleMode === 'chrome') {
+      const grad = ctx.createLinearGradient(0, centerY - outerR, width, centerY + outerR);
+      grad.addColorStop(0, '#EAE9E6');
+      grad.addColorStop(0.35, '#8C8882');
+      grad.addColorStop(0.5, '#FFFFFF');
+      grad.addColorStop(0.7, '#24211D');
+      grad.addColorStop(1, '#B0ACA6');
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
+      ctx.shadowBlur = 18;
+      ctx.fill();
+
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+    } else if (crucibleMode === 'ferro') {
+      const rad = ctx.createRadialGradient(centerX, centerY, 5, centerX, centerY, outerR);
+      rad.addColorStop(0, '#151312');
+      rad.addColorStop(0.7, '#080706');
+      rad.addColorStop(1, '#9E1B1B');
+      ctx.fillStyle = rad;
+      ctx.shadowColor = 'rgba(158, 27, 27, 0.65)';
+      ctx.shadowBlur = 24;
+      ctx.fill();
+
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#9E1B1B';
+      ctx.stroke();
+    } else if (crucibleMode === 'glass') {
+      const grad = ctx.createLinearGradient(centerX - outerR, centerY - outerR, centerX + outerR, centerY + outerR);
+      grad.addColorStop(0, 'rgba(0, 229, 255, 0.45)');
+      grad.addColorStop(0.5, 'rgba(255, 255, 255, 0.65)');
+      grad.addColorStop(1, 'rgba(255, 0, 128, 0.45)');
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(0, 229, 255, 0.55)';
+      ctx.shadowBlur = 20;
+      ctx.fill();
+
+      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+}
+
+// Start liquid star crucible on load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initLiquidStarCrucible);
+} else {
+  initLiquidStarCrucible();
+}
 /* ==========================================================================
    7. CAD-TO-REALITY CALIPER SCRUBBER (4 CASES)
    ========================================================================== */
