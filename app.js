@@ -1540,50 +1540,71 @@ window.handleBookingSubmit = () => {
    12. STAGGERED SCROLL REVEAL OBSERVER (SLOW GRADUAL ATELIER ENTRANCE)
    ========================================================================== */
 function initStaggeredScroll() {
-  const sections = document.querySelectorAll('.stagger-section');
+  const sections = Array.from(document.querySelectorAll('.stagger-section'));
+  if (!sections.length) return;
+
+  function revealSection(sec) {
+    if (sec.classList.contains('is-revealed')) return;
+    sec.classList.add('is-revealed');
+    // If caliper section, trigger teaser proof scrub once
+    if (sec.classList.contains('caliper-section') && !sec.dataset.teaserRun) {
+      sec.dataset.teaserRun = 'true';
+      const handle = document.getElementById('caliper-handle');
+      const clip = document.getElementById('caliper-clip');
+      const readout = document.getElementById('caliper-readout');
+      if (handle && clip && readout) {
+        let start = null;
+        function sweep(time) {
+          if (!start) start = time;
+          const progress = (time - start) / 1600;
+          if (progress < 1) {
+            const val = 50 + Math.sin(progress * Math.PI * 2) * 14;
+            handle.style.left = `${val}%`;
+            clip.style.width = `${val}%`;
+            readout.textContent = `${val.toFixed(1)}%`;
+            requestAnimationFrame(sweep);
+          } else {
+            handle.style.left = '50%';
+            clip.style.width = '50%';
+            readout.textContent = '50.0%';
+          }
+        }
+        setTimeout(() => requestAnimationFrame(sweep), 650);
+      }
+    }
+  }
+
+  function revealVisibleSections() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    sections.forEach((sec) => {
+      if (sec.classList.contains('is-revealed')) return;
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        revealSection(sec);
+      }
+    });
+  }
+
   if (!('IntersectionObserver' in window)) {
-    sections.forEach((sec) => sec.classList.add('is-revealed'));
+    sections.forEach(revealSection);
     return;
   }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        // If caliper section, trigger teaser proof scrub once
-        if (entry.target.classList.contains('caliper-section') && !entry.target.dataset.teaserRun) {
-          entry.target.dataset.teaserRun = 'true';
-          const handle = document.getElementById('caliper-handle');
-          const clip = document.getElementById('caliper-clip');
-          const readout = document.getElementById('caliper-readout');
-          if (handle && clip && readout) {
-            let start = null;
-            function sweep(time) {
-              if (!start) start = time;
-              const progress = (time - start) / 1600;
-              if (progress < 1) {
-                const val = 50 + Math.sin(progress * Math.PI * 2) * 14;
-                handle.style.left = `${val}%`;
-                clip.style.width = `${val}%`;
-                readout.textContent = `${val.toFixed(1)}%`;
-                requestAnimationFrame(sweep);
-              } else {
-                handle.style.left = '50%';
-                clip.style.width = '50%';
-                readout.textContent = '50.0%';
-              }
-            }
-            setTimeout(() => requestAnimationFrame(sweep), 650);
-          }
-        }
+        revealSection(entry.target);
       }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.01,
+    rootMargin: '0px 0px -10px 0px'
   });
 
   sections.forEach((sec) => observer.observe(sec));
+  window.addEventListener('scroll', revealVisibleSections, { passive: true });
+  window.addEventListener('resize', revealVisibleSections, { passive: true });
+  revealVisibleSections();
 }
 
 if (document.readyState === 'loading') {
