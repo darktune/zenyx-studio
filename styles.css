@@ -1584,7 +1584,7 @@ html[data-theme="olive"] .stage-flip-btn:hover {
 /* Bottom Thumbnail Switcher Strip */
 .anatomy-thumb-strip {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   padding: 12px 16px;
   background: var(--bg-void);
@@ -2915,7 +2915,7 @@ html[data-theme="blueprint"] .garment-pin:hover {
   }
 
   .anatomy-thumb-strip {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .look-slot-canvas {

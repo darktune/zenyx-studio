@@ -6,7 +6,7 @@ import { ExperienceController } from './core-engine/xray-mode.js';
    ========================================================================== */
 const foley = new FoleyEngine();
 const exp = new ExperienceController({
-  totalArtifacts: 50,
+  totalArtifacts: 105,
   foley,
   onProgressChange: ({ count, total, percent }) => {
     // optional progress tracking
@@ -249,7 +249,7 @@ const HERO_CAPSULES = [
     title: 'JSTR "Lost In Your Love" Tracksuit',
     desc: 'Signature asymmetric two-tone track jacket and pant with custom Japanese calligraphy tape, screen-printed slogans, and contrast topstitching.',
     realImg: './assets/images/jstr_dual_studio_lookbook.jpg',
-    cadImg: './assets/images/jstr_tracksuit_1.jpg',
+    cadImg: './assets/images/zenyx_studio_1761896184_3755379837578532894_58038908946.jpg',
     realAlt: 'JSTR Dual Studio Lookbook',
     cadAlt: 'JSTR Tracksuit Pattern CAD',
     realBadge: 'REALITY // RED ROOM STUDIO EDITORIAL',
@@ -685,6 +685,69 @@ const ANATOMY_PLATES = [
       { id: '03', x: 60, y: 54, label: 'No. 25 Checkered Flame', detail: 'Custom checkered flag and racing number crest anchored on lower chest.' },
       { id: '04', x: 25, y: 60, label: 'ROAD RACING Sleeve', detail: 'Full-length high-visibility yellow lettering along lower forearm gusset.' }
     ]
+  },
+  {
+    key: 'cinema-jacket',
+    shortLabel: 'Cinema Jacket',
+    lotPill: 'PLATE #ZNX-06 // CAST-CLASP GRAPHIC OUTERWEAR',
+    code: 'PLATE #06 // CINEMA HOOD BOMBER',
+    badge: 'HARDWARE SHELL',
+    title: 'Cast-Clasp Graphic Cinema Fur-Hooded Jacket',
+    desc: 'Heavy brushed leather-hooded flight jacket combining edge-to-edge monochrome film still sublimation with twin rows of five industrial toggle-hook metal clasps down the storm placket.',
+    img: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg',
+    silhouette: 'Relaxed Cropped Toggle Shell',
+    fabric: 'Brushed Leather Hood + Sublimated Technical Twill',
+    hardware: '10x Leather-Strapped Cast Toggle Clasps + Hem Cinch Toggles',
+    provenance: 'Zenyx Studio IG Archive // @zenyx_studio',
+    builderUpperIdx: 6,
+    pins: [
+      { id: '01', x: 50, y: 17, label: 'Distressed Hood Shell', detail: 'Oversized structured hood in waxed charcoal finish framed to drape wide.' },
+      { id: '02', x: 50, y: 40, label: '5x Toggle Clasp Ladder', detail: 'Symmetrical leather tabs locking cast steel D-rings down center front.' },
+      { id: '03', x: 35, y: 55, label: 'Sublimated Cinema Panel', detail: 'Continuous photographic dye-sublimation wrapping smoothly around side seams.' },
+      { id: '04', x: 64, y: 69, label: 'Elastic Cord Lock Hem', detail: 'External barrel shock-cord drops securing waist blouson volume.' }
+    ]
+  },
+  {
+    key: 'leopard-denim',
+    shortLabel: 'Leopard Denim',
+    lotPill: 'PLATE #ZNX-07 // DISTRESSED ANIMAL & FEATHER DENIM',
+    code: 'PLATE #07 // LEOPARD CLASP FLARE',
+    badge: 'HARDWARE DENIM',
+    title: 'Leopard-Camo Cross-Clasp Feather-Hem Flare Denim',
+    desc: 'Wide-cut flare jeans washed in enzyme leopard-moss tones with star rivets flanking a triple chrome clasp fly and dense faux-feather ankle trim.',
+    img: './assets/images/zenyx_studio_1780114664_3908205962192242333_58038908946.jpg',
+    silhouette: 'Extreme Flared Puddle Silhouette',
+    fabric: '14oz Laser-Etched Leopard Camo Bull Denim',
+    hardware: '3x Chrome Fly Clasps + Brass Star Pocket Rivets',
+    provenance: 'Zenyx Studio Denim Archive // Lagos',
+    builderLowerIdx: 5,
+    pins: [
+      { id: '01', x: 50, y: 20, label: 'Triple Clasp Fly', detail: 'Signature Zenyx metal hook closures anchored through raw frayed placket.' },
+      { id: '02', x: 38, y: 24, label: 'Star Brass Rivets', detail: 'Studded pocket corners reinforcing curved scoop pocket bags.' },
+      { id: '03', x: 61, y: 44, label: 'Abraded Thigh Whiskers', detail: 'Hand-distressed tonal gradient blending khaki leopard spot dye.' },
+      { id: '04', x: 35, y: 80, label: 'Shaggy Feather Cuff', detail: 'Hand-basted obsidian feather border wrapping 360 degrees at hem.' }
+    ]
+  },
+  {
+    key: 'synth-duffle',
+    shortLabel: 'Synth Duffle',
+    lotPill: 'PLATE #ZNX-08 // HARDWARE WEEKENDER CARRY',
+    code: 'PLATE #08 // FX SYNTHESIZER BAG',
+    badge: 'ACCESSORY SPEC',
+    title: 'ZENYX Synth-Board Studded Leather Weekender',
+    desc: 'Structured full-grain black carryall printed with trompe-l-oeil analog FX circuit boards, LED patch matrix, chrome corner rivets, and twin pyramid-studded shoulder straps.',
+    img: './assets/images/zenyx_studio_1762428176_3759842512232543831_58038908946.jpg',
+    silhouette: 'Architectural Box Weekender',
+    fabric: 'Pebbled Pebble-Grain Vegan Leather + Gloss Graphic Panel',
+    hardware: 'Twin Pyramid-Stud Straps + Rolled Piping Handles',
+    provenance: 'Zenyx Studio Accessories // @zenyx_studio',
+    builderHeadIdx: 4,
+    pins: [
+      { id: '01', x: 50, y: 21, label: 'Rolled Leather Handles', detail: 'Reinforced twin grab handles anchored with chrome square D-rings.' },
+      { id: '02', x: 50, y: 50, label: 'Circuit Graphic Plate', detail: 'High-resolution analog synth schematic with scarlet ZENYX badge.' },
+      { id: '03', x: 71, y: 46, label: 'Pyramid Stud Gussets', detail: 'Vertical leather straps armored with chrome square studs.' },
+      { id: '04', x: 52, y: 66, label: 'Piped Base Welt', detail: 'Exposed structural cord piping holding upright cabin silhouette.' }
+    ]
   }
 ];
 
@@ -713,6 +776,42 @@ const CAPSULE_SLOTS = {
       tag: 'O-RING HANDLES + ALL-OVER PRINT',
       spec: 'Structural sculpted O-ring carryall',
       img: './assets/images/RAVE_BAG_1.jpg'
+    },
+    {
+      title: 'ZENYX Synth-Board Studded Weekender',
+      tag: 'CIRCUIT PANEL + PYRAMID STUDS',
+      spec: 'Analog FX board leather weekender',
+      img: './assets/images/zenyx_studio_1762428176_3759842512232543831_58038908946.jpg'
+    },
+    {
+      title: 'Cross-Pierced Union-Flag Cap',
+      tag: 'CHROME CROSS + PYRAMID BRIM',
+      spec: 'Pierced Union Jack distressed army cap',
+      img: './assets/images/zenyx_studio_1767537888_3802705884049053189_58038908946.jpg'
+    },
+    {
+      title: 'KFMD "69" Racing Trucker Cap',
+      tag: '4-VIEW EMBROIDERY + MESH CROWN',
+      spec: 'Motorsport tour trucker cap',
+      img: './assets/images/zenyx_studio_1754507963_3693402946552446165_58038908946.jpg'
+    },
+    {
+      title: 'Zenyx Iris-Eye Studded Belt',
+      tag: 'CHROME BUCKLE + ALL-OVER IRIS',
+      spec: 'Chrome gothic buckle hardware belt',
+      img: './assets/images/zenyx_studio_1757186772_3715874426299413212_58038908946.jpg'
+    },
+    {
+      title: 'Grunge Pyramid-Stud Strapped Duffle',
+      tag: 'AGED GRAPHIC LEATHER + STRAP STUDS',
+      spec: 'Heavy pyramid-studded leather weekender',
+      img: './assets/images/zenyx_studio_1784890028_3948265408089297825_58038908946.jpg'
+    },
+    {
+      title: 'Moto Heritage Billiard-8 Weekender',
+      tag: 'PATCHWORK COLLAGE + CABIN CARRY',
+      spec: 'Motorsport patchwork leather cabin bag',
+      img: './assets/images/zenyx_studio_1775176068_3866778549826891950_58038908946.jpg'
     }
   ],
   upper: [
@@ -751,6 +850,48 @@ const CAPSULE_SLOTS = {
       tag: 'CREST EMBLEM + GRAPHIC MESH',
       spec: 'Collared motocross graphic jersey',
       img: './assets/images/ZTTW_JERSEY_1.jpg'
+    },
+    {
+      title: 'Cast-Clasp Graphic Cinema Jacket',
+      tag: '10X TOGGLE CLASPS + FUR HOOD',
+      spec: 'Sublimated film toggle-clasp bomber',
+      img: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg'
+    },
+    {
+      title: 'Acid-Lime Camo Star-Sigil Crop',
+      tag: 'ATHLETIC CAMO + 4-POINT STAR',
+      spec: 'Acid-lime camo chrome star crop top',
+      img: './assets/images/zenyx_studio_1753370892_3683864510879319395_58038908946.jpg'
+    },
+    {
+      title: 'Acid-Lime Camo Motocross Jersey',
+      tag: 'CONTRAST PIPING + V-NECK COLLAR',
+      spec: 'Acid-lime camo piped jersey',
+      img: './assets/images/zenyx_studio_1753370892_3683864510896217984_58038908946.jpg'
+    },
+    {
+      title: 'ZS No. 25 Paris Paddock Shirt',
+      tag: 'EIFFEL GRAPHIC + HERALDIC CREST',
+      spec: 'Colorblocked racing paddock shirt',
+      img: './assets/images/zenyx_studio_1762543197_3760807379739345906_58038908946.jpg'
+    },
+    {
+      title: 'Sun-Bleached Studded Hem Hoodie',
+      tag: 'ACID WASH + DOME HEM STUDS',
+      spec: 'Sun-faded triple-patch studded hoodie',
+      img: './assets/images/zenyx_studio_1785497971_3953364974090576762_58038908946.jpg'
+    },
+    {
+      title: '"THIRSTY" Sakura Floral Camp Shirt',
+      tag: 'BLUSH FLORAL + CONTRAST COLLAR',
+      spec: 'Botanical pink open-collar camp shirt',
+      img: './assets/images/zenyx_studio_1759974131_3739256494538385265_58038908946.jpg'
+    },
+    {
+      title: 'ZENYX RACING Crimson-Piped Pullover',
+      tag: 'ARCHED MOTOR GRAPHIC + PIPED SEAMS',
+      spec: 'Curved-piping racing training top',
+      img: './assets/images/zenyx_studio_1758932506_3730518703281301000_58038908946.jpg'
     }
   ],
   lower: [
@@ -783,6 +924,42 @@ const CAPSULE_SLOTS = {
       tag: 'CAST CROSS POCKET RIVETS',
       spec: 'Custom silver cross hardware trouser',
       img: './assets/images/london_leather_pant_front.jpg'
+    },
+    {
+      title: 'Leopard-Camo Feather-Hem Clasp Denim',
+      tag: 'TRIPLE CLASP FLY + FEATHER CUFF',
+      spec: 'Star-rivet leopard feather flare denim',
+      img: './assets/images/zenyx_studio_1780114664_3908205962192242333_58038908946.jpg'
+    },
+    {
+      title: 'Acid-Lime Camo Star Mesh Shorts',
+      tag: 'DRAWSTRING WAIST + STAR EMBLEM',
+      spec: 'Acid-lime camo 4-point star shorts',
+      img: './assets/images/zenyx_studio_1753370892_3683864511198140830_58038908946.jpg'
+    },
+    {
+      title: 'Black "Irregular Character" Studded Clog',
+      tag: 'CRYSTAL STUD COLLAR + FILIGREE LEATHER',
+      spec: 'Pitch-black studded calligraphy clog',
+      img: './assets/images/zenyx_studio_1781431965_3919257112181998836_58038908946.jpg'
+    },
+    {
+      title: 'Zenyx Paisley Suede Cork Slides',
+      tag: 'EMBOSSED PAISLEY + SUEDE FOOTBED',
+      spec: 'Custom baroque paisley mule slides',
+      img: './assets/images/zenyx_studio_1754507963_3693402946552436423_58038908946.jpg'
+    },
+    {
+      title: 'Monochrome Zine Newspaper Work Pant',
+      tag: 'ALL-OVER COLLAGE + WIDE CARPENTER CUT',
+      spec: 'Editorial zine-print carpenter trousers',
+      img: './assets/images/zenyx_studio_1765193572_3783040333798456833_58038908946.jpg'
+    },
+    {
+      title: 'Stars & Stripes Camo Work Trousers',
+      tag: 'FLAG YOKE + WIDE CAMO LEG',
+      spec: 'Distressed flag-yoke camo baggy pant',
+      img: './assets/images/zenyx_studio_1763295768_3767120401265116040_58038908946.jpg'
     }
   ]
 };
@@ -791,7 +968,9 @@ const CAPSULE_PRESETS = {
   vivet: { label: 'PRESET: VIVET HARDWARE DROP', head: 0, upper: 0, lower: 0 },
   raceway: { label: 'PRESET: LAGOS RACEWAY TOUR', head: 1, upper: 2, lower: 1 },
   runway: { label: 'PRESET: RUNWAY BOTANICAL', head: 2, upper: 1, lower: 2 },
-  stage: { label: 'PRESET: STREET STAGE UNIFORM', head: 3, upper: 3, lower: 3 }
+  stage: { label: 'PRESET: STREET STAGE UNIFORM', head: 3, upper: 3, lower: 3 },
+  camo: { label: 'PRESET: ACID CAMO PADDOCK', head: 6, upper: 8, lower: 6 },
+  grunge: { label: 'PRESET: CINEMA HARDWARE REMIX', head: 4, upper: 6, lower: 5 }
 };
 
 function initZenyxLookArchitect() {
@@ -1007,6 +1186,7 @@ function initZenyxLookArchitect() {
 
   document.getElementById('btn-send-to-builder')?.addEventListener('click', () => {
     const plate = ANATOMY_PLATES[state.plateIndex];
+    if (typeof plate.builderHeadIdx === 'number') state.headIdx = plate.builderHeadIdx;
     if (typeof plate.builderUpperIdx === 'number') state.upperIdx = plate.builderUpperIdx;
     if (typeof plate.builderLowerIdx === 'number') state.lowerIdx = plate.builderLowerIdx;
     switchMode('builder');
@@ -1123,11 +1303,11 @@ const CALIPER_CASES = {
     deliv: '2-Piece Tracksuit Tech Pack, Star Hardware Pull, Dual Colorways',
     fabric: '480 GSM Brushed Heavy Cotton Fleece',
     proof: 'White Studio Dual Shoot + Red-Room Campaign Shoot',
-    beforeImg: './assets/images/jstr_tracksuit_1.jpg',
+    beforeImg: './assets/images/zenyx_studio_1761896184_3755379837578532894_58038908946.jpg',
     afterImg: './assets/images/jstr_dual_studio_lookbook.jpg',
-    proofImg: './assets/images/jstr_studio_motion_blur.jpg',
-    proofDesc: 'Studio motion blur capture showing full dual-colorway draping.',
-    leftLabel: 'STAGE A: 2D FLAT PIPING & HARDWARE CAD',
+    proofImg: './assets/images/zenyx_studio_1761896184_3755379837578538081_58038908946.jpg',
+    proofDesc: 'On-street lookbook wall capture validating curved fleece insert proportion.',
+    leftLabel: 'STAGE A: ANNOTATED JSTR TECH-PACK CAD',
     rightLabel: 'STAGE B: MANUFACTURED STUDIO LOOKBOOK'
   },
   bleest: {
@@ -1144,6 +1324,21 @@ const CALIPER_CASES = {
     proofDesc: 'Trio hood silhouette showing rhinestone density and custom sleeve typography.',
     leftLabel: 'STAGE A: 3-MODEL HOOD SILHOUETTE FOCUS',
     rightLabel: 'STAGE B: 10-MODEL FLEET STREET EDITORIAL'
+  },
+  paddock: {
+    code: 'LOT #ZNX-PIPED-2026',
+    title: 'Curved-Piping Cut & Sew Tracksuit — Dual Colorway Matrix',
+    desc: 'Engineered funnel-hood zip jacket paired with wide curved-piping flare sweatpants, developed across contrasting Obsidian Noir and Frost Chalk colorways with matching arc-seam geometry.',
+    client: 'Zenyx Studio Mainline (@zenyx_studio)',
+    deliv: 'Front/Back Cutline Grading, Contrast Piping Trim, 2 Colorways',
+    fabric: '480 GSM Heavy Loopback Fleece + 3mm Reflective Piping',
+    proof: 'Dual Colorway Studio Color-Way Spec Verification',
+    beforeImg: './assets/images/zenyx_studio_1766410540_3793249000502125995_58038908946.jpg',
+    afterImg: './assets/images/zenyx_studio_1766410540_3793249000493719631_58038908946.jpg',
+    proofImg: './assets/images/1794881614951.jpeg',
+    proofDesc: 'Early grid block specification charting color palette swatches alongside sleeve arc piping.',
+    leftLabel: 'COLORWAY A: FROST CHALK / CRIMSON PIPING',
+    rightLabel: 'COLORWAY B: OBSIDIAN NOIR / CRIMSON PIPING'
   }
 };
 
@@ -1221,7 +1416,13 @@ const ARCHIVE_ITEMS = [
   { id: 'LIBERATED_HORSE', lot: 'LOT #11 // CULTURAL CAMPAIGN', category: 'artist', verified: true, badge: '✓ PAN-AFRICAN EDITORIAL', title: '"Liberated" — Coastal Equestrian Editorial', subtitle: 'Kwame Nkrumah Pan-African liberation portrait tee shot on horseback by the coast', img: './assets/images/liberated_horse_coastal.jpg', specs: { client: 'Independent Cultural Editorial', garment: 'Heavyweight Drop-Shoulder Tee', technique: 'Full-Color Photographic Transfer with Ghanaian Ribbon Graphic', notes: 'Equestrian editorial featuring live stallion, cowboy hat, and ocean horizon.' }, wbPos: { x: 220, y: 880, rot: -3 } },
   { id: 'FLY_FASHION', lot: 'LOT #12 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ STREETWEAR ARCHIVE', title: 'Fly Fashion — Zip-Flare Sweatpants & Star Beanie', subtitle: 'Baggy fleece bottoms with elongated natural drawstrings and star-pattern knit', img: './assets/images/fly_fashion_lookbook_sitting.jpg', specs: { client: 'Fly Fashion', garment: 'Heavy Fleece Wide-Leg Sweatpant (450 GSM)', technique: 'Contrast Leg Piping + Hem Metal Zippers for Adjustable Flare', notes: 'Paired with matching jacquard-knit star beanies and baby tee.' }, wbPos: { x: 600, y: 890, rot: 2 } },
   { id: 'TWO_SEXCY_WAFFLE', lot: 'LOT #13 // TECHNICAL APPAREL', category: 'concept', verified: true, badge: '✓ MOTO-STREET STUDY', title: '2SEXCY — Moto Thermal Waffle Knit Long Sleeve', subtitle: 'Waffle-knit base layer styled with red Mechanix gloves and American flag beanie', img: './assets/images/2sexcy_waffle_longsleeve.jpg', specs: { client: '2SEXCY Capsule', garment: 'Heavyweight Waffle Thermal Long Sleeve', technique: 'Sublimated Calligraphy Linework + Distressed Rib Collar', notes: 'Explores cross-over between moto racing gear and distressed Y2K silhouettes.' }, wbPos: { x: 980, y: 860, rot: -2 } },
-  { id: 'ZENYX_CRIMSON_PORTRAIT', lot: 'LOT #14 // ATELIER STATEMENT', category: 'concept', verified: true, badge: '✓ DESIGNER PORTRAIT', title: 'Zenyx Atelier — Crimson Gothic Crewneck', subtitle: 'Heavy crimson French terry with tonal gothic "Barely" script embroidery', img: './assets/images/zenyx_crimson_crewneck_portrait.jpg', specs: { client: 'Zenyx Studio Signature Archive', garment: 'Oversized Raglan Crewneck (520 GSM)', technique: 'Tonal 3D Puff Embroidery + Triple-Stitch Seams', notes: 'Statement atelier piece styled with layered diamond crosses and silk headwrap.' }, wbPos: { x: 1360, y: 880, rot: 3 } }
+  { id: 'ZENYX_CRIMSON_PORTRAIT', lot: 'LOT #14 // ATELIER STATEMENT', category: 'concept', verified: true, badge: '✓ DESIGNER PORTRAIT', title: 'Zenyx Atelier — Crimson Gothic Crewneck', subtitle: 'Heavy crimson French terry with tonal gothic "Barely" script embroidery', img: './assets/images/zenyx_crimson_crewneck_portrait.jpg', specs: { client: 'Zenyx Studio Signature Archive', garment: 'Oversized Raglan Crewneck (520 GSM)', technique: 'Tonal 3D Puff Embroidery + Triple-Stitch Seams', notes: 'Statement atelier piece styled with layered diamond crosses and silk headwrap.' }, wbPos: { x: 1360, y: 880, rot: 3 } },
+  { id: 'CINEMA_CLASP_JACKET', lot: 'LOT #15 // HARDWARE OUTERWEAR', category: 'streetwear', verified: true, badge: '✓ IG ARCHIVE DROP', title: 'Zenyx — Cast-Clasp Graphic Cinema Hooded Jacket', subtitle: 'Monochrome cinema photography wrap with 10x leather toggle-hook clasps', img: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg', specs: { client: 'Zenyx Studio Mainline (@zenyx_studio)', garment: 'Cropped Toggle-Clasp Hooded Shell', technique: 'All-Over Film Dye Sublimation + Cast Metal D-Ring Placket', notes: 'Published on @zenyx_studio showcasing storm-toggle hardware architecture.' }, wbPos: { x: 1700, y: 140, rot: -2 } },
+  { id: 'LEOPARD_FEATHER_DENIM', lot: 'LOT #16 // HARDWARE DENIM', category: 'streetwear', verified: true, badge: '✓ IG ARCHIVE DROP', title: 'Zenyx — Leopard-Camo Feather-Hem Clasp Denim', subtitle: 'Enzyme-washed leopard flare trouser with chrome clasps & feather ankle cuff', img: './assets/images/zenyx_studio_1780114664_3908205962192242333_58038908946.jpg', specs: { client: 'Zenyx Studio Denim Lab (@zenyx_studio)', garment: '14oz Puddle Flare Hardware Trouser', technique: 'Triple Chrome Clasp Fly + Hand-Basted Feather Hem', notes: 'Extends Vivet Feather-Hem denim language into laser-etched leopard tonal wash.' }, wbPos: { x: 180, y: 1240, rot: 2 } },
+  { id: 'ACID_CAMO_PADDOCK', lot: 'LOT #17 // CAPSULE UNIFORM KIT', category: 'artist', verified: true, badge: '✓ 3-PIECE CAMO KIT', title: 'Zenyx — Acid-Lime Star-Sigil Camo Capsule', subtitle: 'Coordinated crop, motocross V-neck jersey & mesh shorts with chrome star', img: './assets/images/zenyx_studio_1753370892_3683864510896217984_58038908946.jpg', specs: { client: 'Zenyx Studio Performance Drop', garment: '3-Piece Coordinated Jersey, Crop & Short Kit', technique: 'Sublimated Acid Camo + Crisp White Chrome Star Emblem', notes: 'Unified stage & festival merch kit engineered for high-energy live sets.' }, wbPos: { x: 560, y: 1260, rot: -3 } },
+  { id: 'SYNTH_HARDWARE_DUFFLE', lot: 'LOT #18 // LEATHER ACCESSORIES', category: 'concept', verified: true, badge: '✓ HARDWARE STUDY', title: 'Zenyx — Analog Synth-Board Studded Weekender', subtitle: 'Trompe-l-oeil synthesizer PCB leather cabin duffle with pyramid stud straps', img: './assets/images/zenyx_studio_1762428176_3759842512232543831_58038908946.jpg', specs: { client: 'Zenyx Studio Objects (@zenyx_studio)', garment: 'Structured Weekender Cabin Bag', technique: 'Gloss Graphic Panel + Twin Pyramid-Studded Leather Straps', notes: 'Translates audio hardware aesthetics directly into structured travel luggage.' }, wbPos: { x: 960, y: 1230, rot: 2 } },
+  { id: 'ZS25_PARIS_RACING', lot: 'LOT #19 // MOTORSPORT CAPSULE', category: 'streetwear', verified: true, badge: '✓ COLORBLOCK CAD', title: 'ZS No. 25 — Eiffel & Liberty Paddock Shirt', subtitle: 'Primary colorblocked collared shirt with architectural Paris travel artwork', img: './assets/images/zenyx_studio_1762543197_3760807379739345906_58038908946.jpg', specs: { client: 'Zenyx Studio International Drop', garment: 'Paneled Collared Short Sleeve Racing Shirt', technique: 'Multi-Panel Cut & Sew + High-Definition Architectural Print', notes: 'Pairs American stripe sleeves with Parisian postcard collage panels.' }, wbPos: { x: 1340, y: 1250, rot: -2 } },
+  { id: 'FLAME_GOTHIC_HOODIE', lot: 'LOT #20 // HEAVY FLEECE DROP', category: 'concept', verified: true, badge: '✓ FRONT/BACK CAD', title: 'Zenyx — Gothic "B" Flame-Trim Full-Zip Hoodie', subtitle: 'Charcoal & crimson flame appliqué hoodie with scar-stitched contoured hood', img: './assets/images/zenyx_studio_1762176517_3757731446014920130_58038908946.jpg', specs: { client: 'Zenyx Studio Concept Lab', garment: '500 GSM Brushed Fleece Full-Zip', technique: 'Crimson Raglan Flame Appliqué + Cross-Stitch Hood Darts', notes: 'Matched front and back CAD plates detailing four-point chest star and back crest.' }, wbPos: { x: 1700, y: 920, rot: 3 } }
 ];
 
 const projectsContainer = document.getElementById('projects-container');
@@ -1365,7 +1566,58 @@ const MASTER_VAULT_ASSETS = [
   { src: './assets/images/zenyx_studio_1789541498_3987284023027317586_58038908946.jpg', title: 'Zenyx Precision Stitching Macro', cat: 'shoots', tag: 'BTS STITCH' },
   { src: './assets/images/zenyx_studio_1789541498_3987284027079114818_58038908946.jpg', title: 'Zenyx Studio Fitting Session Notes', cat: 'shoots', tag: 'FITTING BTS' },
   { src: './assets/images/zenyx_studio_1792236766_4009893388548573703_58038908946.jpg', title: 'Zenyx Outerwear Construction Profile', cat: 'streetwear', tag: 'CUT & SEW' },
-  { src: './assets/images/zenyx_studio_1792406683_4011317001160125309_58038908946.jpg', title: 'Zenyx Heavyweight Tech Fleece Profile', cat: 'streetwear', tag: 'TECH FLEECE' }
+  { src: './assets/images/zenyx_studio_1792406683_4011317001160125309_58038908946.jpg', title: 'Zenyx Heavyweight Tech Fleece Profile', cat: 'streetwear', tag: 'TECH FLEECE' },
+
+  // 4. @zenyx_studio Instagram Direct Drop (49 Verified High-Res Pieces)
+  { src: './assets/images/1794881614951.jpeg', title: 'Zenyx Grid Spec Piped Hooded Tracksuit CAD', cat: 'cad', tag: 'GRID SPEC CAD' },
+  { src: './assets/images/zenyx_studio_1753370892_3683864510879319395_58038908946.jpg', title: 'Acid-Lime Camo Star-Sigil Crop Top', cat: 'artist', tag: 'CAMO CAPSULE' },
+  { src: './assets/images/zenyx_studio_1753370892_3683864510896217984_58038908946.jpg', title: 'Acid-Lime Camo Motocross V-Neck Jersey', cat: 'artist', tag: 'CAMO CAPSULE' },
+  { src: './assets/images/zenyx_studio_1753370892_3683864511198140830_58038908946.jpg', title: 'Acid-Lime Camo Star-Sigil Mesh Shorts', cat: 'artist', tag: 'CAMO CAPSULE' },
+  { src: './assets/images/zenyx_studio_1754507963_3693402946543869268_58038908946.jpg', title: '"69" Racing Crimson-Star 4-View Trucker Cap CAD', cat: 'cad', tag: 'HEADWEAR CAD' },
+  { src: './assets/images/zenyx_studio_1754507963_3693402946552436423_58038908946.jpg', title: 'Zenyx Filigree Paisley Suede Mule Slides', cat: 'streetwear', tag: 'FOOTWEAR SPEC' },
+  { src: './assets/images/zenyx_studio_1754507963_3693402946552446165_58038908946.jpg', title: 'KFMD "69" Racing Multi-Patch Trucker Cap CAD', cat: 'artist', tag: 'KFMD HEADWEAR' },
+  { src: './assets/images/zenyx_studio_1756553049_3710558372085929223_58038908946.jpg', title: '"HALL OF FAME" WBC Champions Vintage Tee', cat: 'streetwear', tag: 'VINTAGE GRAPHIC' },
+  { src: './assets/images/zenyx_studio_1756553049_3710558372413050336_58038908946.jpg', title: '"HALL OF FAME" Boxing Legends Graphic Plate', cat: 'cad', tag: 'ARTWORK PLATE' },
+  { src: './assets/images/zenyx_studio_1756852656_3713071657997837354_58038908946.jpg', title: 'Pin-Up Racing Oval Crest Vector Emblem', cat: 'cad', tag: 'VECTOR EMBLEM' },
+  { src: './assets/images/zenyx_studio_1756852656_3713071657997857310_58038908946.jpg', title: 'Pin-Up Racing Oval Crest Black Heavy Tee', cat: 'streetwear', tag: 'GRAPHIC TEE' },
+  { src: './assets/images/zenyx_studio_1756852656_3713071658677368982_58038908946.jpg', title: 'Pin-Up Racing Oval Crest White Heavy Tee', cat: 'streetwear', tag: 'GRAPHIC TEE' },
+  { src: './assets/images/zenyx_studio_1757013190_3714418318351281824_58038908946.jpg', title: '"Trikko" Emerald & Crimson Football Kit Jersey', cat: 'streetwear', tag: 'SPORTS KIT' },
+  { src: './assets/images/zenyx_studio_1757186772_3715874426299413212_58038908946.jpg', title: 'Zenyx Iris-Eye Studded Chrome-Buckle Belt', cat: 'streetwear', tag: 'HARDWARE BELT' },
+  { src: './assets/images/zenyx_studio_1757512177_3718604127535160163_58038908946.jpg', title: '"69 Zenyx Studio" Charcoal Camo V-Neck Jersey', cat: 'streetwear', tag: 'MOTO JERSEY' },
+  { src: './assets/images/zenyx_studio_1758932506_3730518703281301000_58038908946.jpg', title: 'ZENYX RACING Crimson-Piped Moto Pullover CAD', cat: 'cad', tag: 'RACING CAD' },
+  { src: './assets/images/zenyx_studio_1759863764_3738330667520886666_58038908946.jpg', title: 'Emerald Heraldic Crest Diagonal-Stripe Rugger', cat: 'streetwear', tag: 'CUT & SEW POLO' },
+  { src: './assets/images/zenyx_studio_1759974131_3739256494538385265_58038908946.jpg', title: '"THIRSTY" Sakura Floral Contrast Camp Shirt', cat: 'streetwear', tag: 'BOTANICAL SHIRT' },
+  { src: './assets/images/zenyx_studio_1761299220_3750372144015002150_58038908946.jpg', title: 'Light-Wash Red-Script Wide Bootcut Denim CAD', cat: 'cad', tag: 'DENIM CAD' },
+  { src: './assets/images/zenyx_studio_1761756584_3754208788119827393_58038908946.jpg', title: 'ZENYX "RACER" Crimson & Cobalt Raglan Jersey', cat: 'cad', tag: 'MOTO CAD' },
+  { src: './assets/images/zenyx_studio_1761896184_3755379837578532894_58038908946.jpg', title: 'JSTR "Lost In Your Love" Annotated Tech Pack', cat: 'cad', tag: 'JSTR TECH PACK' },
+  { src: './assets/images/zenyx_studio_1761896184_3755379837578538081_58038908946.jpg', title: 'JSTR "Lost In Your Love" Street Wall Lookbook', cat: 'shoots', tag: 'STREET EDITORIAL' },
+  { src: './assets/images/zenyx_studio_1762176517_3757731446014896433_58038908946.jpg', title: 'Gothic "B" Flame-Trim Full-Zip Hoodie Front CAD', cat: 'cad', tag: 'FLEECE CAD' },
+  { src: './assets/images/zenyx_studio_1762176517_3757731446014920130_58038908946.jpg', title: 'Gothic "B" Flame-Trim Scar-Hood Back CAD', cat: 'cad', tag: 'FLEECE CAD' },
+  { src: './assets/images/zenyx_studio_1762428176_3759842512232543831_58038908946.jpg', title: 'ZENYX Synth-Board Studded Leather Weekender', cat: 'streetwear', tag: 'HARDWARE BAG' },
+  { src: './assets/images/zenyx_studio_1762543197_3760807379420637490_58038908946.jpg', title: 'ZS No. 25 Liberty & Paris Paddock Jacket Back', cat: 'cad', tag: 'PADDOCK CAD' },
+  { src: './assets/images/zenyx_studio_1762543197_3760807379739345906_58038908946.jpg', title: 'ZS No. 25 Eiffel Tower Heraldic Racing Front', cat: 'cad', tag: 'PADDOCK CAD' },
+  { src: './assets/images/zenyx_studio_1762679670_3761952194153685901_58038908946.jpg', title: 'Mowalola Chrome-Chain Custom Skateboard Deck', cat: 'shoots', tag: 'OBJECTS ARCHIVE' },
+  { src: './assets/images/zenyx_studio_1762893465_3763745638605950307_58038908946.jpg', title: 'Renaissance Over-Dyed Distressed Flare Denim', cat: 'streetwear', tag: 'DISTRESSED DENIM' },
+  { src: './assets/images/zenyx_studio_1762953349_3764247982091332272_58038908946.jpg', title: 'Chrome Eyelet & Bullet-Hole Studio Weekender', cat: 'streetwear', tag: 'HARDWARE BAG' },
+  { src: './assets/images/zenyx_studio_1763046363_3765028243649344213_58038908946.jpg', title: 'Monochrome-Magenta Brushstroke Weekender Bag', cat: 'streetwear', tag: 'CARRYALL SPEC' },
+  { src: './assets/images/zenyx_studio_1763295768_3767120401265116040_58038908946.jpg', title: 'Stars & Stripes Collage Camo Carpenter Pant', cat: 'shoots', tag: 'WORKWEAR DENIM' },
+  { src: './assets/images/zenyx_studio_1763420388_3768165793150803347_58038908946.jpg', title: 'Mowalola Portrait Punk Collage Duffle Bag', cat: 'streetwear', tag: 'CONCEPT BAG' },
+  { src: './assets/images/zenyx_studio_1764027573_3773259231139481279_58038908946.jpg', title: 'Baroque Classical Oil-Painting Zip Camp Shirt', cat: 'streetwear', tag: 'CUT & SEW SHIRT' },
+  { src: './assets/images/zenyx_studio_1764411341_3776478502913068882_58038908946.jpg', title: 'Acid-Wash Corset-Ribbed Hoodie Prototype', cat: 'streetwear', tag: 'HEAVY KNIT' },
+  { src: './assets/images/zenyx_studio_1765193572_3783040333798456833_58038908946.jpg', title: 'Monochrome Zine Collage Baggy Work Trousers', cat: 'streetwear', tag: 'COLLAGE DENIM' },
+  { src: './assets/images/zenyx_studio_1766410540_3793249000493719631_58038908946.jpg', title: 'Curved-Piping Tracksuit CAD — Obsidian Noir', cat: 'cad', tag: 'TRACKSUIT CAD' },
+  { src: './assets/images/zenyx_studio_1766410540_3793249000502125995_58038908946.jpg', title: 'Curved-Piping Tracksuit CAD — Frost Chalk', cat: 'cad', tag: 'TRACKSUIT CAD' },
+  { src: './assets/images/zenyx_studio_1767537888_3802705884049053189_58038908946.jpg', title: 'Cross-Pierced Union-Flag Pyramid-Stud Cap', cat: 'shoots', tag: 'HARDWARE CAP' },
+  { src: './assets/images/zenyx_studio_1771271755_3834026705547741987_58038908946.jpg', title: 'Classical Fresco Tapestry Aged Weekender', cat: 'shoots', tag: 'TAPESTRY BAG' },
+  { src: './assets/images/zenyx_studio_1773490381_3852638193027962842_58038908946.jpg', title: 'Graphic Comic Noir Tactical Utility Backpack', cat: 'streetwear', tag: 'UTILITY PACK' },
+  { src: './assets/images/zenyx_studio_1775176068_3866778549826891950_58038908946.jpg', title: 'Moto Heritage Billiard-8 Leather Weekender', cat: 'streetwear', tag: 'MOTO CARRYALL' },
+  { src: './assets/images/zenyx_studio_1776604126_3878758032502994826_58038908946.jpg', title: 'Zenyx Flag-Waistband Script Selvedge Jorts CAD', cat: 'cad', tag: 'DENIM CAD' },
+  { src: './assets/images/zenyx_studio_1780114664_3908205962192242333_58038908946.jpg', title: 'Leopard-Camo Cross-Clasp Feather-Hem Denim', cat: 'streetwear', tag: 'HARDWARE DENIM' },
+  { src: './assets/images/zenyx_studio_1780314977_3909887072387216996_58038908946.jpg', title: 'Monochrome Vintage Music Collage Waffle Longsleeve', cat: 'streetwear', tag: 'WAFFLE KNIT' },
+  { src: './assets/images/zenyx_studio_1781431965_3919257112181998836_58038908946.jpg', title: 'Pitch-Black "Irregular Character" Studded Clog', cat: 'streetwear', tag: 'HARDWARE CLOG' },
+  { src: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg', title: 'Cast-Clasp Graphic Cinema Fur-Hooded Jacket', cat: 'streetwear', tag: 'HARDWARE SHELL' },
+  { src: './assets/images/zenyx_studio_1784890028_3948265408089297825_58038908946.jpg', title: 'Archive Grunge Pyramid-Studded Leather Duffle', cat: 'streetwear', tag: 'HARDWARE DUFFLE' },
+  { src: './assets/images/zenyx_studio_1785497971_3953364974090576762_58038908946.jpg', title: 'Sun-Bleached Studded Hem & Triple-Patch Hoodie', cat: 'streetwear', tag: 'HEAVY FLEECE' }
 ];
 
 const vaultGrid = document.getElementById('vault-grid');
