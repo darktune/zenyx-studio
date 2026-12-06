@@ -6,7 +6,7 @@ import { ExperienceController } from './core-engine/xray-mode.js';
    ========================================================================== */
 const foley = new FoleyEngine();
 const exp = new ExperienceController({
-  totalArtifacts: 105,
+  totalArtifacts: 121,
   foley,
   onProgressChange: ({ count, total, percent }) => {
     // optional progress tracking
