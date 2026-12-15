@@ -6,12 +6,27 @@ import { ExperienceController } from './core-engine/xray-mode.js';
    ========================================================================== */
 const foley = new FoleyEngine();
 const exp = new ExperienceController({
-  totalArtifacts: 121,
+  totalArtifacts: 111,
   foley,
-  onProgressChange: ({ count, total, percent }) => {
-    // optional progress tracking
-  }
+  onXRayChange: (on) => {
+    const xb = document.getElementById('btn-caliper-xray');
+    if (xb) {
+      xb.classList.toggle('active', on);
+      xb.textContent = `[ SEAM GRID [X]: ${on ? 'ON' : 'OFF'} ]`;
+    }
+  },
+  onProgressChange: () => {}
 });
+
+document.getElementById('btn-caliper-xray')?.addEventListener('click', () => exp.toggleXRay());
+const specProofBox = document.getElementById('spec-proof-box');
+if (specProofBox) {
+  specProofBox.addEventListener('click', () => {
+    const imgEl = document.getElementById('spec-proof-img');
+    const descEl = document.getElementById('spec-proof-desc');
+    if (imgEl?.src) openLightbox(imgEl.src, descEl?.textContent || 'On-Set Tour Photo Proof', 'PRODUCTION PROOF');
+  });
+}
 
 const btnSound = document.getElementById('btn-sound');
 if (btnSound) {
@@ -117,12 +132,12 @@ function toggleBlueprintSlate(force) {
   if (blueprintSlateActive) {
     document.documentElement.setAttribute('data-cad-slate', 'blueprint');
     btnBlueprintSlate?.classList.add('active');
-    if (bpSlateLabel) bpSlateLabel.textContent = '2D BLUEPRINT: ON';
+    if (bpSlateLabel) bpSlateLabel.textContent = 'BLUEPRINT: ON';
     foley.tick(1600, 0.1);
   } else {
     document.documentElement.removeAttribute('data-cad-slate');
     btnBlueprintSlate?.classList.remove('active');
-    if (bpSlateLabel) bpSlateLabel.textContent = '2D CAD BLUEPRINT';
+    if (bpSlateLabel) bpSlateLabel.textContent = 'BLUEPRINT MODE';
     foley.tick(900, 0.08);
   }
 }
@@ -203,8 +218,8 @@ const HERO_CAPSULES = [
     lot: 'LOT #01 // QING MADI TOUR WARDROBE',
     title: 'Qing Madi KFMD Anime Tracksuit',
     desc: 'Custom cut-and-sew colorblocked tracksuit with comic-panel Japanese sleeve prints, worn by Qing Madi on her international tour private flight.',
-    realImg: './assets/images/qing_madi_jet_smile.jpg',
-    cadImg: './assets/images/qing_madi_tracksuit_1.jpg',
+    realImg: './assets/images/qing_madi_tracksuit_1.jpg',
+    cadImg: './assets/images/qing_madi_merch_3.png',
     realAlt: 'Qing Madi Jet Tracksuit Fitting',
     cadAlt: 'Qing Madi KFMD Flat CAD Spec',
     realBadge: 'REALITY // PRIVATE JET FITTING',
@@ -248,7 +263,7 @@ const HERO_CAPSULES = [
     lot: 'LOT #04 // CUT & SEW CAPSULE',
     title: 'JSTR "Lost In Your Love" Tracksuit',
     desc: 'Signature asymmetric two-tone track jacket and pant with custom Japanese calligraphy tape, screen-printed slogans, and contrast topstitching.',
-    realImg: './assets/images/jstr_dual_studio_lookbook.jpg',
+    realImg: './assets/images/jstr_tracksuit_1.jpg',
     cadImg: './assets/images/zenyx_studio_1761896184_3755379837578532894_58038908946.jpg',
     realAlt: 'JSTR Dual Studio Lookbook',
     cadAlt: 'JSTR Tracksuit Pattern CAD',
@@ -308,12 +323,12 @@ function updateStage(idx, mode = 'real') {
       stageImg.src = item.realImg;
       stageImg.alt = item.realAlt;
       if (stageBadgeText) stageBadgeText.textContent = item.realBadge;
-      if (stageFlipText) stageFlipText.textContent = 'VIEW FLAT CAD SPEC';
+      if (stageFlipText) stageFlipText.textContent = 'SEE 2D SKETCH';
     } else {
       stageImg.src = item.cadImg;
       stageImg.alt = item.cadAlt;
       if (stageBadgeText) stageBadgeText.textContent = item.cadBadge;
-      if (stageFlipText) stageFlipText.textContent = 'VIEW REALITY SHOOT';
+      if (stageFlipText) stageFlipText.textContent = 'SEE REAL PHOTO';
     }
     stageImg.style.opacity = '1';
   }, 100);
@@ -1043,7 +1058,7 @@ function initZenyxLookArchitect() {
     if (!els.thumbs) return;
     els.thumbs.innerHTML = ANATOMY_PLATES.map((plate, idx) => `
       <button type="button" class="anatomy-thumb-btn ${idx === state.plateIndex ? 'active' : ''}" data-plate-idx="${idx}">
-        <img src="${plate.img}" alt="${plate.shortLabel}" loading="lazy" />
+        <img src="${plate.img}" alt="${plate.shortLabel}" loading="lazy" decoding="async" />
         <div class="anatomy-thumb-meta">
           <span>0${idx + 1}</span>
           <strong>${plate.shortLabel}</strong>
@@ -1267,18 +1282,18 @@ if (document.readyState === 'loading') {
 const CALIPER_CASES = {
   kfmd: {
     code: 'LOT #KFMD-2026',
-    title: 'Qing Madi — KFMD Private Jet Tour Tracksuit',
-    desc: 'Custom cut-and-sew wine/white windbreaker jacket with bold "KFMD" sleeve typography + anime-panel fleece track pants worn by Qing Madi onboard private charter flight.',
+    title: 'Qing Madi — Customized KFMD Collage Beanie & Tour Merch',
+    desc: '2D monochrome Qing Madi portrait collage beanie CAD paired side-by-side with the finished knit beanie worn by Qing Madi alongside her custom KFMD tour windbreaker.',
     client: 'Qing Madi (KFMD Imprint)',
-    deliv: 'Windbreaker CAD, Anime Leg Pant, Ludo Tee',
-    fabric: 'Waterproof Taslan Nylon + Sublimated Fleece',
-    proof: 'Private Jet Charter Session (Lagos ⇄ Int\'l Tour)',
-    beforeImg: './assets/images/qing_madi_tracksuit_1.jpg',
-    afterImg: './assets/images/qing_madi_jet_smile.jpg',
-    proofImg: './assets/images/qing_madi_jet_laugh.jpg',
-    proofDesc: 'Qing Madi laughing onboard private jet showing custom "KFMD" sleeve embroidery.',
-    leftLabel: 'STAGE A: 2D VECTOR FLAT CAD SPEC',
-    rightLabel: 'STAGE B: PHYSICAL GARMENT ON TOUR JET'
+    deliv: 'Customized KFMD Beanie CAD, Windbreaker, Tour Tees',
+    fabric: 'Sublimated Ribbed Knitwear + 480 GSM Fleece',
+    proof: 'Qing Madi IRL Beanie Fitting & Private Jet Tour Session',
+    beforeImg: './assets/images/qing_madi_merch_1.jpg',
+    afterImg: './assets/images/kfmd_beanie_1.jpg',
+    proofImg: './assets/images/kfmd_3.jpg',
+    proofDesc: 'Qing Madi wearing custom "KFMD" sleeve windbreaker onboard tour charter jet.',
+    leftLabel: 'BEFORE: 2D BEANIE CAD DESIGN',
+    rightLabel: 'AFTER: WORN BY QING MADI IRL'
   },
   london: {
     code: 'LOT #LONDON-2025',
@@ -1304,7 +1319,7 @@ const CALIPER_CASES = {
     fabric: '480 GSM Brushed Heavy Cotton Fleece',
     proof: 'White Studio Dual Shoot + Red-Room Campaign Shoot',
     beforeImg: './assets/images/zenyx_studio_1761896184_3755379837578532894_58038908946.jpg',
-    afterImg: './assets/images/jstr_dual_studio_lookbook.jpg',
+    afterImg: './assets/images/jstr_tracksuit_1.jpg',
     proofImg: './assets/images/zenyx_studio_1761896184_3755379837578538081_58038908946.jpg',
     proofDesc: 'On-street lookbook wall capture validating curved fleece insert proportion.',
     leftLabel: 'STAGE A: ANNOTATED JSTR TECH-PACK CAD',
@@ -1350,7 +1365,7 @@ let caliperDragging = false;
 
 function setCaliperPercent(pct) {
   const clamped = Math.max(4, Math.min(96, pct));
-  if (caliperClip) caliperClip.style.width = `${clamped}%`;
+  if (caliperClip) caliperClip.style.setProperty('--caliper-pct', `${clamped}%`);
   if (caliperHandle) caliperHandle.style.left = `${clamped}%`;
   if (caliperReadout) caliperReadout.textContent = `${clamped.toFixed(1)}%`;
 }
@@ -1403,20 +1418,20 @@ document.querySelectorAll('.case-btn').forEach((btn) => {
    8. CURATED CATALOGUE RAISONNÉ (14 FLIPPABLE SPEC CARDS)
    ========================================================================== */
 const ARCHIVE_ITEMS = [
-  { id: 'KFMD_JET_TRACKSUIT', lot: 'LOT #01 // ARTIST TOUR CAPSULE', category: 'artist', verified: true, badge: '✓ WORN ON PRIVATE JET', title: 'Qing Madi — KFMD Private Jet Tour Tracksuit', subtitle: 'Custom wine/white windbreaker & anime-strip lounge pant worn on charter flight', img: './assets/images/qing_madi_jet_smile.jpg', specs: { client: 'Qing Madi (KFMD Imprint)', garment: '2-Piece Cut & Sew Tour Tracksuit', technique: 'Contrast Taslan Windbreaker + Sublimated Anime Leg Patch', notes: 'Photographed onboard international tour flight; bold KFMD left sleeve embroidery.' }, wbPos: { x: 120, y: 100, rot: -2 } },
+  { id: 'KFMD_JET_TRACKSUIT', lot: 'LOT #01 // ARTIST TOUR CAPSULE', category: 'artist', verified: true, badge: '✓ WORN ON PRIVATE JET', title: 'Qing Madi — KFMD Private Jet Tour Tracksuit', subtitle: 'Custom wine/white windbreaker & anime-strip lounge pant worn on charter flight', img: './assets/images/qing_madi_tracksuit_1.jpg', specs: { client: 'Qing Madi (KFMD Imprint)', garment: '2-Piece Cut & Sew Tour Tracksuit', technique: 'Contrast Taslan Windbreaker + Sublimated Anime Leg Patch', notes: 'Photographed onboard international tour flight; bold KFMD left sleeve embroidery.' }, wbPos: { x: 120, y: 100, rot: -2 } },
   { id: 'LONDON_CROSS_DENIM', lot: 'LOT #02 // PRODUCER WARDROBE', category: 'artist', verified: true, badge: '✓ PRODUCER LONDON', title: 'London — Custom Cross Hardware Tailored Denim', subtitle: '14oz black twill denim with cast cross pocket hardware & studded leather belt', img: './assets/images/london_leather_pant_front.jpg', specs: { client: 'Producer London (Go Crazy Brand / Rema Producer)', garment: 'Heavyweight Tailored Denim Trouser', technique: 'Custom Cast Alloy Cross Pocket Hardware + Rivet Reinforcement', notes: 'Front and rear cross pocket details engineered for Nigerian hitmaker London.' }, wbPos: { x: 480, y: 80, rot: 3 } },
   { id: 'BLEEST_GWAGON', lot: 'LOT #03 // STREETWEAR CAMPAIGN', category: 'streetwear', verified: true, badge: '✓ 10-MODEL FLEET CAMPAIGN', title: 'BLEEST — Rhinestone Constellation Zip Hoodies', subtitle: 'Full-drop street campaign staged around matte-black Mercedes-AMG G-Wagon', img: './assets/images/bleest_gwagon_campaign_crew.jpg', specs: { client: 'BLEEST Brand', garment: 'Heavy French Terry Full-Zip Hoodie (500 GSM)', technique: 'All-Over Heat-Set Glass Rhinestones + Puffed Chest Logo', notes: 'Directed and engineered for a 10-model urban fleet editorial.' }, wbPos: { x: 840, y: 120, rot: -3 } },
-  { id: 'JSTR_DUAL_SUIT', lot: 'LOT #04 // CUT & SEW PRODUCTION', category: 'streetwear', verified: true, badge: '✓ MANUFACTURED CUT & SEW', title: 'JSTR (LIN) — "Lost In Your Love" Dual Tracksuit', subtitle: 'Asymmetric contrast paneling in Black/White & Brown/Crimson with star zip', img: './assets/images/jstr_dual_studio_lookbook.jpg', specs: { client: 'JSTR Clothing Brand', garment: 'Funnel-Neck Heavyweight Zip Tracksuit (480 GSM)', technique: 'Curved Cut-and-Sew Appliqué + Custom Cast Star Zipper Pull', notes: 'Engineered from 2D CAD tech pack to full dual-colorway studio lookbook.' }, wbPos: { x: 1220, y: 90, rot: 2 } },
+  { id: 'JSTR_DUAL_SUIT', lot: 'LOT #04 // CUT & SEW PRODUCTION', category: 'streetwear', verified: true, badge: '✓ MANUFACTURED CUT & SEW', title: 'JSTR (LIN) — "Lost In Your Love" Dual Tracksuit', subtitle: 'Asymmetric contrast paneling in Black/White & Brown/Crimson with star zip', img: './assets/images/jstr_tracksuit_1.jpg', specs: { client: 'JSTR Clothing Brand', garment: 'Funnel-Neck Heavyweight Zip Tracksuit (480 GSM)', technique: 'Curved Cut-and-Sew Appliqué + Custom Cast Star Zipper Pull', notes: 'Engineered from 2D CAD tech pack to full dual-colorway studio lookbook.' }, wbPos: { x: 1220, y: 90, rot: 2 } },
   { id: 'JSTR_LOVE_LETTER', lot: 'LOT #05 // CUT & SEW PRODUCTION', category: 'streetwear', verified: true, badge: '✓ 3-COLORWAY EDITORIAL', title: 'JSTR — "Love Letter" Lounge Tracksuit Capsule', subtitle: 'Rich brown, deep teal, and pitch black fleece with arched typography', img: './assets/images/jstr_love_letter_tracksuits.jpg', specs: { client: 'JSTR Clothing Brand', garment: 'Full Hooded Lounge Tracksuits (460 GSM)', technique: 'Curved White Body Inserts + Puff Sleeve Typography', notes: '3-model campaign shoot highlighting relaxed tailoring and matching beanies.' }, wbPos: { x: 1600, y: 110, rot: -4 } },
-  { id: 'SNOWFALL_RED_TEE', lot: 'LOT #06 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ BRAND LOOKBOOK', title: 'Snowfall — Crimson Heavyweight Graphic Tee', subtitle: 'High-contrast monochrome portrait plate framed on rich crimson jersey', img: './assets/images/snowfall_red_tee_editorial.jpg', specs: { client: 'Independent Streetwear Label', garment: 'Heavyweight Boxy Drop-Shoulder Tee (300 GSM)', technique: 'Simulated Process Screenprint + Vintage Distressed Halftone', notes: 'On-location Lagos street editorial with bandana & denim styling.' }, wbPos: { x: 140, y: 480, rot: 2 } },
+  { id: 'SNOWFALL_RED_TEE', lot: 'LOT #06 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ BRAND LOOKBOOK', title: 'Snowfall — Crimson Heavyweight Graphic Tee', subtitle: 'High-contrast monochrome portrait plate framed on rich crimson jersey', img: './assets/images/snowfall_tee_2.jpg', specs: { client: 'Independent Streetwear Label', garment: 'Heavyweight Boxy Drop-Shoulder Tee (300 GSM)', technique: 'Simulated Process Screenprint + Vintage Distressed Halftone', notes: 'On-location Lagos street editorial with bandana & denim styling.' }, wbPos: { x: 140, y: 480, rot: 2 } },
   { id: 'SNOWFALL_88_POLO', lot: 'LOT #07 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ EQUESTRIAN KNITWEAR', title: 'Snowfall — "88" Equestrian Polo Capsule', subtitle: 'Knit polo shirts with equestrian rider embroidery, laurel wreath, and 88 back print', img: './assets/images/snowfall_88_polo_trio.jpg', specs: { client: 'Snowfall Brand', garment: 'Ribbed Knit Contrast-Collar Polo', technique: 'Chainstitch Embroidery + Heavyweight Back Flock Numbering', notes: 'Shot in studio with on-set camera review checking stitch precision.' }, wbPos: { x: 500, y: 500, rot: -2 } },
-  { id: 'CLBM_NORTHERN_POLO', lot: 'LOT #08 // HERITAGE CAPSULE', category: 'streetwear', verified: true, badge: '✓ BRAND COLLECTION', title: 'CLBM — Northern Equestrian Calligraphy Polo', subtitle: 'Sage green & black paneled polo with northern Arabic calligraphy & matching cap', img: './assets/images/clbm_northern_polo_model.jpg', specs: { client: 'CLBM Brand', garment: 'Paneled Sports Polo + 5-Panel Structured Cap', technique: 'Curved Cut-and-Sew Inserts + Gold Metal Shank Buttons', notes: 'Bridges northern Nigerian equestrian heritage with contemporary streetwear.' }, wbPos: { x: 880, y: 470, rot: 3 } },
+  { id: 'CLBM_NORTHERN_POLO', lot: 'LOT #08 // HERITAGE CAPSULE', category: 'streetwear', verified: true, badge: '✓ BRAND COLLECTION', title: 'CLBM — Northern Equestrian Calligraphy Polo', subtitle: 'Sage green & black paneled polo with northern Arabic calligraphy & matching cap', img: './assets/images/clbm_northern_4.jpg', specs: { client: 'CLBM Brand', garment: 'Paneled Sports Polo + 5-Panel Structured Cap', technique: 'Curved Cut-and-Sew Inserts + Gold Metal Shank Buttons', notes: 'Bridges northern Nigerian equestrian heritage with contemporary streetwear.' }, wbPos: { x: 880, y: 470, rot: 3 } },
   { id: 'SAINT_EON_GALLERY', lot: 'LOT #09 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ GALLERY EDITORIAL', title: 'Saint Eon — Renaissance Graphic Tee', subtitle: 'High-density green & black marble angel graphic in black and white colorways', img: './assets/images/saint_eon_gallery_shoot.jpg', specs: { client: 'Saint Eon', garment: 'Boxy Heavy Cotton Tee (280 GSM)', technique: '4-Color Plastisol Screenprint with Micro-Grain Texture', notes: 'Photographed in a contemporary gallery apartment alongside African continent mirror.' }, wbPos: { x: 1240, y: 510, rot: -1 } },
-  { id: 'MM1034_EAGLE_TEE', lot: 'LOT #10 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ STREETWEAR ARCHIVE', title: '$MM 1034 — Sexxx Money Murda Eagle Tee', subtitle: 'Distressed American eagle & Franklin currency emblem on pitch-black cotton', img: './assets/images/mm1034_eagle_tee_shoot.jpg', specs: { client: '$MM 1034', garment: 'Vintage Wash Heavyweight Tee', technique: 'Discharge Screenprint for Ultra-Soft Hand Feel', notes: 'Styled with diamond tennis bracelets and custom cross hardware denim.' }, wbPos: { x: 1620, y: 490, rot: 2 } },
+  { id: 'MM1034_EAGLE_TEE', lot: 'LOT #10 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ STREETWEAR ARCHIVE', title: '$MM 1034 — Sexxx Money Murda Eagle Tee', subtitle: 'Distressed American eagle & Franklin currency emblem on pitch-black cotton', img: './assets/images/mm1034_tee_1.jpg', specs: { client: '$MM 1034', garment: 'Vintage Wash Heavyweight Tee', technique: 'Discharge Screenprint for Ultra-Soft Hand Feel', notes: 'Styled with diamond tennis bracelets and custom cross hardware denim.' }, wbPos: { x: 1620, y: 490, rot: 2 } },
   { id: 'LIBERATED_HORSE', lot: 'LOT #11 // CULTURAL CAMPAIGN', category: 'artist', verified: true, badge: '✓ PAN-AFRICAN EDITORIAL', title: '"Liberated" — Coastal Equestrian Editorial', subtitle: 'Kwame Nkrumah Pan-African liberation portrait tee shot on horseback by the coast', img: './assets/images/liberated_horse_coastal.jpg', specs: { client: 'Independent Cultural Editorial', garment: 'Heavyweight Drop-Shoulder Tee', technique: 'Full-Color Photographic Transfer with Ghanaian Ribbon Graphic', notes: 'Equestrian editorial featuring live stallion, cowboy hat, and ocean horizon.' }, wbPos: { x: 220, y: 880, rot: -3 } },
   { id: 'FLY_FASHION', lot: 'LOT #12 // STREETWEAR DROP', category: 'streetwear', verified: true, badge: '✓ STREETWEAR ARCHIVE', title: 'Fly Fashion — Zip-Flare Sweatpants & Star Beanie', subtitle: 'Baggy fleece bottoms with elongated natural drawstrings and star-pattern knit', img: './assets/images/fly_fashion_lookbook_sitting.jpg', specs: { client: 'Fly Fashion', garment: 'Heavy Fleece Wide-Leg Sweatpant (450 GSM)', technique: 'Contrast Leg Piping + Hem Metal Zippers for Adjustable Flare', notes: 'Paired with matching jacquard-knit star beanies and baby tee.' }, wbPos: { x: 600, y: 890, rot: 2 } },
   { id: 'TWO_SEXCY_WAFFLE', lot: 'LOT #13 // TECHNICAL APPAREL', category: 'concept', verified: true, badge: '✓ MOTO-STREET STUDY', title: '2SEXCY — Moto Thermal Waffle Knit Long Sleeve', subtitle: 'Waffle-knit base layer styled with red Mechanix gloves and American flag beanie', img: './assets/images/2sexcy_waffle_longsleeve.jpg', specs: { client: '2SEXCY Capsule', garment: 'Heavyweight Waffle Thermal Long Sleeve', technique: 'Sublimated Calligraphy Linework + Distressed Rib Collar', notes: 'Explores cross-over between moto racing gear and distressed Y2K silhouettes.' }, wbPos: { x: 980, y: 860, rot: -2 } },
-  { id: 'ZENYX_CRIMSON_PORTRAIT', lot: 'LOT #14 // ATELIER STATEMENT', category: 'concept', verified: true, badge: '✓ DESIGNER PORTRAIT', title: 'Zenyx Atelier — Crimson Gothic Crewneck', subtitle: 'Heavy crimson French terry with tonal gothic "Barely" script embroidery', img: './assets/images/zenyx_crimson_crewneck_portrait.jpg', specs: { client: 'Zenyx Studio Signature Archive', garment: 'Oversized Raglan Crewneck (520 GSM)', technique: 'Tonal 3D Puff Embroidery + Triple-Stitch Seams', notes: 'Statement atelier piece styled with layered diamond crosses and silk headwrap.' }, wbPos: { x: 1360, y: 880, rot: 3 } },
+  { id: 'KFMD_CUSTOM_BEANIE', lot: 'LOT #14 // ARTIST HEADWEAR', category: 'artist', verified: true, badge: '✓ QING MADI BEANIE', title: 'Qing Madi — Customized KFMD Collage Beanie', subtitle: 'Monochrome Qing Madi KFMD portrait collage knit beanie worn by Qing Madi', img: './assets/images/kfmd_beanie_2.jpg', specs: { client: 'Qing Madi (KFMD Imprint)', garment: 'Sublimated Custom Fit Knit Beanie', technique: 'Arch-Framed Monochrome Collage Print (See Caliper Case 01 for 2D CAD)', notes: 'Worn by Qing Madi across tour sessions; 2D beanie CAD sheet indexed in archive.' }, wbPos: { x: 1360, y: 880, rot: 3 } },
   { id: 'CINEMA_CLASP_JACKET', lot: 'LOT #15 // HARDWARE OUTERWEAR', category: 'streetwear', verified: true, badge: '✓ IG ARCHIVE DROP', title: 'Zenyx — Cast-Clasp Graphic Cinema Hooded Jacket', subtitle: 'Monochrome cinema photography wrap with 10x leather toggle-hook clasps', img: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg', specs: { client: 'Zenyx Studio Mainline (@zenyx_studio)', garment: 'Cropped Toggle-Clasp Hooded Shell', technique: 'All-Over Film Dye Sublimation + Cast Metal D-Ring Placket', notes: 'Published on @zenyx_studio showcasing storm-toggle hardware architecture.' }, wbPos: { x: 1700, y: 140, rot: -2 } },
   { id: 'LEOPARD_FEATHER_DENIM', lot: 'LOT #16 // HARDWARE DENIM', category: 'streetwear', verified: true, badge: '✓ IG ARCHIVE DROP', title: 'Zenyx — Leopard-Camo Feather-Hem Clasp Denim', subtitle: 'Enzyme-washed leopard flare trouser with chrome clasps & feather ankle cuff', img: './assets/images/zenyx_studio_1780114664_3908205962192242333_58038908946.jpg', specs: { client: 'Zenyx Studio Denim Lab (@zenyx_studio)', garment: '14oz Puddle Flare Hardware Trouser', technique: 'Triple Chrome Clasp Fly + Hand-Basted Feather Hem', notes: 'Extends Vivet Feather-Hem denim language into laser-etched leopard tonal wash.' }, wbPos: { x: 180, y: 1240, rot: 2 } },
   { id: 'ACID_CAMO_PADDOCK', lot: 'LOT #17 // CAPSULE UNIFORM KIT', category: 'artist', verified: true, badge: '✓ 3-PIECE CAMO KIT', title: 'Zenyx — Acid-Lime Star-Sigil Camo Capsule', subtitle: 'Coordinated crop, motocross V-neck jersey & mesh shorts with chrome star', img: './assets/images/zenyx_studio_1753370892_3683864510896217984_58038908946.jpg', specs: { client: 'Zenyx Studio Performance Drop', garment: '3-Piece Coordinated Jersey, Crop & Short Kit', technique: 'Sublimated Acid Camo + Crisp White Chrome Star Emblem', notes: 'Unified stage & festival merch kit engineered for high-energy live sets.' }, wbPos: { x: 560, y: 1260, rot: -3 } },
@@ -1440,7 +1455,7 @@ function renderProjects(filter = 'all') {
         <span class="${item.verified ? 'badge-verified' : 'badge-concept'}">${item.badge}</span>
       </div>
       <div class="project-media">
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
+        <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
         <div class="card-xray-specs">
           <div>
             <strong>DXF TECH-PACK SPECIFICATION // ${item.lot}</strong>
@@ -1490,71 +1505,55 @@ document.querySelectorAll('.filter-btn').forEach((btn) => {
    9. COMPLETE MASTER PRODUCTION VAULT (50+ ASSETS + LIGHTBOX)
    ========================================================================== */
 const MASTER_VAULT_ASSETS = [
-  // 1. Uploaded Real Photos
-  { src: './assets/images/qing_madi_jet_smile.jpg', title: 'Qing Madi Jet Tracksuit Fitting', cat: 'artist', tag: 'TOUR JET' },
-  { src: './assets/images/qing_madi_jet_laugh.jpg', title: 'Qing Madi KFMD Sleeve Laugh', cat: 'artist', tag: 'TOUR JET' },
+  { src: './assets/images/qing_madi_tracksuit_1.jpg', title: 'Qing Madi Jet Tracksuit Fitting', cat: 'artist', tag: 'TOUR JET' },
+  { src: './assets/images/kfmd_3.jpg', title: 'Qing Madi KFMD Sleeve Laugh', cat: 'artist', tag: 'TOUR JET' },
   { src: './assets/images/bleest_gwagon_campaign_crew.jpg', title: 'BLEEST G-Wagon 10-Model Fleet', cat: 'shoots', tag: 'STREET FLEET' },
   { src: './assets/images/bleest_gwagon_trio.jpg', title: 'BLEEST G-Wagon Trio Hood Focus', cat: 'shoots', tag: 'CAMPAIGN' },
-  { src: './assets/images/jstr_dual_studio_lookbook.jpg', title: 'JSTR "Lost In Your Love" Dual Suit', cat: 'streetwear', tag: 'STUDIO LOOKBOOK' },
-  { src: './assets/images/jstr_studio_motion_blur.jpg', title: 'JSTR Studio Motion Editorial', cat: 'shoots', tag: 'MOTION BLUR' },
+  { src: './assets/images/jstr_tracksuit_1.jpg', title: 'JSTR "Lost In Your Love" Dual Suit', cat: 'streetwear', tag: 'STUDIO LOOKBOOK' },
+  { src: './assets/images/jstr_tracksuit_2.jpg', title: 'JSTR Studio Motion Editorial', cat: 'shoots', tag: 'MOTION BLUR' },
   { src: './assets/images/jstr_love_letter_tracksuits.jpg', title: 'JSTR "Love Letter" 3-Suit Lineup', cat: 'streetwear', tag: 'CUT & SEW' },
-  { src: './assets/images/jstr_red_room_triptych.jpg', title: 'JSTR Red Room 3-Panel Campaign', cat: 'shoots', tag: 'EDITORIAL' },
+  { src: './assets/images/jstr_3.jpg', title: 'JSTR Red Room 3-Panel Campaign', cat: 'shoots', tag: 'EDITORIAL' },
   { src: './assets/images/london_leather_pant_front.jpg', title: 'Producer London Cross Hardware Front', cat: 'artist', tag: 'PRODUCER LONDON' },
   { src: './assets/images/london_leather_pant_back.jpg', title: 'Producer London Cross Pocket Rear', cat: 'artist', tag: 'PRODUCER LONDON' },
-  { src: './assets/images/snowfall_red_tee_editorial.jpg', title: 'Snowfall Crimson Graphic Tee', cat: 'streetwear', tag: 'EDITORIAL' },
+  { src: './assets/images/snowfall_tee_2.jpg', title: 'Snowfall Crimson Graphic Tee', cat: 'streetwear', tag: 'EDITORIAL' },
   { src: './assets/images/snowfall_88_polo_trio.jpg', title: 'Snowfall 88 Knit Polo Trio', cat: 'streetwear', tag: 'KNITWEAR' },
   { src: './assets/images/snowfall_88_polo_back.jpg', title: 'Snowfall 88 Equestrian Back Number', cat: 'streetwear', tag: 'BACK PRINT' },
   { src: './assets/images/snowfall_bts_camera_check.jpg', title: 'Snowfall On-Set DSLR Cam Check', cat: 'shoots', tag: 'BTS LOG' },
-  { src: './assets/images/clbm_northern_polo_model.jpg', title: 'CLBM Northern Calligraphy Polo', cat: 'streetwear', tag: 'EQUESTRIAN' },
-  { src: './assets/images/clbm_northern_polo_studio.jpg', title: 'CLBM Northern Studio Lookbook', cat: 'shoots', tag: 'STUDIO' },
+  { src: './assets/images/clbm_northern_4.jpg', title: 'CLBM Northern Calligraphy Polo', cat: 'streetwear', tag: 'EQUESTRIAN' },
+  { src: './assets/images/clbm_northern_1.jpg', title: 'CLBM Northern Studio Lookbook', cat: 'shoots', tag: 'STUDIO' },
   { src: './assets/images/saint_eon_gallery_shoot.jpg', title: 'Saint Eon Minimal Gallery Shoot', cat: 'shoots', tag: 'GALLERY' },
   { src: './assets/images/saint_eon_tee_closeup.jpg', title: 'Saint Eon Angle Print Close-up', cat: 'streetwear', tag: 'SCREENPRINT' },
-  { src: './assets/images/mm1034_eagle_tee_shoot.jpg', title: '$MM 1034 Eagle Emblem Shoot', cat: 'streetwear', tag: 'STREETWEAR' },
+  { src: './assets/images/mm1034_tee_1.jpg', title: '$MM 1034 Eagle Emblem Shoot', cat: 'streetwear', tag: 'STREETWEAR' },
   { src: './assets/images/liberated_horse_coastal.jpg', title: 'Liberated Coastal Horseback Shoot', cat: 'shoots', tag: 'EQUESTRIAN' },
   { src: './assets/images/liberated_horse_closeup.jpg', title: 'Liberated Pan-African Close-up', cat: 'shoots', tag: 'EDITORIAL' },
   { src: './assets/images/fly_fashion_lookbook_sitting.jpg', title: 'Fly Fashion Zip-Flare Sweatpants', cat: 'streetwear', tag: 'FLARE SWEATS' },
   { src: './assets/images/fly_fashion_lookbook_standing.jpg', title: 'Fly Fashion Standing Lookbook', cat: 'streetwear', tag: 'STAR BEANIE' },
   { src: './assets/images/2sexcy_waffle_longsleeve.jpg', title: '2SEXCY Thermal Waffle Long Sleeve', cat: 'streetwear', tag: 'Y2K MOTO' },
-  { src: './assets/images/zenyx_crimson_crewneck_portrait.jpg', title: 'Zenyx Crimson Gothic Crewneck', cat: 'shoots', tag: 'ATELIER PORTRAIT' },
-
-  // 2. Behance Scraped CAD & Production Specs
-  { src: './assets/images/qing_madi_tracksuit_1.jpg', title: 'Qing Madi KFMD Tracksuit CAD Spec', cat: 'cad', tag: 'CAD TECH PACK' },
+  { src: './assets/images/kfmd_beanie_2.jpg', title: 'Qing Madi — Customized KFMD Beanie Look', cat: 'artist', tag: 'KFMD BEANIE' },
   { src: './assets/images/qing_madi_merch_2.png', title: 'Qing Madi KFMD Ludo Vector Plate', cat: 'cad', tag: 'VECTOR CAD' },
-  { src: './assets/images/qing_madi_merch_1.jpg', title: 'Qing Madi Tour Merch Arch Tee Mockup', cat: 'cad', tag: 'MERCH MOCKUP' },
+  { src: './assets/images/qing_madi_merch_1.jpg', title: 'Qing Madi Customized KFMD Beanie 2D CAD', cat: 'cad', tag: 'BEANIE CAD' },
   { src: './assets/images/qing_madi_merch_3.png', title: 'Qing Madi Tour Graphic Plate III', cat: 'cad', tag: 'VECTOR ART' },
   { src: './assets/images/qing_madi_merch_4.png', title: 'Qing Madi Tour Graphic Plate IV', cat: 'cad', tag: 'VECTOR ART' },
   { src: './assets/images/qing_madi_merch_5.png', title: 'Qing Madi Tour Graphic Plate V', cat: 'cad', tag: 'VECTOR ART' },
   { src: './assets/images/kfmd_beanie_1.jpg', title: 'KFMD Knit Beanie Spec Sheet', cat: 'cad', tag: 'HEADWEAR CAD' },
-  { src: './assets/images/kfmd_beanie_2.jpg', title: 'KFMD Knit Beanie Colorway II', cat: 'cad', tag: 'HEADWEAR CAD' },
   { src: './assets/images/kfmd_2.jpg', title: 'Qing Madi Jet Side Piping Detail', cat: 'artist', tag: 'TOUR JET' },
-  { src: './assets/images/kfmd_3.jpg', title: 'Qing Madi Jet Tracksuit Editorial', cat: 'artist', tag: 'TOUR JET' },
   { src: './assets/images/kfmd_4.jpg', title: 'Jet Cabin iPad Fitting POV', cat: 'artist', tag: 'BTS FITTING' },
   { src: './assets/images/GO_CRAZY_London_1.jpg', title: 'London "GO CRAZY" Front Moto CAD', cat: 'cad', tag: 'LEATHER CAD' },
   { src: './assets/images/GO_CRAZY_London_2.jpg', title: 'London "GO CRAZY" Rear Moto CAD', cat: 'cad', tag: 'LEATHER CAD' },
-  { src: './assets/images/jstr_tracksuit_1.jpg', title: 'JSTR Tracksuit Flat Piping Spec', cat: 'cad', tag: 'CUT & SEW CAD' },
-  { src: './assets/images/jstr_tracksuit_2.jpg', title: 'JSTR Tracksuit Colorway Spec II', cat: 'cad', tag: 'CUT & SEW CAD' },
-  { src: './assets/images/jstr_3.jpg', title: 'JSTR Red Room Campaign High-Res', cat: 'shoots', tag: 'EDITORIAL' },
-  { src: './assets/images/clbm_northern_1.jpg', title: 'CLBM Northern Capsule Lookbook I', cat: 'shoots', tag: 'CAPSULE' },
   { src: './assets/images/clbm_northern_2.jpg', title: 'CLBM Northern Capsule Lookbook II', cat: 'shoots', tag: 'CAPSULE' },
   { src: './assets/images/clbm_northern_3.jpg', title: 'CLBM Northern Capsule Lookbook III', cat: 'shoots', tag: 'CAPSULE' },
-  { src: './assets/images/clbm_northern_4.jpg', title: 'CLBM Northern Capsule Lookbook IV', cat: 'shoots', tag: 'CAPSULE' },
   { src: './assets/images/snowfall_tee_1.jpg', title: 'Snowfall Heavyweight Tee Spec I', cat: 'cad', tag: 'STREETWEAR CAD' },
-  { src: './assets/images/snowfall_tee_2.jpg', title: 'Snowfall Heavyweight Tee Spec II', cat: 'cad', tag: 'STREETWEAR CAD' },
   { src: './assets/images/snowfall_tee_3.jpg', title: 'Snowfall Heavyweight Tee Spec III', cat: 'cad', tag: 'STREETWEAR CAD' },
   { src: './assets/images/snowfall_tee_4.jpg', title: 'Snowfall Heavyweight Tee Spec IV', cat: 'cad', tag: 'STREETWEAR CAD' },
-  { src: './assets/images/mm1034_tee_1.jpg', title: '$MM 1034 Heavy Wash Front CAD', cat: 'cad', tag: 'STREETWEAR CAD' },
   { src: './assets/images/mm1034_tee_2.jpg', title: '$MM 1034 Graphic Plate Detail', cat: 'cad', tag: 'STREETWEAR CAD' },
   { src: './assets/images/mm1034_tee_3.jpg', title: '$MM 1034 Back Print Spec', cat: 'cad', tag: 'STREETWEAR CAD' },
   { src: './assets/images/MOWALOLA_CONCEPT_1.jpg', title: 'Mowalola Star Cap Concept Study', cat: 'cad', tag: 'STUDIO LAB' },
-  { src: './assets/images/MOWALOLA_CONCEPT_2.jpg', title: 'Mowalola Silhouette Study II', cat: 'cad', tag: 'STUDIO LAB' },
-  { src: './assets/images/mowalola_2.png', title: 'Mowalola Cutaway Render', cat: 'cad', tag: 'STUDIO LAB' },
+  { src: './assets/images/mowalola_2.png', title: 'Mowalola Silhouette Study II', cat: 'cad', tag: 'STUDIO LAB' },
   { src: './assets/images/mowalola_3.png', title: 'Mowalola Denim Texture Spec', cat: 'cad', tag: 'STUDIO LAB' },
   { src: './assets/images/RAVE_BAG_1.jpg', title: 'Rave Bag Graphic Crossbody Concept', cat: 'cad', tag: 'STUDIO LAB' },
   { src: './assets/images/RUNWAY_1.jpg', title: 'Jacquard Runway Volume Study I', cat: 'shoots', tag: 'STUDIO LAB' },
   { src: './assets/images/RUNWAY_2.jpg', title: 'Jacquard Runway Volume Study II', cat: 'shoots', tag: 'STUDIO LAB' },
   { src: './assets/images/ZTTW_JERSEY_1.jpg', title: 'Zenith To The World Jersey Spec', cat: 'cad', tag: 'STUDIO LAB' },
-
-  // 3. Instagram Atelier & Editorial Archive (Extracted)
   { src: './assets/images/1794453723671.jpeg', title: 'Tactical Bomber & Skull Gloves (Zenyx Star Emblem)', cat: 'streetwear', tag: 'STAR EMBLEM' },
   { src: './assets/images/zenyx_studio_1785937969_3957055943046338100_58038908946.jpg', title: 'Zenyx Studio Editorial Campaign Vol. 1', cat: 'shoots', tag: 'EDITORIAL' },
   { src: './assets/images/zenyx_studio_1788583013_3979243446813732759_58038908946.jpg', title: 'Zenyx Atelier Cut & Sew Silhouette A', cat: 'cad', tag: 'PATTERN ARCH' },
@@ -1567,8 +1566,6 @@ const MASTER_VAULT_ASSETS = [
   { src: './assets/images/zenyx_studio_1789541498_3987284027079114818_58038908946.jpg', title: 'Zenyx Studio Fitting Session Notes', cat: 'shoots', tag: 'FITTING BTS' },
   { src: './assets/images/zenyx_studio_1792236766_4009893388548573703_58038908946.jpg', title: 'Zenyx Outerwear Construction Profile', cat: 'streetwear', tag: 'CUT & SEW' },
   { src: './assets/images/zenyx_studio_1792406683_4011317001160125309_58038908946.jpg', title: 'Zenyx Heavyweight Tech Fleece Profile', cat: 'streetwear', tag: 'TECH FLEECE' },
-
-  // 4. @zenyx_studio Instagram Direct Drop (49 Verified High-Res Pieces)
   { src: './assets/images/1794881614951.jpeg', title: 'Zenyx Grid Spec Piped Hooded Tracksuit CAD', cat: 'cad', tag: 'GRID SPEC CAD' },
   { src: './assets/images/zenyx_studio_1753370892_3683864510879319395_58038908946.jpg', title: 'Acid-Lime Camo Star-Sigil Crop Top', cat: 'artist', tag: 'CAMO CAPSULE' },
   { src: './assets/images/zenyx_studio_1753370892_3683864510896217984_58038908946.jpg', title: 'Acid-Lime Camo Motocross V-Neck Jersey', cat: 'artist', tag: 'CAMO CAPSULE' },
@@ -1617,7 +1614,8 @@ const MASTER_VAULT_ASSETS = [
   { src: './assets/images/zenyx_studio_1781431965_3919257112181998836_58038908946.jpg', title: 'Pitch-Black "Irregular Character" Studded Clog', cat: 'streetwear', tag: 'HARDWARE CLOG' },
   { src: './assets/images/zenyx_studio_1784805491_3947556247114570914_58038908946.jpg', title: 'Cast-Clasp Graphic Cinema Fur-Hooded Jacket', cat: 'streetwear', tag: 'HARDWARE SHELL' },
   { src: './assets/images/zenyx_studio_1784890028_3948265408089297825_58038908946.jpg', title: 'Archive Grunge Pyramid-Studded Leather Duffle', cat: 'streetwear', tag: 'HARDWARE DUFFLE' },
-  { src: './assets/images/zenyx_studio_1785497971_3953364974090576762_58038908946.jpg', title: 'Sun-Bleached Studded Hem & Triple-Patch Hoodie', cat: 'streetwear', tag: 'HEAVY FLEECE' }
+  { src: './assets/images/zenyx_studio_1785497971_3953364974090576762_58038908946.jpg', title: 'Sun-Bleached Studded Hem & Triple-Patch Hoodie', cat: 'streetwear', tag: 'HEAVY FLEECE' },
+  { src: './assets/images/alpha_streetwear_backprint.jpg', title: 'ALPHA Lead Never Follow Backprint Tee', cat: 'streetwear', tag: 'SCREENPRINT TEE' }
 ];
 
 const vaultGrid = document.getElementById('vault-grid');
@@ -1654,15 +1652,45 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
 
-function renderVault(filter = 'all') {
+const vaultPagination = document.getElementById('vault-pagination');
+const VAULT_PAGE_SIZE = 24;
+let vaultCurrentFilter = 'all';
+let vaultVisibleCount = 18;
+
+function updateVaultFilterCounts() {
+  const counts = {
+    all: MASTER_VAULT_ASSETS.length,
+    cad: MASTER_VAULT_ASSETS.filter((i) => i.cat === 'cad').length,
+    artist: MASTER_VAULT_ASSETS.filter((i) => i.cat === 'artist').length,
+    streetwear: MASTER_VAULT_ASSETS.filter((i) => i.cat === 'streetwear').length,
+    shoots: MASTER_VAULT_ASSETS.filter((i) => i.cat === 'shoots').length
+  };
+  const labels = {
+    all: `ALL PIECES (${counts.all})`,
+    cad: `2D SKETCHES & CAD (${counts.cad})`,
+    artist: `ARTIST WORK (${counts.artist})`,
+    streetwear: `STREETWEAR & BAGS (${counts.streetwear})`,
+    shoots: `CAMPAIGN SHOOTS (${counts.shoots})`
+  };
+  document.querySelectorAll('#vault-filters .vault-btn').forEach((btn) => {
+    const key = btn.dataset.vault;
+    if (labels[key]) btn.textContent = labels[key];
+  });
+}
+
+function renderVault(filter = 'all', resetLimit = true) {
   if (!vaultGrid) return;
+  vaultCurrentFilter = filter;
+  if (resetLimit) vaultVisibleCount = 18;
+
   const list = filter === 'all'
     ? MASTER_VAULT_ASSETS
     : MASTER_VAULT_ASSETS.filter((item) => item.cat === filter);
 
-  vaultGrid.innerHTML = list.map((item) => `
-    <article class="vault-card" data-src="${item.src}" data-title="${item.title}" data-tag="${item.tag}">
-      <img src="${item.src}" alt="${item.title}" class="vault-thumb" loading="lazy" />
+  const visible = list.slice(0, vaultVisibleCount);
+  vaultGrid.innerHTML = visible.map((item) => `
+    <article class="vault-card" data-src="${item.src}" data-title="${item.title}" data-tag="${item.tag}" title="Click to view ${item.title} full size">
+      <img src="${item.src}" alt="${item.title}" class="vault-thumb" loading="lazy" decoding="async" />
       <div class="vault-meta">
         <strong>${item.title}</strong>
         <span>${item.tag}</span>
@@ -1675,15 +1703,34 @@ function renderVault(filter = 'all') {
       openLightbox(card.dataset.src, card.dataset.title, card.dataset.tag);
     });
   });
+
+  if (vaultPagination) {
+    const remaining = Math.max(0, list.length - visible.length);
+    if (remaining > 0) {
+      const nextStep = Math.min(VAULT_PAGE_SIZE, remaining);
+      vaultPagination.innerHTML = `
+        <button type="button" class="vault-load-more-btn" id="vault-load-more" title="Reveal next batch of studio images">[ SHOW ${nextStep} MORE PIECES (${remaining} LEFT) ]</button>
+        <span class="vault-status-note">SHOWING ${visible.length} OF ${list.length}</span>
+      `;
+      document.getElementById('vault-load-more')?.addEventListener('click', () => {
+        vaultVisibleCount += VAULT_PAGE_SIZE;
+        renderVault(vaultCurrentFilter, false);
+        foley.click(1120);
+      });
+    } else {
+      vaultPagination.innerHTML = `<span class="vault-status-note">SHOWING ALL ${list.length} PIECES IN THIS CATEGORY</span>`;
+    }
+  }
 }
 
+updateVaultFilterCounts();
 renderVault('all');
 
 document.querySelectorAll('#vault-filters .vault-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#vault-filters .vault-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    renderVault(btn.dataset.vault);
+    renderVault(btn.dataset.vault, true);
     foley.click(1050);
   });
 });
@@ -1812,12 +1859,12 @@ function initStaggeredScroll() {
           if (progress < 1) {
             const val = 50 + Math.sin(progress * Math.PI * 2) * 14;
             handle.style.left = `${val}%`;
-            clip.style.width = `${val}%`;
+            clip.style.setProperty('--caliper-pct', `${val}%`);
             readout.textContent = `${val.toFixed(1)}%`;
             requestAnimationFrame(sweep);
           } else {
             handle.style.left = '50%';
-            clip.style.width = '50%';
+            clip.style.setProperty('--caliper-pct', '50%');
             readout.textContent = '50.0%';
           }
         }

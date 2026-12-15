@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/images/qing_madi_tracksuit_1.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -38,14 +39,14 @@
       </div>
 
       <!-- Center: Toby Gryd Nav Links & Micro-Dividers -->
-      <nav class="toby-links" aria-label="Atelier Sections">
-        <a href="#hero-curtain" class="toby-link active">Atelier</a>
+      <nav class="toby-links" aria-label="Studio Sections">
+        <a href="#hero-curtain" class="toby-link active" title="Back to featured projects">Home</a>
         <span class="toby-divider" aria-hidden="true"></span>
-        <a href="#caliper-section" class="toby-link">Caliper CAD</a>
+        <a href="#caliper-section" class="toby-link" title="Slide to compare 2D sketches with final garments">Sketch vs Real</a>
         <span class="toby-divider" aria-hidden="true"></span>
-        <a href="#turntable-3d" class="toby-link">Look Architect</a>
+        <a href="#turntable-3d" class="toby-link" title="Click garment pins or mix your own outfit">Style Lab</a>
         <span class="toby-divider" aria-hidden="true"></span>
-        <a href="#master-vault" class="toby-link">Archive</a>
+        <a href="#master-vault" class="toby-link" title="Browse organized archive photos and CAD files">Archive</a>
       </nav>
 
       <!-- Right: Blueprint Slate Switcher + Material Themes + CTA -->
@@ -53,7 +54,7 @@
         <!-- SEPARATE DEDICATED 2D CAD BLUEPRINT SLATE CHANGER -->
         <button id="btn-blueprint-slate" class="toby-btn toby-btn-blueprint" title="Toggle 2D CAD Architectural Blueprint Slate for Pattern Tech Packs">
           <span class="bp-icon">⊞</span>
-          <span id="bp-slate-label">2D CAD BLUEPRINT</span>
+          <span id="bp-slate-label">BLUEPRINT MODE</span>
         </button>
 
         <!-- Material Theme Switcher Dropdown -->
@@ -90,16 +91,16 @@
 
     <!-- FLOATING BACKGROUND EDITORIAL SHOTS (SUBTLE CSS DRIFT, ZERO CURSOR ATTACHMENT) -->
     <div class="hero-floating-elements" aria-hidden="true">
-      <div class="float-card float-1" style="background-image: url('./assets/images/qing_madi_jet_laugh.jpg');"></div>
-      <div class="float-card float-2" style="background-image: url('./assets/images/jstr_dual_studio_lookbook.jpg');"></div>
+      <div class="float-card float-1" style="background-image: url('./assets/images/kfmd_3.jpg');"></div>
+      <div class="float-card float-2" style="background-image: url('./assets/images/jstr_tracksuit_1.jpg');"></div>
       <div class="float-card float-3" style="background-image: url('./assets/images/bleest_gwagon_campaign_crew.jpg');"></div>
-      <div class="float-card float-4" style="background-image: url('./assets/images/clbm_northern_polo_model.jpg');"></div>
+      <div class="float-card float-4" style="background-image: url('./assets/images/clbm_northern_4.jpg');"></div>
     </div>
 
     <!-- ENLARGED PEEKING EDITORIAL ARTIFACTS (LEFT & RIGHT) -->
     <aside class="peeking-artifact peek-left" data-artifact="PEEK_KFMD" title="Click to inspect Qing Madi Jet Tracksuit">
       <div class="peek-img-wrap">
-        <img src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi Jet Tracksuit" />
+        <img src="./assets/images/qing_madi_tracksuit_1.jpg" alt="Qing Madi Jet Tracksuit" />
       </div>
       <div class="peek-info">
         <span class="peek-lot">LOT 01 // ARTIST TOUR JET</span>
@@ -179,7 +180,7 @@
         <!-- Stage Viewport -->
         <div class="stage-viewport">
           <div class="stage-image-container">
-            <img id="stage-img" src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi Jet Tracksuit" class="stage-img" />
+            <img id="stage-img" src="./assets/images/qing_madi_tracksuit_1.jpg" alt="Qing Madi Jet Tracksuit" class="stage-img" fetchpriority="high" decoding="async" />
             <div class="stage-crosshairs" aria-hidden="true">
               <span class="ch-tl">+</span><span class="ch-tr">+</span>
               <span class="ch-bl">+</span><span class="ch-br">+</span>
@@ -188,7 +189,7 @@
             <!-- Mode Flip Pill -->
             <button id="stage-flip-btn" class="stage-flip-btn" title="Toggle between Reality Shoot and Flat Vector CAD">
               <span class="flip-icon">⇄</span>
-              <span id="stage-flip-text">VIEW FLAT CAD SPEC</span>
+              <span id="stage-flip-text">SEE 2D SKETCH</span>
             </button>
             <!-- Badge overlay -->
             <div class="stage-badge" id="stage-badge">
@@ -318,13 +319,16 @@
     <section class="section-block look-architect-section stagger-section" id="turntable-3d">
       <div class="section-header reveal-child">
         <div>
-          <span class="section-index">INTERACTIVE INSTRUMENT 02 // CUT-AND-SEW ARCHITECTURE</span>
-          <h2 class="section-title">HARDWARE ANATOMY &amp; CAPSULE LOOK ARCHITECT</h2>
+          <span class="section-index">STUDIO TOOLS // GARMENT INSPECTOR &amp; OUTFIT MIXER</span>
+          <h2 class="section-title">INSPECT GARMENTS &amp; MIX YOUR OWN OUTFIT</h2>
         </div>
-        <div class="architect-mode-tabs" role="tablist" aria-label="Studio Instrument Mode">
-          <button type="button" class="hud-btn btn-arch-mode active" data-arch-mode="anatomy" role="tab" aria-selected="true">[ 01 // HARDWARE ANATOMY ]</button>
-          <button type="button" class="hud-btn btn-arch-mode" data-arch-mode="builder" role="tab" aria-selected="false">[ 02 // CAPSULE LOOK BUILDER ]</button>
+        <div class="architect-mode-tabs" role="tablist" aria-label="Studio Tool Mode">
+          <button type="button" class="hud-btn btn-arch-mode active" data-arch-mode="anatomy" role="tab" aria-selected="true" title="View numbered detail pins on each piece">01 // INSPECT DETAILS <span class="btn-sub">Click pins on garment</span></button>
+          <button type="button" class="hud-btn btn-arch-mode" data-arch-mode="builder" role="tab" aria-selected="false" title="Combine headwear, tops, and bottoms into a custom outfit">02 // OUTFIT BUILDER <span class="btn-sub">Mix hats, tops &amp; bottoms</span></button>
         </div>
+      </div>
+      <div class="section-guide reveal-child">
+        <span><strong>HOW TO USE:</strong> Stay on <strong>Inspect Details</strong> and tap numbered pins <strong>01–04</strong> to see fabric &amp; metal hardware notes — or switch to <strong>Outfit Builder</strong> to combine pieces into your own look.</span>
       </div>
 
       <!-- MODE 01: HOTSPOTTED STUDIO GARMENT & HARDWARE BREAKDOWN -->
@@ -332,8 +336,8 @@
         <div class="architect-stage-card">
           <div class="architect-stage-bar">
             <span class="hud-pill pill-lot" id="anatomy-lot-pill">PLATE #ZNX-01 // CAST HARDWARE OUTERWEAR</span>
-            <span class="stage-bar-hint">SELECT NUMBERED PINS TO INSPECT CONSTRUCTION</span>
-            <button type="button" class="hud-btn btn-stage-zoom" id="anatomy-zoom-btn" title="Inspect high-res studio plate">[ + ZOOM PLATE ]</button>
+            <span class="stage-bar-hint">CLICK PINS 01–04 ON PIECE TO SEE DETAILS</span>
+            <button type="button" class="hud-btn btn-stage-zoom" id="anatomy-zoom-btn" title="Open full-size high-resolution photo">[ ⊕ ZOOM IN ]</button>
           </div>
 
           <div class="anatomy-stage" id="anatomy-stage">
@@ -381,8 +385,8 @@
             </dl>
 
             <div class="architect-cta-row">
-              <button type="button" class="hud-btn btn-architect-primary" id="btn-send-to-builder">[ LOAD IN LOOK BUILDER → ]</button>
-              <button type="button" class="hud-btn" id="btn-brief-anatomy">[ BRIEF SIMILAR PIECE ↓ ]</button>
+              <button type="button" class="hud-btn btn-architect-primary" id="btn-send-to-builder" title="Open this piece inside Outfit Builder to pair with other items">TRY IN OUTFIT BUILDER → <span class="btn-sub">Style with matching bottoms &amp; bags</span></button>
+              <button type="button" class="hud-btn" id="btn-brief-anatomy" title="Copy this piece into the booking form below">REQUEST SIMILAR PIECE ↓ <span class="btn-sub">Pre-fills inquiry form below</span></button>
             </div>
           </div>
         </aside>
@@ -394,7 +398,7 @@
           <div class="architect-stage-bar">
             <span class="hud-pill pill-lot" id="builder-look-id">LOOK #ZNX-C01 // CUSTOM CAPSULE SHEET</span>
             <span class="stage-bar-hint" id="builder-preset-label">PRESET: VIVET HARDWARE DROP</span>
-            <button type="button" class="hud-btn btn-stage-zoom" id="btn-shuffle-look">[ ↻ SHUFFLE LOOK ]</button>
+            <button type="button" class="hud-btn btn-stage-zoom" id="btn-shuffle-look" title="Generate a random outfit mix">[ ↻ RANDOM MIX ]</button>
           </div>
 
           <div class="lookboard-triptych">
@@ -402,8 +406,8 @@
               <div class="look-slot-head">
                 <span>01 // HEAD / CARRY</span>
                 <div class="slot-arrows">
-                  <button type="button" class="slot-arrow-btn" id="builder-head-prev" aria-label="Previous headwear or bag">‹</button>
-                  <button type="button" class="slot-arrow-btn" id="builder-head-next" aria-label="Next headwear or bag">›</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-head-prev" aria-label="Previous headwear or bag" title="Previous hat or bag">‹ PREV</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-head-next" aria-label="Next headwear or bag" title="Next hat or bag">NEXT ›</button>
                 </div>
               </div>
               <div class="look-slot-canvas">
@@ -419,8 +423,8 @@
               <div class="look-slot-head">
                 <span>02 // UPPER SILHOUETTE</span>
                 <div class="slot-arrows">
-                  <button type="button" class="slot-arrow-btn" id="builder-upper-prev" aria-label="Previous upper piece">‹</button>
-                  <button type="button" class="slot-arrow-btn" id="builder-upper-next" aria-label="Next upper piece">›</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-upper-prev" aria-label="Previous upper piece" title="Previous top or jacket">‹ PREV</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-upper-next" aria-label="Next upper piece" title="Next top or jacket">NEXT ›</button>
                 </div>
               </div>
               <div class="look-slot-canvas">
@@ -436,8 +440,8 @@
               <div class="look-slot-head">
                 <span>03 // LOWER / FOOTWEAR</span>
                 <div class="slot-arrows">
-                  <button type="button" class="slot-arrow-btn" id="builder-lower-prev" aria-label="Previous lower or footwear piece">‹</button>
-                  <button type="button" class="slot-arrow-btn" id="builder-lower-next" aria-label="Next lower or footwear piece">›</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-lower-prev" aria-label="Previous lower or footwear piece" title="Previous pant or footwear">‹ PREV</button>
+                  <button type="button" class="slot-arrow-btn" id="builder-lower-next" aria-label="Next lower or footwear piece" title="Next pant or footwear">NEXT ›</button>
                 </div>
               </div>
               <div class="look-slot-canvas">
@@ -487,8 +491,8 @@
               <div><dt>COMBINED SPECS</dt><dd id="spec-b-hardware">Cast Chrome Clasps, Ruby Studded Leather, Raw Fringe Denim</dd></div>
             </dl>
 
-            <button type="button" class="submit-magnetic-btn architect-dispatch-btn" id="btn-dispatch-look">
-              <span>SEND THIS SILHOUETTE TO COMMISSION BRIEF ↓</span>
+            <button type="button" class="submit-magnetic-btn architect-dispatch-btn" id="btn-dispatch-look" title="Copy selected head, top, and bottom pieces into commission form">
+              <span>USE THIS OUTFIT IN PROJECT INQUIRY ↓</span>
             </button>
           </div>
         </aside>
@@ -499,23 +503,27 @@
     <section class="section-block caliper-section stagger-section" id="caliper-section">
       <div class="section-header reveal-child">
         <div>
-          <span class="section-index">INTERACTIVE INSTRUMENT 01 // PROOF OF PRODUCTION</span>
-          <h2 class="section-title">2D CAD SPEC ⇄ PHYSICAL REALITY SCRUBBER</h2>
+          <span class="section-index">PROOF OF WORK // SKETCH TO FINISHED GARMENT</span>
+          <h2 class="section-title">2D DESIGN SKETCH ⇄ REAL GARMENT SLIDER</h2>
         </div>
         <div class="caliper-case-switcher">
-          <button class="case-btn active" data-case="kfmd">CASE 01: QING MADI (KFMD JET)</button>
-          <button class="case-btn" data-case="london">CASE 02: LONDON (CROSS DENIM)</button>
-          <button class="case-btn" data-case="jstr">CASE 03: JSTR (LOST IN LOVE)</button>
-          <button class="case-btn" data-case="bleest">CASE 04: BLEEST (G-WAGON)</button>
-          <button class="case-btn" data-case="paddock">CASE 05: PIPED TRACK (2 COLORWAYS)</button>
+          <button class="case-btn active" data-case="kfmd" title="Compare Qing Madi KFMD Beanie 2D CAD vs IRL photo">01: QING MADI (KFMD BEANIE)</button>
+          <button class="case-btn" data-case="london" title="Compare Producer London CAD vs finished hardware denim">02: PRODUCER LONDON</button>
+          <button class="case-btn" data-case="jstr" title="Compare JSTR Tech Pack vs studio lookbook">03: JSTR TRACKSUIT</button>
+          <button class="case-btn" data-case="bleest" title="Compare BLEEST hood close-up vs 10-model campaign">04: BLEEST CAMPAIGN</button>
+          <button class="case-btn" data-case="paddock" title="Compare Chalk vs Obsidian colorway specs">05: PIPED TRACKSUIT</button>
+          <button type="button" class="hud-btn" id="btn-caliper-xray" title="Overlay pattern seam grid lines over slider [Hotkey: X]">[ SEAM GRID [X]: OFF ]</button>
         </div>
+      </div>
+      <div class="section-guide reveal-child">
+        <span><strong>HOW TO COMPARE:</strong> Pick any project tab above, then <strong>drag the red handle left or right</strong> to see how the 2D sketch became the finished piece.</span>
       </div>
 
       <div class="caliper-grid reveal-child">
         <div class="caliper-stage" id="caliper-stage">
-          <img id="caliper-img-after" class="caliper-img" src="./assets/images/qing_madi_jet_smile.jpg" alt="Qing Madi on Private Jet" loading="lazy" />
-          <div id="caliper-clip" class="caliper-clip" style="width: 50%;">
-            <img id="caliper-img-before" class="caliper-img" src="./assets/images/qing_madi_tracksuit_1.jpg" alt="2D Vector CAD Spec" loading="lazy" />
+          <img id="caliper-img-after" class="caliper-img" src="./assets/images/kfmd_beanie_1.jpg" alt="Qing Madi wearing custom KFMD Beanie" loading="lazy" decoding="async" />
+          <div id="caliper-clip" class="caliper-clip" style="--caliper-pct: 50%;">
+            <img id="caliper-img-before" class="caliper-img" src="./assets/images/qing_madi_merch_1.jpg" alt="Qing Madi Customized KFMD Beanie 2D CAD Sketch" loading="lazy" decoding="async" />
           </div>
           <svg class="dxf-overlay" viewBox="0 0 800 600" preserveAspectRatio="none">
             <line x1="0" y1="120" x2="800" y2="120" stroke="#00f5ff" stroke-dasharray="6 4" stroke-width="1" />
@@ -528,8 +536,8 @@
             <div class="caliper-head">CALIPER: <span id="caliper-readout">50.0%</span></div>
             <div class="caliper-knob">⇄</div>
           </div>
-          <span class="caliper-tag tag-left" id="caliper-label-left">STAGE A: 2D VECTOR FLAT CAD SPEC</span>
-          <span class="caliper-tag tag-right" id="caliper-label-right">STAGE B: PHYSICAL GARMENT ON TOUR JET</span>
+          <span class="caliper-tag tag-left" id="caliper-label-left">BEFORE: 2D BEANIE CAD DESIGN</span>
+          <span class="caliper-tag tag-right" id="caliper-label-right">AFTER: WORN BY QING MADI IRL</span>
         </div>
 
         <aside class="caliper-specs">
@@ -538,21 +546,22 @@
               <span id="spec-code">LOT #KFMD-2026</span>
               <span class="badge-verified">✓ VERIFIED CLIENT WORK</span>
             </div>
-            <h3 id="spec-title">Qing Madi — KFMD Private Jet Tour Tracksuit</h3>
+            <h3 id="spec-title">Qing Madi — Customized KFMD Collage Beanie &amp; Tour Merch</h3>
             <p id="spec-desc">
-              Custom cut-and-sew wine/white windbreaker jacket with bold "KFMD" sleeve typography + anime-panel fleece track pants worn by Qing Madi onboard private charter flight.
+              2D monochrome Qing Madi portrait collage beanie CAD paired side-by-side with the finished knit beanie worn by Qing Madi alongside her custom KFMD tour windbreaker.
             </p>
             <dl class="spec-table">
               <div><dt>CLIENT / ARTIST</dt><dd id="spec-client">Qing Madi (KFMD Imprint)</dd></div>
-              <div><dt>DELIVERABLES</dt><dd id="spec-deliv">Windbreaker CAD, Anime Leg Pant, Ludo Tee</dd></div>
-              <div><dt>FABRIC / SPEC</dt><dd id="spec-fabric">Waterproof Taslan Nylon + Sublimated Fleece</dd></div>
-              <div><dt>ON-SET PROOF</dt><dd id="spec-proof">Private Jet Charter Session (Lagos ⇄ Int'l Tour)</dd></div>
+              <div><dt>DELIVERABLES</dt><dd id="spec-deliv">Customized KFMD Beanie CAD, Windbreaker, Tour Tees</dd></div>
+              <div><dt>FABRIC / SPEC</dt><dd id="spec-fabric">Sublimated Ribbed Knitwear + 480 GSM Fleece</dd></div>
+              <div><dt>ON-SET PROOF</dt><dd id="spec-proof">Qing Madi IRL Beanie Fitting &amp; Private Jet Tour Session</dd></div>
             </dl>
-            <div class="backstage-proof-box">
-              <img id="spec-proof-img" src="./assets/images/qing_madi_jet_laugh.jpg" alt="Qing Madi laughing on private jet" loading="lazy" />
+            <div class="backstage-proof-box is-clickable" id="spec-proof-box" role="button" tabindex="0" title="Click to view behind-the-scenes photo fullscreen">
+              <img id="spec-proof-img" src="./assets/images/kfmd_3.jpg" alt="Qing Madi wearing custom KFMD sleeve windbreaker on private jet" loading="lazy" decoding="async" />
               <div>
-                <strong>LIVE PRODUCTION PROOF (PRESS [X])</strong>
-                <p id="spec-proof-desc">Qing Madi laughing onboard private jet showing custom "KFMD" sleeve embroidery.</p>
+                <strong>ON-SET TOUR PHOTO PROOF</strong>
+                <p id="spec-proof-desc">Qing Madi wearing custom "KFMD" sleeve windbreaker onboard tour charter jet.</p>
+                <span class="proof-zoom-pill">[ ⊕ CLICK TO ZOOM PHOTO ]</span>
               </div>
             </div>
           </div>
@@ -571,7 +580,7 @@
       </div>
       <div id="filmstrip-track" class="filmstrip-track">
         <figure class="film-frame">
-          <img src="./assets/images/qing_madi_jet_laugh.jpg" alt="Qing Madi on Private Jet" loading="lazy" />
+          <img src="./assets/images/kfmd_3.jpg" alt="Qing Madi on Private Jet" loading="lazy" />
           <figcaption>01 // QING MADI IN CUSTOM KFMD SLEEVE WINDBREAKER</figcaption>
         </figure>
         <figure class="film-frame">
@@ -579,7 +588,7 @@
           <figcaption>02 // BLEEST RHINESTONE HOODIE G-WAGON EDITORIAL</figcaption>
         </figure>
         <figure class="film-frame">
-          <img src="./assets/images/jstr_red_room_triptych.jpg" alt="JSTR Red Room 3-Panel Campaign" loading="lazy" />
+          <img src="./assets/images/jstr_3.jpg" alt="JSTR Red Room 3-Panel Campaign" loading="lazy" />
           <figcaption>03 // JSTR "LOST IN YOUR LOVE" 3-PANEL CAMPAIGN</figcaption>
         </figure>
         <figure class="film-frame">
@@ -591,7 +600,7 @@
           <figcaption>05 // "LIBERATED" EQUESTRIAN CAMPAIGN BY THE SEA</figcaption>
         </figure>
         <figure class="film-frame">
-          <img src="./assets/images/clbm_northern_polo_model.jpg" alt="CLBM Northern Calligraphy Polo" loading="lazy" />
+          <img src="./assets/images/clbm_northern_4.jpg" alt="CLBM Northern Calligraphy Polo" loading="lazy" />
           <figcaption>06 // CLBM NORTHERN CALLIGRAPHY POLO &amp; CAP</figcaption>
         </figure>
         <figure class="film-frame">
@@ -607,7 +616,7 @@
           <figcaption>09 // SAINT EON MINIMAL GALLERY EDITORIAL</figcaption>
         </figure>
         <figure class="film-frame">
-          <img src="./assets/images/zenyx_crimson_crewneck_portrait.jpg" alt="Zenyx Atelier Crimson Portrait" loading="lazy" />
+          <img src="./assets/images/kfmd_beanie_2.jpg" alt="Zenyx Atelier Crimson Portrait" loading="lazy" />
           <figcaption>10 // ZENYX ATELIER CRIMSON GOTHIC PORTRAIT</figcaption>
         </figure>
         <figure class="film-frame">
@@ -649,14 +658,14 @@
     <section class="section-block archive-section" id="archive-grid">
       <div class="section-header">
         <div>
-          <span class="section-index">CURATED CATALOGUE RAISONNÉ // SIGNATURE DROPS</span>
-          <h2 class="section-title">FEATURED PRODUCTION CAPSULES</h2>
+          <span class="section-index">PORTFOLIO HIGHLIGHTS // CLIENT &amp; STUDIO WORK</span>
+          <h2 class="section-title">FEATURED PRODUCTION PROJECTS</h2>
         </div>
         <div class="filter-pills">
-          <button class="filter-btn active" data-filter="all">ALL CAPSULES (20)</button>
-          <button class="filter-btn" data-filter="artist">ARTIST TOURS (6)</button>
-          <button class="filter-btn" data-filter="streetwear">CUT &amp; SEW (10)</button>
-          <button class="filter-btn" data-filter="concept">STUDIO LAB (4)</button>
+          <button class="filter-btn active" data-filter="all" title="Show all 20 featured projects">ALL PROJECTS (20)</button>
+          <button class="filter-btn" data-filter="artist" title="Tour merch and artist wardrobe">ARTIST WORK (7)</button>
+          <button class="filter-btn" data-filter="streetwear" title="Cut-and-sew brand collections">STREETWEAR (10)</button>
+          <button class="filter-btn" data-filter="concept" title="Experimental studio designs">CONCEPT LAB (3)</button>
         </div>
       </div>
       <div class="archive-hint">
@@ -671,20 +680,22 @@
     <section class="section-block master-vault-section stagger-section" id="master-vault">
       <div class="section-header reveal-child">
         <div>
-          <span class="section-index">COMPLETE ATELIER ARCHIVE VAULT // ALL RAW ASSETS</span>
-          <h2 class="section-title">MASTER PRODUCTION VAULT (120+ ASSETS)</h2>
+          <span class="section-index">ORGANIZED GALLERY // DEDUPLICATED &amp; FAST-LOADING</span>
+          <h2 class="section-title">COMPLETE STUDIO ARCHIVE</h2>
         </div>
         <div class="vault-filters" id="vault-filters">
-          <button class="vault-btn active" data-vault="all">ALL ASSETS (121)</button>
-          <button class="vault-btn" data-vault="shoots">CAMPAIGN SHOOTS</button>
-          <button class="vault-btn" data-vault="cad">CAD &amp; TECH PACKS</button>
-          <button class="vault-btn" data-vault="artist">QING MADI &amp; LONDON</button>
-          <button class="vault-btn" data-vault="streetwear">STREETWEAR</button>
+          <button class="vault-btn active" data-vault="all" title="Browse all unique pieces">ALL PIECES (111)</button>
+          <button class="vault-btn" data-vault="cad" title="2D technical flats, patterns & mockups">2D SKETCHES &amp; CAD</button>
+          <button class="vault-btn" data-vault="artist" title="Qing Madi, Producer London & artist tour gear">ARTIST WORK</button>
+          <button class="vault-btn" data-vault="streetwear" title="Hoodies, denim, bags & streetwear pieces">STREETWEAR &amp; BAGS</button>
+          <button class="vault-btn" data-vault="shoots" title="Campaign editorials and on-set lookbooks">CAMPAIGN SHOOTS</button>
         </div>
       </div>
-      <div class="vault-grid reveal-child" id="vault-grid">
-        <!-- Dynamically rendered 50+ assets with instant lightbox -->
+      <div class="section-guide reveal-child">
+        <span><strong>ARCHIVE TIPS:</strong> Filter by category above or <strong>click any piece</strong> to view full resolution. Items load in fast batches to keep scrolling smooth.</span>
       </div>
+      <div class="vault-grid reveal-child" id="vault-grid"></div>
+      <div class="vault-load-more-wrap" id="vault-pagination"></div>
     </section>
 
     <!-- COMMISSION & BOOKING DRAWER -->
@@ -765,7 +776,7 @@
 
   <footer class="hud-footer">
     <span>© 2026 ZENYX STUDIO (EBUN) — ALL COMMISSIONED WORKS CREDITED TO RESPECTIVE ARTISTS &amp; LABELS</span>
-    <span>4 PALETTES ENABLED • HARDWARE ANATOMY &amp; LOOK ARCHITECT ACTIVE • 121 MASTER ASSETS INDEXED</span>
+    <span>4 PALETTES • DEDUPLICATED &amp; OPTIMIZED ARCHIVE • 111 UNIQUE STUDIO ASSETS INDEXED</span>
   </footer>
 
   <script type="module" src="./app.js"></script>
