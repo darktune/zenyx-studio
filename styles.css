@@ -2700,13 +2700,28 @@ html[data-xray="true"] .caliper-stage {
   color: #FFFDF9;
 }
 
+.booking-confirm[hidden] {
+  display: none !important;
+}
+
 .booking-confirm {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--zenyx-red);
   background: var(--zenyx-red-glow);
   border: 1px solid var(--zenyx-red);
-  padding: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.booking-confirm a {
+  color: var(--zenyx-red);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .social-links-row {

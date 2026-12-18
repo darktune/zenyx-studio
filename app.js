@@ -21,10 +21,17 @@ const exp = new ExperienceController({
 document.getElementById('btn-caliper-xray')?.addEventListener('click', () => exp.toggleXRay());
 const specProofBox = document.getElementById('spec-proof-box');
 if (specProofBox) {
-  specProofBox.addEventListener('click', () => {
+  const openProof = () => {
     const imgEl = document.getElementById('spec-proof-img');
     const descEl = document.getElementById('spec-proof-desc');
     if (imgEl?.src) openLightbox(imgEl.src, descEl?.textContent || 'On-Set Tour Photo Proof', 'PRODUCTION PROOF');
+  };
+  specProofBox.addEventListener('click', openProof);
+  specProofBox.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openProof();
+    }
   });
 }
 
@@ -1750,7 +1757,7 @@ function populateWorkbench() {
   if (!wbCanvas) return;
   wbCanvas.innerHTML = ARCHIVE_ITEMS.map((item) => `
     <div class="wb-polaroid" style="left:${item.wbPos.x}px; top:${item.wbPos.y}px; transform:rotate(${item.wbPos.rot}deg);" data-id="${item.id}">
-      <img src="${item.img}" alt="${item.title}" />
+      <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
       <strong>${item.title}</strong>
       <span>${item.lot} • CLICK TO INSPECT SPEC</span>
     </div>
@@ -1761,7 +1768,11 @@ function populateWorkbench() {
       const item = ARCHIVE_ITEMS.find((i) => i.id === card.dataset.id);
       if (!item) return;
       foley.tick(2300, 0.07);
-      alert(`${item.title}\n\nClient: ${item.specs.client}\nGarment: ${item.specs.garment}\nTechnique: ${item.specs.technique}\n\n${item.specs.notes}`);
+      openLightbox(
+        item.img,
+        `${item.title} — ${item.specs.client} (${item.specs.garment} // ${item.specs.technique})`,
+        item.lot
+      );
     });
   });
 }
@@ -1831,6 +1842,18 @@ if (wbViewport) {
    ========================================================================== */
 window.handleBookingSubmit = () => {
   foley.tick(2400, 0.09);
+  const form = document.getElementById('booking-form');
+  const name = form?.querySelector('input[type="text"]')?.value?.trim() || 'Client';
+  const scope = form?.querySelector('select')?.value?.trim() || 'Custom Garment Inquiry';
+  const details = form?.querySelector('textarea')?.value?.trim() || 'General inquiry';
+  const brief = `ZENYX STUDIO COMMISSION BRIEF\nClient: ${name}\nScope: ${scope}\nDetails:\n${details}`;
+  const msgEl = document.getElementById('booking-confirm-msg');
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(brief).catch(() => {});
+    if (msgEl) msgEl.textContent = '✓ BRIEF COPIED TO CLIPBOARD — Paste into @zenyx_studio DM:';
+  } else if (msgEl) {
+    msgEl.textContent = '✓ BRIEF READY — Send to Ebun via @zenyx_studio DM:';
+  }
   const confirmEl = document.getElementById('booking-confirm');
   if (confirmEl) confirmEl.hidden = false;
 };
