@@ -1101,7 +1101,7 @@ function initZenyxLookArchitect() {
 
     if (els.pinNodes) {
       els.pinNodes.innerHTML = plate.pins.map((pin, idx) => `
-        <button type="button" class="garment-pin ${pin.x > 55 ? 'pin-left' : ''} ${idx === state.pinIndex ? 'is-active' : ''}"
+        <button type="button" class="garment-pin ${pin.x > 55 ? 'pin-left' : ''} ${pin.y > 62 ? 'pin-top' : ''} ${idx === state.pinIndex ? 'is-active' : ''}"
           style="left: ${pin.x}%; top: ${pin.y}%;" data-pin-idx="${idx}" aria-label="Pin ${pin.id}: ${pin.label}">
           <span>${pin.id}</span>
           <span class="pin-callout-pill">${pin.label.toUpperCase()}</span>
